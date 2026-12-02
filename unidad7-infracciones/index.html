@@ -472,6 +472,87 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
 .board .u{text-decoration:none;display:block;font:700 .74rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A;margin-bottom:6px}
 .board small{color:#9FB2AA}
 @media (max-width:680px){.hero{grid-template-columns:1fr}}
+
+.corto{border-left:4px solid var(--lemon);background:var(--lemon-soft);border-radius:10px;padding:14px 18px}
+.corto-t{display:block;font:700 .72rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong);margin-bottom:8px}
+.corto ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.corto li{font-size:1rem;color:var(--ink)}
+.corto b{color:var(--ink-strong)}
+.moreb{justify-self:start;font:600 .9rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink-strong);border-radius:8px;padding:10px 16px;cursor:pointer;display:none}
+.moreb:hover{border-color:var(--lilac)}
+.more{display:grid;gap:18px}
+body.resumen .more{display:none}
+body.resumen section.open .more{display:grid}
+body.resumen .moreb{display:inline-block}
+.modebtn{font:700 .82rem/1 var(--f-body);border:0;border-radius:6px;padding:9px 12px;margin-right:6px;cursor:pointer;background:var(--lemon);color:#111722;white-space:nowrap}
+.modebtn[aria-pressed="false"]{background:var(--lilac-soft);color:var(--ink-strong)}
+/* Mapa */
+.map{display:grid;gap:10px}
+.map-h,.route{display:grid;grid-template-columns:1.3fr 22px .8fr 22px 1.2fr 22px 1.3fr;align-items:stretch;gap:6px}
+.map-h span{font:700 .72rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.route .box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.93rem;color:var(--ink)}
+.route .box b{display:block;font:600 1rem/1.25 var(--f-display);color:var(--ink-strong)}
+.route .box.a{border-left:4px solid var(--lilac)} .route .box.m{border-left:4px solid var(--lemon)} .route .box.d{border-left:4px solid var(--pink)}
+.route .arr{display:grid;place-items:center;color:var(--muted);font-weight:700}
+.tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trick{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.trick b{color:var(--ink-strong)}
+/* Juego */
+.game{display:grid;gap:14px}
+.gcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:clamp(16px,3vw,24px);display:grid;gap:14px}
+.gtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
+.gcase{font:600 clamp(1.1rem,2.6vw,1.35rem)/1.35 var(--f-display);color:var(--ink-strong)}
+.gstep{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gopts button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.35 var(--f-body)}
+.gopts button:hover{border-color:var(--lilac)}
+.gopts button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.gopts button.ok{border-color:var(--good);background:var(--mint-soft)}
+.gopts button.no{border-color:var(--bad);background:var(--pink-soft)}
+.gopts button[disabled]{cursor:default}
+.gfb{border-radius:10px;padding:12px 14px;background:var(--lilac-soft);font-size:.95rem}
+.gnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.gnav button{font:700 .9rem var(--f-body);border:0;border-radius:8px;padding:11px 18px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
+.gscore{font:700 1rem var(--f-mono);color:var(--ink-strong)}
+@media (max-width:860px){
+  .map-h{display:none}
+  .route{grid-template-columns:1fr;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}
+  .route .arr{transform:rotate(90deg);height:14px}
+  .tricks,.gopts{grid-template-columns:1fr}
+}
+
+.route-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st}
+.route-steps li{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:6px;align-content:start;position:relative}
+.route-steps li.done{border-color:var(--good);background:var(--mint-soft)}
+.route-steps .st{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.route-steps a{font:600 1rem/1.3 var(--f-display);color:var(--ink-strong);text-decoration:none}
+.route-steps a:hover{text-decoration:underline}
+.route-steps small{color:var(--muted)}
+.route-steps label{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--ink);cursor:pointer;margin-top:4px}
+.route-steps input{accent-color:var(--good);width:16px;height:16px}
+.rprog{display:flex;align-items:center;gap:12px}
+.rprog .bar{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.rprog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.rprog b{font:700 .95rem var(--f-mono);color:var(--ink-strong)}
+.fc{display:grid;gap:12px}
+.fc-card{min-height:190px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:clamp(18px,3vw,28px);display:grid;place-content:center;text-align:center;gap:10px;cursor:pointer}
+.fc-card .side{font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fc-card .txt{font:600 clamp(1.15rem,2.8vw,1.45rem)/1.35 var(--f-display);color:var(--ink-strong)}
+.fc-card.back{background:var(--lilac-soft);border-color:var(--lilac)}
+.fc-card:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fc-actions button{font:700 .9rem var(--f-body);border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink-strong)}
+.fc-actions button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.fc-actions button.rep{background:var(--pink-soft)}
+.fc-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
+.diag{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:16px 18px;display:grid;gap:8px}
+.diag b{color:var(--ink-strong)}
+.diag ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+@media (max-width:860px){.route-steps{grid-template-columns:1fr}}
+
+.scen summary{justify-content:flex-start;text-align:left;align-items:center}
+.scen summary .q{flex:1;text-align:left}
+.fc-actions button.ok{color:var(--bg)}
 </style>
 </head>
 <body>
@@ -487,7 +568,7 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
         <span class="chip">CFF <b>arts. 102–107</b></span>
         <span class="chip">Reforma <b>1-01-2027</b></span>
       </div>
-      <div class="hero-cta"><a class="btn" href="#pizarron">Empezar a estudiar</a><a class="btn alt" href="#quiz">Hacer el quiz</a></div>
+      <div class="hero-cta"><a class="btn" href="#mapa">Ver el mapa</a><a class="btn alt" href="#juego">Jugar: ¿qué infracción es?</a></div>
     </div>
     <div class="facts" aria-label="Cifras clave">
       <div class="fact"><i>Omitir impuestos</i><b>130 % – 150 %</b><span>de los impuestos omitidos (art. 178 I)</span></div>
@@ -495,7 +576,25 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
       <div class="fact"><i>Contrabando</i><b>3 meses – 9 años</b><span>de prisión (art. 104 CFF)</span></div>
     </div>
   </header>
-  <nav class="toc" aria-label="Secciones"><a href="#pizarron">Notas de clase</a><a href="#delito">Infracción o delito</a><a href="#art176">Art. 176</a><a href="#multas">Multas</a><a href="#otras">Otras infracciones</a><a href="#reducciones">Agravantes y reducciones</a><a href="#contrabando">Contrabando</a><a href="#embargo">Embargo y PAMA</a><a href="#prevencion">Prevención</a><a href="#reforma">Reforma 2027</a><a href="#caso">Caso squishies</a><a href="#calculadora">Calculadora</a><a href="#quiz">Quiz</a><a href="#preguntas">Preguntas</a><a href="#evidencia">Evidencia</a></nav>
+  <nav class="toc" aria-label="Secciones"><button class="modebtn" id="modebtn" type="button" aria-pressed="true">Modo resumen</button><a href="#ruta">Tu ruta</a><a href="#mapa">Mapa</a><a href="#pizarron">Notas de clase</a><a href="#delito">Infracción o delito</a><a href="#art176">Art. 176</a><a href="#multas">Multas</a><a href="#otras">Otras infracciones</a><a href="#reducciones">Agravantes y reducciones</a><a href="#contrabando">Contrabando</a><a href="#embargo">Embargo y PAMA</a><a href="#prevencion">Prevención</a><a href="#reforma">Reforma 2027</a><a href="#juego">Juego</a><a href="#tarjetas">Tarjetas</a><a href="#caso">Caso squishies</a><a href="#calculadora">Calculadora</a><a href="#quiz">Quiz</a><a href="#preguntas">Preguntas</a><a href="#evidencia">Evidencia</a></nav>
+
+  <section id="ruta">
+    <div class="sec-head"><span class="badge b1">★</span><div><h2>Tu ruta para aprender la Unidad 7</h2><p class="kicker">Unos 25 minutos en 5 pasos: primero entender, luego practicar, al final comprobar</p></div></div>
+
+    <ol class="route-steps"><li data-step="0"><span class="st">Paso 1 · 2 min</span><a href="#mapa">Mira el mapa</a><small>Ubica qué pasó, qué artículo es y cuánto cuesta.</small><label><input type="checkbox" data-step="0"> Listo</label></li><li data-step="1"><span class="st">Paso 2 · 8 min</span><a href="#pizarron">Lee solo los «En corto»</a><small>En modo resumen cada sección muestra lo esencial.</small><label><input type="checkbox" data-step="1"> Listo</label></li><li data-step="2"><span class="st">Paso 3 · 5 min</span><a href="#juego">Juega los 12 casos</a><small>Elige artículo y multa sin ver el texto.</small><label><input type="checkbox" data-step="2"> Listo</label></li><li data-step="3"><span class="st">Paso 4 · 5 min</span><a href="#tarjetas">Domina las tarjetas</a><small>Las que no sepas vuelven a salir.</small><label><input type="checkbox" data-step="3"> Listo</label></li><li data-step="4"><span class="st">Paso 5 · 5 min</span><a href="#quiz">Haz el quiz final</a><small>Te dice qué temas repasar.</small><label><input type="checkbox" data-step="4"> Listo</label></li></ol>
+    <div class="rprog"><div class="bar"><i id="rbar"></i></div><b id="rtxt">0 de 5</b></div>
+  </section>
+
+  <section id="mapa">
+    <div class="sec-head"><span class="badge b4">↯</span><div><h2>Todo en un mapa</h2><p class="kicker">Lee de izquierda a derecha: qué pasó, qué artículo es, cuánto cuesta y si puede ser delito</p></div></div>
+
+    <div class="map"><div class="map-h"><span>¿Qué pasó?</span><span></span><span>Artículo</span><span></span><span>Multa</span><span></span><span>¿Delito? (CFF)</span></div><div class="route"><div class="box"><b>No pagó todo el IGI</b>Declaró menos valor o una fracción con menos arancel</div><div class="arr">→</div><div class="box a"><b>Art. 176 I</b>Ley Aduanera</div><div class="arr">→</div><div class="box m"><b>130 % – 150 %</b>de los impuestos omitidos (178 I)</div><div class="arr">→</div><div class="box d"><b>¿Delito?</b>Delito solo si lo omitido pasa de $255,790 o del 10 %</div></div><div class="route"><div class="box"><b>Sin permiso o sin NOM</b>Faltó un permiso previo o una norma obligatoria</div><div class="arr">→</div><div class="box a"><b>Art. 176 II</b>Ley Aduanera</div><div class="arr">→</div><div class="box m"><b>250 % – 300 %</b>del valor comercial (178 IV) + embargo</div><div class="arr">→</div><div class="box d"><b>¿Delito?</b>Contrabando con pena de 3 a 6 años si requería permiso</div></div><div class="route"><div class="box"><b>Mercancía prohibida</b>Su importación no está permitida</div><div class="arr">→</div><div class="box a"><b>Art. 176 III</b>Ley Aduanera</div><div class="arr">→</div><div class="box m"><b>250 % – 300 %</b>del valor comercial (178 III) + embargo</div><div class="arr">→</div><div class="box d"><b>¿Delito?</b>Contrabando de 3 a 9 años</div></div><div class="route"><div class="box"><b>Proveedor o domicilio falso</b>Los datos del pedimento no existen</div><div class="arr">→</div><div class="box a"><b>Art. 176 XI</b>Ley Aduanera</div><div class="arr">→</div><div class="box m"><b>250 % – 300 %</b>del valor en aduana (178 X) + embargo</div><div class="arr">→</div><div class="box d"><b>¿Delito?</b>Agravante si hay documentos falsos (198)</div></div><div class="route"><div class="box"><b>Datos mal en el pedimento</b>Información inexacta u omitida, sin dejar de pagar</div><div class="arr">→</div><div class="box a"><b>Art. 184 III</b>Ley Aduanera</div><div class="arr">→</div><div class="box m"><b>$2,640 – $3,750</b>por documento (185 II)</div><div class="arr">→</div><div class="box d"><b>¿Delito?</b>No es delito</div></div></div>
+    <div class="tricks">
+      <div class="trick"><b>«176 dice qué, 178 dice cuánto».</b> El primero describe la falta; el segundo, la multa.</div>
+      <div class="trick"><b>«130 por no pagar, 250 por lo prohibido».</b> Omitir impuestos: 130–150 %. Prohibida o sin NOM: 250–300 %.</div>
+      <div class="trick"><b>«66, 20, 50 y no se suman».</b> Las tres rebajas del art. 199; con agravante, ninguna.</div>
+    </div>
+  </section>
 
   <section id="pizarron">
     <div class="sec-head"><span class="badge b1">7</span><div><h2>Notas de la clase</h2><p class="kicker">Unidad 7: 7.1 Infracciones y sanciones reconocidas en la Ley Aduanera · 7.2 Medidas de prevención</p></div></div>
@@ -519,6 +618,8 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
 
   <section id="delito">
     <div class="sec-head"><span class="badge b2">A</span><div><h2>¿Infracción o delito?</h2><p class="kicker">La misma conducta puede ser las dos cosas: multa por la Ley Aduanera y cárcel por el Código Fiscal</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li><b>Infracción</b> = Ley Aduanera → multa o embargo, la pone la aduana.</li><li><b>Delito de contrabando</b> = CFF art. 102 → cárcel, lo decide un juez.</li><li>La misma conducta puede ser las dos. Si lo omitido no pasa de <b>$255,790</b> (o del 10 %), no hay declaratoria de delito.</li></ul></div>
+    <div class="more">
 
     <div class="vs">
       <div class="card"><h3><span class="pill p-lilac">Administrativa</span>Infracción aduanera</h3><dl>
@@ -536,10 +637,14 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
     <div class="card"><b>¿Cuándo no hay delito aunque sí haya multa?</b>
       <p>Hacienda no formula la declaratoria de perjuicio si lo omitido no pasa de <b>$255,790</b> o del <b>10 %</b> de los impuestos causados, lo que sea mayor. Tampoco si la omisión no pasa del <b>55 %</b> y se debe a una clasificación arancelaria distinta, con la mercancía bien descrita (art. 102 del CFF).</p></div>
 <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf#page=179" target="_blank" rel="noopener">Código Fiscal de la Federación, arts. 92 y 102, Cámara de Diputados (última reforma DOF 09-04-2026) ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="art176">
     <div class="sec-head"><span class="badge b3">B</span><div><h2>Art. 176: las infracciones de importación y exportación</h2><p class="kicker">Comete infracción quien introduzca o extraiga mercancías en cualquiera de estos 14 casos</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>El art. 176 tiene <b>14 casos</b>. Los que más salen:</li><li><b>I</b> no pagar impuestos · <b>II</b> sin permiso o sin NOM · <b>III</b> mercancía prohibida.</li><li>El <b>177</b> son presunciones y el <b>179</b> castiga también a quien compra o tiene la mercancía.</li></ul></div>
+    <div class="more">
 
     <ol class="frs"><li><span class="n">I</span><div>Omitir el pago total o parcial de impuestos al comercio exterior o cuotas compensatorias.</div></li><li><span class="n">II</span><div>Sin permiso, sin la firma que descargue el permiso o sin cumplir regulaciones y restricciones no arancelarias (incluye NOM).</div></li><li><span class="n">III</span><div>Mercancía prohibida, o importaciones temporales de maquiladoras o empresas con programa que no estén amparadas.</div></li><li><span class="n">IV</span><div>Intentarlo: actos claramente dirigidos a lo anterior que no se consuman por causas ajenas.</div></li><li><span class="n">V</span><div>Pasar mercancía de la franja o región fronteriza al resto del país en esos casos.</div></li><li><span class="n">VI</span><div>Sacar mercancía de recintos fiscales o fiscalizados sin que la entreguen legalmente.</div></li><li><span class="n">VII</span><div>El semáforo marca reconocimiento y la mercancía no está en el lugar para revisarla.</div></li><li><span class="n">VIII</span><div>Tránsito internacional que se desvía de la ruta fiscal o va en otro medio.</div></li><li><span class="n">IX</span><div>Entrar o salir por una aduana no autorizada.</div></li><li><span class="n">X</span><div>No acreditar la legal estancia con la documentación aduanal (o presentar sin pedimento o con uno que no corresponde).</div></li><li><span class="n">XI</span><div>Nombre o domicilio del proveedor o del importador falsos o inexistentes, o que no se les localice.</div></li><li><span class="n">XII</span><div>Incumplir reglas para entrar o salir por un lugar distinto al autorizado.</div></li><li><span class="n">XIII</span><div>Incumplir las obligaciones del art. 59 (salvo la de inventarios).</div></li><li><span class="n">XIV</span><div>Incumplir reglas del procedimiento simplificado de mensajería y paquetería (art. 88 bis).</div></li></ol>
     <div class="grid2">
@@ -553,23 +658,35 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
         <p>Venda, compre o tenga mercancías extranjeras sin comprobar su legal estancia. No aplica a lo de uso personal: comida y ropa, cosméticos y medicinas, y artículos domésticos de su casa.</p></div>
     </div>
     <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=140" target="_blank" rel="noopener">Ley Aduanera, arts. 176, 177 y 179 ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="multas">
     <div class="sec-head"><span class="badge b4">C</span><div><h2>Art. 178: cuánto cuestan</h2><p class="kicker">La multa depende de la fracción del art. 176 que se cometió</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>No pagar impuestos: <b>130 % a 150 %</b> de lo omitido.</li><li>Prohibida, sin permiso o sin NOM: <b>250 % a 300 %</b> del valor comercial.</li><li>Proveedor o domicilio falso: <b>250 % a 300 %</b> del valor en aduana. Pasajeros: <b>80 % a 120 %</b>.</li></ul></div>
+    <div class="more">
 <div class="tbl"><table><thead><tr><th>Infracción</th><th>Multa</th><th>Sobre qué</th></tr></thead><tbody><tr><td>176 I · no pagar impuestos</td><td><span class="m">130 % a 150 %</span></td><td>Impuestos al comercio exterior omitidos</td></tr><tr><td>176 I · si es un pasajero</td><td><span class="m">80 % a 120 %</span></td><td>Valor comercial de las mercancías</td></tr><tr><td>176 II · vehículos sin cumplir regulaciones</td><td><span class="m">$7,520 a $18,760</span></td><td>Cantidad fija</td></tr><tr><td>176 III · mercancía prohibida</td><td><span class="m">250 % a 300 %</span></td><td>Valor comercial</td></tr><tr><td>176 II · sin permisos, NOM o cuotas (no vehículos)</td><td><span class="m">250 % a 300 %</span></td><td>Valor comercial</td></tr><tr><td>176 VI · sacar de recinto sin entrega</td><td><span class="m">250 % a 300 %</span></td><td>Valor comercial declarado</td></tr><tr><td>176 VII · no presentar a reconocimiento</td><td><span class="m">250 % a 300 %</span></td><td>Valor declarado</td></tr><tr><td>176 VIII · desvío de tránsito</td><td><span class="m">70 % a 100 %</span></td><td>Valor declarado o comercial, el mayor</td></tr><tr><td>176 IX · aduana no autorizada</td><td><span class="m">10 % a 20 %</span></td><td>Valor declarado o comercial, el mayor</td></tr><tr><td>176 X · sin acreditar legal estancia</td><td><span class="m">Igual que I a IV</span></td><td>O 70 % a 100 % del valor si están exentas</td></tr><tr><td>176 XI · proveedor o domicilio falso</td><td><span class="m">250 % a 300 %</span></td><td>Valor en aduana</td></tr><tr><td>177 XII · valor 20 % o más abajo (régimen sin pago)</td><td><span class="m">130 % a 150 %</span></td><td>Impuestos que se habrían omitido en definitiva</td></tr><tr><td>176 XII · lugar distinto al autorizado</td><td><span class="m">$1,500,000 a $2,000,000</span></td><td>Cantidad fija</td></tr><tr><td>176 XIV · mensajería y paquetería</td><td><span class="m">$800,000 a $1,000,000</span></td><td>Cantidad fija</td></tr></tbody></table></div>
     <div class="card"><b>Ojo con «impuestos al comercio exterior»</b><p>Son el IGI y el IGE. El IVA y el DTA no entran en la base del 130 % a 150 %; se pagan aparte, con su actualización y recargos.</p></div>
 <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=143" target="_blank" rel="noopener">Ley Aduanera, art. 178 (montos actualizados DOF 27-12-2025) ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="otras">
     <div class="sec-head"><span class="badge b1">D</span><div><h2>Otras infracciones que más salen</h2><p class="kicker">Información y documentos (184 y 185), valor (184-A y 184-B) e inventarios (185-A)</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>No transmitir el pedimento: <b>$4,790 a $7,190</b>.</li><li>Datos inexactos: <b>$2,640 a $3,750</b> por documento.</li><li>NOM de información comercial mal declarada: <b>2 % a 10 %</b> del valor. Efectivo de más de 10,000 USD sin declarar: <b>20 % a 40 %</b> del excedente.</li></ul></div>
+    <div class="more">
 <div class="tbl"><table><thead><tr><th>Infracción (art. 184)</th><th>Multa (art. 185)</th></tr></thead><tbody><tr><td>I · no transmitir o presentar el pedimento y demás información</td><td><span class="m">$4,790 a $7,190</span> · 50 % menos si es extemporáneo</td></tr><tr><td>II · no entregar documentos que pide la autoridad a tiempo</td><td><span class="m">$5,000 a $8,000</span> por cada 10 días de retraso</td></tr><tr><td>III · datos inexactos, falsos u omitidos</td><td><span class="m">$2,640 a $3,750</span> por documento</td></tr><tr><td>IV · transmitir tarde la prueba de permisos o NOM</td><td><span class="m">$4,520 a $7,560</span></td></tr><tr><td>VI · información distinta a la del pedimento</td><td><span class="m">$5,640 a $9,390</span></td></tr><tr><td>VIII · no declarar más de 10,000 dólares en efectivo</td><td><span class="m">20 % a 40 %</span> de lo que exceda</td></tr><tr><td>XI · pedimento sin pago, sin firma o sin sello</td><td><span class="m">$3,750 a $5,640</span> por pedimento</td></tr><tr><td>XIII · omitir nombre o clave fiscal del proveedor</td><td><span class="m">$1,890 a $3,750</span> por documento</td></tr><tr><td>XIV · datos inexactos de NOM de información comercial</td><td><span class="m">2 % a 10 %</span> del valor comercial</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>Otra infracción</th><th>Sanción</th></tr></thead><tbody><tr><td>184-A I y II · datos inexactos de valor o descripción (COVE)</td><td><span class="m">$53,500 a $106,970</span> (184-B)</td></tr><tr><td>184-C · NICO inexacto en mercancía con precio estimado</td><td>Suspensión del agente y del importador hasta un mes</td></tr><tr><td>185-A · no llevar control de inventarios</td><td><span class="m">$27,070 a $54,180</span> (185-B)</td></tr><tr><td>188 I · clave confidencial equivocada</td><td><span class="m">$60,570 a $90,820</span> (189)</td></tr><tr><td>190 · prestar o usar gafete ajeno en recinto</td><td><span class="m">$30,280 a $45,420</span> (191)</td></tr><tr><td>180 y 180-A · circulación o funciones indebidas en recinto</td><td><span class="m">$1,000 a $1,500</span> (181)</td></tr></tbody></table></div>
     <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=144" target="_blank" rel="noopener">Ley Aduanera, arts. 180 a 193 ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="reducciones">
     <div class="sec-head"><span class="badge b2">E</span><div><h2>Agravantes, reducciones y reglas especiales</h2><p class="kicker">Arts. 195 a 200: lo que sube o baja la multa</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>Rebajas del art. 199: <b>66 %</b> (clasificación en la misma partida), <b>20 %</b> (pagar en 30 días) y <b>50 %</b> (exportación o pago anticipado).</li><li><b>No se suman</b>, y si hay agravante (RFC ajeno, documentos falsos, reincidencia) <b>no hay rebaja</b>.</li><li>Si la falta es del agente aduanal, <b>él paga</b> la multa (art. 195).</li></ul></div>
+    <div class="more">
 
     <div class="grid2">
       <div class="card"><b>Agravantes (art. 198)</b><ul>
@@ -586,10 +703,14 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
 <div class="tbl"><table><thead><tr><th>Reducción (art. 199)</th><th>Cuándo</th></tr></thead><tbody><tr><td><span class="m">66 %</span></td><td>Clasificación inexacta dentro de la misma partida, con la mercancía bien descrita. No aplica si hay criterio de clasificación de la autoridad o si la mercancía tiene regulaciones no arancelarias.</td></tr><tr><td><span class="m">20 %</span></td><td>Pagar la multa dentro de los 30 días siguientes a que te notifican la resolución.</td></tr><tr><td><span class="m">50 %</span></td><td>Multas de exportación (salvo las de los arts. 86, 106 y 108).</td></tr><tr><td><span class="m">50 %</span></td><td>Pagar las contribuciones omitidas con sus accesorios antes de que notifiquen la resolución que las determina.</td></tr><tr><td><span class="m">50 %</span></td><td>Multas que no vienen de omitir contribuciones, cuando no hay embargo y se pagan antes de la resolución.</td></tr></tbody></table></div>
     <p class="warn">Las reducciones no se suman: solo se aplica una (art. 199, último párrafo).</p>
 <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=159" target="_blank" rel="noopener">Ley Aduanera, arts. 195 a 200 ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="contrabando">
     <div class="sec-head"><span class="badge b3">F</span><div><h2>Contrabando: cuando la falta se vuelve delito</h2><p class="kicker">Código Fiscal de la Federación, arts. 102 a 107</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>Contrabando (CFF 102): meter o sacar <b>sin pagar, sin permiso o mercancía prohibida</b>.</li><li>Cárcel: <b>3 meses a 5 años</b> si lo omitido es hasta $1,815,560; <b>3 a 9 años</b> si es más o si es prohibida.</li><li>Calificado (de noche, con violencia, documentos falsos…): <b>+3 meses a 3 años</b>.</li></ul></div>
+    <div class="more">
 
     <div class="grid2">
       <div class="card"><b>Art. 102: comete contrabando quien introduzca o saque mercancías…</b><ol>
@@ -604,10 +725,14 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
 <div class="tbl"><table><thead><tr><th>Pena de prisión (art. 104)</th><th>Cuándo</th></tr></thead><tbody><tr><td><span class="m">3 meses a 5 años</span></td><td>Contribuciones o cuotas omitidas de hasta $1,815,560 (o la suma de ambas hasta $2,723,310).</td></tr><tr><td><span class="m">3 a 9 años</span></td><td>Si pasa de esas cantidades, o si la mercancía es de tráfico prohibido.</td></tr><tr><td><span class="m">3 a 6 años</span></td><td>Si no se puede calcular lo omitido o la mercancía necesitaba permiso y no lo tenía (y otros supuestos del art. 104 IV).</td></tr><tr><td><span class="m">5 a 8 años</span></td><td>Supuestos del art. 103, fracciones XXIV a XXVII (adicionada DOF 07-11-2025).</td></tr><tr><td><span class="m">+3 meses a 3 años</span></td><td>Contrabando calificado (art. 107): con violencia, de noche o por lugar no autorizado, haciéndose pasar por funcionario, con documentos falsos o entre tres o más personas.</td></tr></tbody></table></div>
     <p class="hint">Los montos en pesos se actualizan cada año; estos son los publicados el 28-12-2025.</p>
 <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf#page=182" target="_blank" rel="noopener">Código Fiscal de la Federación, arts. 102 a 107 ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="embargo">
     <div class="sec-head"><span class="badge b4">G</span><div><h2>Embargo precautorio y PAMA</h2><p class="kicker">Cuándo se detiene la mercancía (art. 151) y qué pasa después</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>Se embarga si es <b>prohibida o sin NOM</b>, si <b>no se prueba la legal estancia</b>, si hay <b>más de 10 % no declarado</b> o si el <b>proveedor es falso</b>.</li><li>PAMA: <b>10 días</b> para pruebas y <b>4 meses</b> para resolver.</li></ul></div>
+    <div class="more">
 <div class="tbl"><table><thead><tr><th>Art. 151</th><th>Se embarga cuando…</th></tr></thead><tbody><tr><td>I</td><td>Entra por lugar no autorizado o el tránsito se desvía de la ruta.</td></tr><tr><td>II</td><td>Es prohibida o no se acreditan permisos, NOM o cuotas compensatorias; también por incumplir NOM de información comercial.</td></tr><tr><td>III</td><td>No se acredita que pasó por la aduana o su legal estancia.</td></tr><tr><td>IV</td><td>En el reconocimiento hay mercancía no declarada o excedente de más del 10 % del valor declarado.</td></tr><tr><td>V</td><td>Entran al recinto camiones de carga sin el pedimento.</td></tr><tr><td>VI</td><td>El proveedor o el importador tienen datos falsos o no se les localiza.</td></tr><tr><td>VII</td><td>El valor declarado es inferior al de mercancías idénticas o similares (reformada, vigente desde 2027).</td></tr></tbody></table></div>
     <div class="timeline card">
       <div class="tl"><b class="d">Día 0</b><span>Embargo y acta de inicio del PAMA (art. 150).</span></div>
@@ -617,10 +742,14 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
     </div>
     <div class="card"><b>Sin embargo (art. 152)</b><p>Si hay que cobrar contribuciones o multas pero no aplica el art. 151, la autoridad lo da a conocer en un escrito o acta, el interesado tiene 10 días hábiles para pruebas y la resolución sale en un plazo de hasta 4 meses.</p></div>
 <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=107" target="_blank" rel="noopener">Ley Aduanera, arts. 150 a 153 ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="prevencion">
     <div class="sec-head"><span class="badge b1">H</span><div><h2>Medidas de prevención</h2><p class="kicker">Cómo evitar infracciones antes de que pasen (tema 7.2)</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li><b>Consultar</b> la clasificación antes (art. 47) y <b>revisar</b> la mercancía (art. 42).</li><li><b>Rectificar</b> espontáneamente: sin multa (art. 89). <b>Corregirse</b> antes de que te descubran (art. 73 CFF).</li><li>Buen agente aduanal (art. 54) y certificación <b>OEA</b> (art. 100-A).</li></ul></div>
+    <div class="more">
 
     <ol class="frs">
       <li><span class="n">1</span><div><b>Consultar la clasificación antes de importar</b><small>Art. 47 LA: se puede consultar al SAT la fracción y el NICO cuando hay duda.</small></div></li>
@@ -634,10 +763,14 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
     </ol>
     <p class="hint">«Medidas de prevención» es el título del tema 7.2 del programa; las agrupamos con los artículos de la ley que sirven para evitar sanciones.</p>
 <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=32" target="_blank" rel="noopener">Ley Aduanera, arts. 42, 47, 54, 59, 89, 100-A y 199; CFF, art. 73 ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
   </section>
 
   <section id="reforma">
     <div class="sec-head"><span class="badge b2">I</span><div><h2>Reforma publicada el 23-10-2026</h2><p class="kicker">Entra en vigor el 1 de enero de 2027: puede salir en el examen</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>Publicada el <b>23-10-2026</b>, vigente desde el <b>1-01-2027</b>.</li><li><b>Embargo</b> si el valor declarado es menor al de mercancías idénticas o similares (art. 151 VII).</li><li>Presunción con <b>20 %</b> de diferencia (art. 177 XII) y multas para hidrocarburos (art. 185).</li></ul></div>
+    <div class="more">
 
     <div class="mini">
       <div class="card"><span class="pill p-pink">Art. 151 VII</span><b>Embargo por valor bajo</b><p>Procede cuando el valor declarado sea inferior al de mercancías idénticas o similares. Por reglas se dirá a qué mercancías aplica y, para las demás, qué porcentaje cuenta.</p></div>
@@ -647,6 +780,25 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
     <div class="card"><b>También cambia</b><p>Art. 185, fracciones I, II y III: si se trata de hidrocarburos y petrolíferos, la multa es del 50 % al 100 % del valor comercial. Además se reforman los arts. 144 y 154.</p>
       <p><b>Transitorio segundo:</b> las reglas del embargo por valor deben publicarse en el DOF a más tardar el 31 de diciembre de 2026.</p></div>
 <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=222" target="_blank" rel="noopener">Ley Aduanera, decreto DOF 23-10-2026 y sus transitorios ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="juego">
+    <div class="sec-head"><span class="badge b2">▶</span><div><h2>Juego: ¿qué infracción es?</h2><p class="kicker">Lee el caso, elige el artículo y luego la multa. Son 12 casos</p></div></div>
+
+    <div class="game"><div class="gcard" id="gcard" aria-live="polite"></div></div>
+  </section>
+
+  <section id="tarjetas">
+    <div class="sec-head"><span class="badge b3">⟲</span><div><h2>Tarjetas inteligentes</h2><p class="kicker">Toca la tarjeta para voltearla. Si no te la sabías, vuelve a salir más adelante</p></div></div>
+
+    <div class="fc">
+      <div class="fc-meta"><span id="fc-pos"></span><span id="fc-dom"></span></div>
+      <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-live="polite"></div>
+      <div class="fc-actions"><button type="button" class="rep" id="fc-rep">No me la sabía</button><button type="button" class="ok" id="fc-ok">Me la sé</button><button type="button" id="fc-reset">Empezar de nuevo</button></div>
+      <div class="rprog"><div class="bar"><i id="fc-bar"></i></div><b id="fc-txt">0 de 0</b></div>
+    </div>
   </section>
 
   <section id="caso">
@@ -734,12 +886,12 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
   f.addEventListener('input', calc); f.addEventListener('change', calc); calc();
 
   // Quiz
-  var Q = [["¿Qué artículo de la Ley Aduanera dice cuánto es la multa por las infracciones del art. 176?", ["178", "177", "185", "199"], 0, "El art. 178 trae las sanciones del 176; el 177 son presunciones."], ["Si omites $10,000 de IGI, ¿de cuánto es la multa?", ["$13,000 a $15,000", "$1,000 a $2,000", "$25,000 a $30,000", "$10,000 exactos"], 0, "130 % a 150 % de los impuestos al comercio exterior omitidos (art. 178 I)."], ["Meter mercancía prohibida se multa con…", ["250 % a 300 % del valor comercial", "130 % a 150 % de impuestos", "10 % a 20 % del valor", "Una cantidad fija"], 0, "Art. 178 III."], ["¿Cuánto baja la multa si pagas dentro de los 30 días siguientes a la notificación?", ["20 %", "66 %", "50 %", "No baja"], 0, "Art. 199 II."], ["¿Se pueden sumar dos reducciones del art. 199?", ["No, solo se aplica una", "Sí, todas", "Solo la de 66 % y 20 %", "Solo en exportación"], 0, "Último párrafo del art. 199: no son acumulables."], ["¿Qué hace que no se aplique ninguna reducción?", ["Un agravante del art. 198", "Pagar a tiempo", "Ser persona moral", "Importar por mar"], 0, "Si hay agravante (RFC ajeno, documentos falsos, reincidencia), no hay reducción."], ["¿Dónde está el delito de contrabando?", ["Código Fiscal de la Federación, art. 102", "Ley Aduanera, art. 176", "Ley de Comercio Exterior", "Constitución, art. 131"], 0, "El 176 LA es la infracción administrativa; el delito está en el CFF."], ["Si omites contribuciones por $1,000,000 en un contrabando, la prisión es de…", ["3 meses a 5 años", "3 a 9 años", "5 a 8 años", "No hay prisión"], 0, "Hasta $1,815,560 omitidos: 3 meses a 5 años (art. 104 I CFF)."], ["¿Desde cuándo rige la reforma publicada el 23-10-2026?", ["1 de enero de 2027", "23 de octubre de 2026", "1 de enero de 2026", "Al día siguiente"], 0, "Transitorio primero del decreto."], ["Rectificas un dato del pedimento antes de que la autoridad lo detecte. ¿Hay multa?", ["No, si es espontánea", "Sí, siempre", "Solo 50 %", "Depende del agente"], 0, "Art. 89 LA: no se imponen multas cuando la rectificación es espontánea."], ["El reconocimiento encuentra mercancía no declarada por más del 10 % del valor. ¿Qué procede?", ["Embargo precautorio", "Nada, solo una nota", "Cancelar el padrón", "Devolverla al extranjero"], 0, "Art. 151 IV."], ["Si la falta la cometió el agente aduanal, ¿quién paga la multa?", ["El agente o la agencia aduanal", "Siempre el importador", "El transportista", "Nadie"], 0, "Art. 195."]];
+  var Q = [["¿Qué artículo de la Ley Aduanera dice cuánto es la multa por las infracciones del art. 176?", ["178", "177", "185", "199"], 0, "El art. 178 trae las sanciones del 176; el 177 son presunciones.", "multas", "Multas del art. 178"], ["Si omites $10,000 de IGI, ¿de cuánto es la multa?", ["$13,000 a $15,000", "$1,000 a $2,000", "$25,000 a $30,000", "$10,000 exactos"], 0, "130 % a 150 % de los impuestos al comercio exterior omitidos (art. 178 I).", "multas", "Multas del art. 178"], ["Meter mercancía prohibida se multa con…", ["250 % a 300 % del valor comercial", "130 % a 150 % de impuestos", "10 % a 20 % del valor", "Una cantidad fija"], 0, "Art. 178 III.", "multas", "Multas del art. 178"], ["¿Cuánto baja la multa si pagas dentro de los 30 días siguientes a la notificación?", ["20 %", "66 %", "50 %", "No baja"], 0, "Art. 199 II.", "reducciones", "Agravantes y reducciones"], ["¿Se pueden sumar dos reducciones del art. 199?", ["No, solo se aplica una", "Sí, todas", "Solo la de 66 % y 20 %", "Solo en exportación"], 0, "Último párrafo del art. 199: no son acumulables.", "reducciones", "Agravantes y reducciones"], ["¿Qué hace que no se aplique ninguna reducción?", ["Un agravante del art. 198", "Pagar a tiempo", "Ser persona moral", "Importar por mar"], 0, "Si hay agravante (RFC ajeno, documentos falsos, reincidencia), no hay reducción.", "reducciones", "Agravantes y reducciones"], ["¿Dónde está el delito de contrabando?", ["Código Fiscal de la Federación, art. 102", "Ley Aduanera, art. 176", "Ley de Comercio Exterior", "Constitución, art. 131"], 0, "El 176 LA es la infracción administrativa; el delito está en el CFF.", "contrabando", "Contrabando"], ["Si omites contribuciones por $1,000,000 en un contrabando, la prisión es de…", ["3 meses a 5 años", "3 a 9 años", "5 a 8 años", "No hay prisión"], 0, "Hasta $1,815,560 omitidos: 3 meses a 5 años (art. 104 I CFF).", "contrabando", "Contrabando"], ["¿Desde cuándo rige la reforma publicada el 23-10-2026?", ["1 de enero de 2027", "23 de octubre de 2026", "1 de enero de 2026", "Al día siguiente"], 0, "Transitorio primero del decreto.", "reforma", "Reforma 2027"], ["Rectificas un dato del pedimento antes de que la autoridad lo detecte. ¿Hay multa?", ["No, si es espontánea", "Sí, siempre", "Solo 50 %", "Depende del agente"], 0, "Art. 89 LA: no se imponen multas cuando la rectificación es espontánea.", "prevencion", "Medidas de prevención"], ["El reconocimiento encuentra mercancía no declarada por más del 10 % del valor. ¿Qué procede?", ["Embargo precautorio", "Nada, solo una nota", "Cancelar el padrón", "Devolverla al extranjero"], 0, "Art. 151 IV.", "embargo", "Embargo y PAMA"], ["Si la falta la cometió el agente aduanal, ¿quién paga la multa?", ["El agente o la agencia aduanal", "Siempre el importador", "El transportista", "Nadie"], 0, "Art. 195.", "reducciones", "Agravantes y reducciones"]];
   var box = document.getElementById('quizbox'), sc = document.getElementById('qscore');
-  var right = 0, done = 0;
+  var right = 0, done = 0, wrong = {};
   function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function render(){
-    box.innerHTML = ''; right = 0; done = 0; sc.textContent = '0 / ' + Q.length;
+    box.innerHTML = ''; right = 0; done = 0; wrong = {}; sc.textContent = '0 / ' + Q.length; var od = document.getElementById('qdiag'); if (od) od.remove();
     Q.forEach(function(q, k){
       var c = document.createElement('div'); c.className = 'qcard';
       var h = document.createElement('div'); h.className = 'qh'; h.innerHTML = '<span>Pregunta ' + (k + 1) + '</span>';
@@ -755,14 +907,140 @@ nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
           os.querySelectorAll('button').forEach(function(x){ if (x.textContent === q[1][q[2]]) x.classList.add('ok'); });
           fb.hidden = false; fb.textContent = (ok ? '¡Correcto! ' : 'Casi. La respuesta es: ' + q[1][q[2]] + '. ') + q[3];
           sc.textContent = right + ' / ' + Q.length + (done === Q.length ? ' · ' + (right >= 10 ? '¡Listo para el examen!' : 'Repasa las que fallaste') : '');
+          if (!ok) wrong[q[4]] = q[5];
+          if (done === Q.length) diag();
         });
         os.appendChild(b);
       });
       c.appendChild(h); c.appendChild(t); c.appendChild(os); c.appendChild(fb); box.appendChild(c);
     });
   }
+  function diag(){
+    var d = document.createElement('div'); d.className = 'diag'; d.id = 'qdiag';
+    var keys = Object.keys(wrong);
+    var h = document.createElement('b'); h.textContent = keys.length ? 'Tu diagnóstico: repasa estos temas' : 'Tu diagnóstico: dominas la unidad';
+    d.appendChild(h);
+    if (keys.length) { var ul = document.createElement('ul'); keys.forEach(function(k){ var li = document.createElement('li'); var a = document.createElement('a'); a.href = '#' + k; a.textContent = wrong[k]; li.appendChild(a); ul.appendChild(li); }); d.appendChild(ul); }
+    else { var p = document.createElement('p'); p.textContent = 'Acertaste todo. Repasa la reforma 2027 antes del examen, porque es lo más nuevo.'; d.appendChild(p); }
+    box.parentNode.appendChild(d);
+    if (window.__markStep) window.__markStep(4);
+  }
   document.getElementById('qreset').addEventListener('click', render);
   render();
+})();
+</script>
+
+<script>
+(function(){
+  // Modo resumen
+  var KEY = 'u7-resumen';
+  var b = document.getElementById('modebtn');
+  var on = true;
+  try { var v = localStorage.getItem(KEY); if (v !== null) on = v === '1'; } catch (e) {}
+  function apply(){ document.body.classList.toggle('resumen', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Modo resumen' : 'Modo completo'; }
+  b.addEventListener('click', function(){ on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} apply(); });
+  apply();
+  document.querySelectorAll('.moreb').forEach(function(btn){
+    btn.addEventListener('click', function(){ var s = btn.closest('section'); var o = s.classList.toggle('open'); btn.textContent = o ? 'Ocultar detalle' : 'Ver detalle'; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  });
+  // Si un enlace apunta a algo oculto, abre su sección
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    var m = t.closest('.more'); if (m) { var s = m.closest('section'); s.classList.add('open'); var bb = s.querySelector('.moreb'); if (bb) { bb.textContent = 'Ocultar detalle'; bb.setAttribute('aria-expanded', 'true'); } }
+  }, true);
+
+  // Juego
+  var G = [["Una empresa declara un valor menor al real y paga menos IGI.", "176 I", "130 % a 150 % de los impuestos omitidos"], ["Importa juguetes que necesitaban un permiso previo y no lo tiene.", "176 II", "250 % a 300 % del valor comercial"], ["Trae una mercancía cuya importación está prohibida.", "176 III", "250 % a 300 % del valor comercial"], ["Saca su mercancía del recinto fiscalizado sin que se la entreguen.", "176 VI", "250 % a 300 % del valor comercial declarado"], ["El proveedor que aparece en el pedimento no existe.", "176 XI", "250 % a 300 % del valor en aduana"], ["El camión entra por una aduana que no está autorizada.", "176 IX", "10 % a 20 % del valor"], ["Un pasajero no declara lo que trae y omite impuestos.", "176 I (pasajero)", "80 % a 120 % del valor comercial"], ["El pedimento se transmite con datos inexactos.", "184 III", "$2,640 a $3,750 por documento"], ["Entra al país con 15,000 dólares en efectivo y no los declara.", "184 VIII", "20 % a 40 % de lo que excede de 10,000 dólares"], ["Declara mal los datos de la NOM de información comercial.", "184 XIV", "2 % a 10 % del valor comercial"], ["No lleva el control de inventarios que exige el art. 59.", "185-A", "$27,070 a $54,180"], ["Usa el gafete de otra persona dentro del recinto fiscal.", "190", "$30,280 a $45,420"]];
+  var arts = G.map(function(x){ return x[1]; }), mults = G.map(function(x){ return x[2]; });
+  var card = document.getElementById('gcard');
+  var order, i, pts;
+  function sh(a){ a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+  function pick(pool, right){ var o = sh(pool.filter(function(x, k, arr){ return x !== right && arr.indexOf(x) === k; })).slice(0, 3); o.push(right); return sh(o); }
+  function el(tag, cls, txt){ var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  function start(){ order = sh(G); i = 0; pts = 0; show(); }
+  function show(){
+    card.innerHTML = '';
+    if (i >= order.length) {
+      card.appendChild(el('div', 'gcase', 'Terminaste: ' + pts + ' de ' + (order.length * 2) + ' aciertos.')); if (window.__markStep) window.__markStep(2);
+      card.appendChild(el('p', null, pts >= 20 ? 'Muy bien: ya te sabes los artículos y las multas.' : 'Repasa el mapa y vuelve a intentarlo.'));
+      var nv = el('div', 'gnav'); var again = el('button', null, 'Jugar otra vez'); again.type = 'button'; again.addEventListener('click', start); nv.appendChild(again); card.appendChild(nv); again.focus(); return;
+    }
+    var c = order[i];
+    var top = el('div', 'gtop'); top.appendChild(el('span', null, 'Caso ' + (i + 1) + ' de ' + order.length)); top.appendChild(el('span', 'gscore', pts + ' aciertos'));
+    card.appendChild(top);
+    card.appendChild(el('div', 'gcase', c[0]));
+    var fb = el('div', 'gfb'); fb.hidden = true;
+    function step(label, pool, right, next){
+      card.appendChild(el('div', 'gstep', label));
+      var box = el('div', 'gopts');
+      pick(pool, right).forEach(function(t){
+        var bt = el('button', null, (label.indexOf('rtículo') > -1 ? 'Art. ' : '') + t); bt.type = 'button';
+        bt.addEventListener('click', function(){
+          var ok = t === right; if (ok) pts++;
+          box.querySelectorAll('button').forEach(function(x){ x.disabled = true; if (x.textContent.replace('Art. ', '') === right) x.classList.add('ok'); });
+          if (!ok) bt.classList.add('no');
+          next(ok);
+        });
+        box.appendChild(bt);
+      });
+      card.appendChild(box);
+    }
+    step('1 · ¿Qué artículo es?', arts, c[1], function(ok1){
+      step('2 · ¿Cuál es la multa?', mults, c[2], function(ok2){
+        fb.hidden = false;
+        fb.textContent = (ok1 && ok2 ? '¡Perfecto! ' : 'Respuesta: ') + 'art. ' + c[1] + ' → ' + c[2] + '.';
+        card.appendChild(fb);
+        var nv = el('div', 'gnav'); nv.appendChild(el('span', 'gscore', pts + ' aciertos'));
+        var nx = el('button', null, i + 1 < order.length ? 'Siguiente caso' : 'Ver resultado'); nx.type = 'button';
+        nx.addEventListener('click', function(){ i++; show(); }); nv.appendChild(nx); card.appendChild(nv); nx.focus();
+      });
+    });
+  }
+  start();
+})();
+</script>
+
+<script>
+(function(){
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  // Ruta
+  var boxes = document.querySelectorAll('.route-steps input');
+  var saved = {}; try { saved = JSON.parse(ls('u7-ruta') || '{}'); } catch (e) {}
+  function upd(){
+    var n = 0; boxes.forEach(function(b){ var li = b.closest('li'); li.classList.toggle('done', b.checked); if (b.checked) n++; });
+    document.getElementById('rbar').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('rtxt').textContent = n + ' de ' + boxes.length + (n === boxes.length ? ' · ¡Unidad lista!' : '');
+  }
+  boxes.forEach(function(b){ b.checked = !!saved[b.dataset.step]; b.addEventListener('change', function(){ saved[b.dataset.step] = b.checked; ls('u7-ruta', JSON.stringify(saved)); upd(); }); });
+  upd();
+  window.__markStep = function(i){ var b = document.querySelector('.route-steps input[data-step="' + i + '"]'); if (b && !b.checked) { b.checked = true; saved[i] = true; ls('u7-ruta', JSON.stringify(saved)); upd(); } };
+
+  // Tarjetas
+  var C = [["¿Qué artículo describe las infracciones de importación y exportación?", "Art. 176 de la Ley Aduanera"], ["¿Qué artículo dice la multa de esas infracciones?", "Art. 178"], ["Multa por omitir impuestos al comercio exterior", "130 % a 150 % de lo omitido"], ["Multa por mercancía prohibida", "250 % a 300 % del valor comercial"], ["Multa a un pasajero que omite impuestos", "80 % a 120 % del valor comercial"], ["Multa si el proveedor o el domicilio son falsos", "250 % a 300 % del valor en aduana"], ["Rebaja por clasificar mal dentro de la misma partida", "66 % (art. 199 I)"], ["Rebaja por pagar la multa dentro de 30 días", "20 % (art. 199 II)"], ["¿Se suman las rebajas del art. 199?", "No: solo una, y ninguna si hay agravante"], ["Los tres agravantes del art. 198", "RFC de otro importador, documentos falsos y reincidencia"], ["¿Dónde está el delito de contrabando?", "Código Fiscal de la Federación, art. 102"], ["¿Hasta cuánto omitido no hay declaratoria de contrabando?", "$255,790 o el 10 % de los impuestos, lo que sea mayor"], ["Prisión si lo omitido es hasta $1,815,560", "3 meses a 5 años (art. 104 I CFF)"], ["Plazo para ofrecer pruebas en el PAMA", "10 días (art. 153)"], ["Plazo para resolver el PAMA", "4 meses desde que el expediente está integrado"], ["¿Hay multa si rectificas el pedimento espontáneamente?", "No (art. 89)"], ["¿Cuándo entra en vigor la reforma del 23-10-2026?", "1 de enero de 2027"], ["¿Cuándo se embarga por mercancía no declarada?", "Si excede más del 10 % del valor declarado (art. 151 IV)"]];
+  var card = document.getElementById('fc-card');
+  var dom = {}, queue, cur, back = false;
+  try { dom = JSON.parse(ls('u7-fc') || '{}'); } catch (e) {}
+  function build(){ queue = []; C.forEach(function(c, k){ if (!dom[k]) queue.push(k); }); for (var i = queue.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = queue[i]; queue[i] = queue[j]; queue[j] = t; } }
+  function draw(){
+    var n = Object.keys(dom).length;
+    document.getElementById('fc-bar').style.width = (n / C.length * 100) + '%';
+    document.getElementById('fc-txt').textContent = n + ' de ' + C.length + ' dominadas';
+    document.getElementById('fc-dom').textContent = queue.length ? 'Faltan ' + queue.length : '';
+    card.className = 'fc-card'; back = false;
+    if (!queue.length) { card.innerHTML = '<span class="side">Listo</span><span class="txt">Dominaste todas las tarjetas</span>'; document.getElementById('fc-pos').textContent = ''; window.__markStep && window.__markStep(3); return; }
+    cur = queue[0];
+    document.getElementById('fc-pos').textContent = 'Tarjeta ' + (cur + 1);
+    card.innerHTML = '<span class="side">Pregunta · toca para ver la respuesta</span><span class="txt"></span>';
+    card.querySelector('.txt').textContent = C[cur][0];
+  }
+  function flip(){ if (!queue.length) return; back = !back; card.classList.toggle('back', back); card.querySelector('.side').textContent = back ? 'Respuesta' : 'Pregunta · toca para ver la respuesta'; card.querySelector('.txt').textContent = C[cur][back ? 1 : 0]; }
+  card.addEventListener('click', flip);
+  card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  document.getElementById('fc-ok').addEventListener('click', function(){ if (!queue.length) return; dom[cur] = 1; ls('u7-fc', JSON.stringify(dom)); queue.shift(); draw(); });
+  document.getElementById('fc-rep').addEventListener('click', function(){ if (!queue.length) return; var k = queue.shift(); queue.splice(Math.min(3, queue.length), 0, k); draw(); });
+  document.getElementById('fc-reset').addEventListener('click', function(){ dom = {}; ls('u7-fc', '{}'); build(); draw(); });
+  build(); draw();
 })();
 </script>
 
