@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clase de infracciones aduaneras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Estilos de la página */
+:root{
+  --bg:#FBF8FC; --surface:#FFFFFF; --ink:#24203A; --muted:#625C78; --line:#E6DFEE;
+  --pink:#F47FA8; --pink-soft:#FDE6EF; --mint:#3DBE9C; --mint-soft:#DDF5EE; --lemon:#F7C948; --lemon-soft:#FDF3D3;
+  --lilac:#8E7CE6; --lilac-soft:#ECE8FC; --ink-strong:#16132A;
+  --good:#1F8A5B; --bad:#C2413A;
+  --f-display:"Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17142A; --surface:#211D38; --ink:#EEEAF8; --muted:#ABA4C4; --line:#37315A;
+  --pink:#FF94BA; --pink-soft:#3A2440; --mint:#5ED6B6; --mint-soft:#1B3836; --lemon:#FFD866; --lemon-soft:#3A3322;
+  --lilac:#A897FF; --lilac-soft:#2C2752; --ink-strong:#FFFFFF; --good:#5ED6A0; --bad:#FF8A80; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#17142A; --surface:#211D38; --ink:#EEEAF8; --muted:#ABA4C4; --line:#37315A;
+  --pink:#FF94BA; --pink-soft:#3A2440; --mint:#5ED6B6; --mint-soft:#1B3836; --lemon:#FFD866; --lemon-soft:#3A3322;
+  --lilac:#A897FF; --lilac-soft:#2C2752; --ink-strong:#FFFFFF; --good:#5ED6A0; --bad:#FF8A80; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body)}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--f-display);color:var(--ink-strong);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:600}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+a{color:var(--lilac)}
+.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding-block:36px 28px}
+.eyebrow{font:600 .78rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:700;margin-top:10px}
+.hero h1 span{color:var(--pink)}
+.hero p.lead{margin-top:14px;color:var(--muted);max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font:600 .8rem/1 var(--f-body);padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.chip b{font-family:var(--f-mono)}
+.toys{position:relative;aspect-ratio:1/1;max-width:100%}
+.toys canvas{width:100%;height:100%;display:block}
+
+/* Nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:10px max(16px, env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{display:inline-block;font:600 .85rem/1 var(--f-body);color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--lilac-soft);color:var(--ink-strong);outline:none}
+
+section{padding-top:44px;display:grid;gap:18px;scroll-margin-top:70px}
+.sec-head{display:flex;gap:14px;align-items:center}
+.sec-head>div{min-width:0}
+.sec-head .kicker{overflow-wrap:anywhere}
+.badge{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 1.2rem/1 var(--f-display);color:#fff}
+.b1{background:var(--lilac)} .b2{background:var(--pink)} .b3{background:var(--mint)} .b4{background:var(--lemon);color:#3a2d00}
+.kicker{color:var(--muted);font-size:.95rem}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;min-width:0}
+.card p,.card li{color:var(--ink)}
+.card ul,.card ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.quote{font-family:var(--f-display);font-size:1.25rem;font-weight:500;color:var(--ink-strong);background:var(--lilac-soft);border-radius:18px;padding:18px 20px}
+
+/* Estructura MOA */
+.parts{display:grid;gap:8px;counter-reset:p}
+.part{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.part .n{font:700 1.1rem/38px var(--f-display);text-align:center;border-radius:12px;background:var(--lilac-soft);color:var(--lilac)}
+.part small{color:var(--muted);display:block}
+.formato{display:flex;flex-wrap:wrap;gap:6px}
+.formato span{font:600 .82rem/1 var(--f-mono);padding:8px 10px;border-radius:10px;background:var(--lemon-soft);color:var(--ink-strong)}
+
+/* Actores */
+.actors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tag{display:inline-block;font:600 .8rem/1 var(--f-body);padding:7px 10px;border-radius:999px;margin:3px 4px 3px 0}
+.t-gov{background:var(--lilac-soft);color:var(--ink-strong)} .t-priv{background:var(--pink-soft);color:var(--ink-strong)} .t-oth{background:var(--lemon-soft);color:var(--ink-strong)}
+
+/* Caso */
+.case{background:linear-gradient(135deg,var(--pink-soft),var(--lilac-soft));border-radius:22px;padding:22px;display:grid;gap:10px}
+.case h3{font-size:1.4rem}
+
+/* Clasificador */
+.classify{display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer;display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:500}
+.opts input{accent-color:var(--pink)}
+.opts label:has(input:checked){border-color:var(--pink);background:var(--pink-soft)}
+.result{border-radius:18px;padding:18px;background:var(--mint-soft);display:grid;gap:6px}
+.result .code{font:700 clamp(1.6rem,5vw,2.2rem)/1 var(--f-mono);color:var(--ink-strong)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem;color:var(--muted)}
+.ladder b{font-family:var(--f-mono);color:var(--ink-strong);background:var(--surface);padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+
+/* Calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field input{font:600 1.2rem var(--f-mono);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-strong);width:100%}
+.field input:focus-visible{outline:3px solid var(--lilac);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;font-family:var(--f-mono)}
+tr.total td{font-weight:700;color:var(--ink-strong);border-bottom:0;background:var(--lemon-soft)}
+tr.total td:first-child{border-radius:12px 0 0 12px} tr.total td:last-child{border-radius:0 12px 12px 0}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+
+/* Documentos */
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.doc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.doc input{margin-top:4px;accent-color:var(--mint);width:18px;height:18px;flex:none}
+.doc:has(input:checked){background:var(--mint-soft);border-color:var(--mint)}
+.doc small{display:block;color:var(--muted)}
+.nope{display:flex;flex-wrap:wrap;gap:8px}
+.nope span{font-size:.85rem;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px dashed var(--line);color:var(--muted)}
+.nope span b{color:var(--bad)}
+.progress{font:600 .9rem var(--f-body);color:var(--muted)}
+
+/* Flujo */
+.flow{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:16px}
+.step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 1.05rem var(--f-display);background:var(--surface);border:2px solid var(--pink);color:var(--ink-strong);z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.step div{padding-top:8px}
+.step small{color:var(--muted)}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fork span{padding:10px 12px;border-radius:12px;font-size:.9rem}
+.green{background:var(--mint-soft)} .red{background:var(--pink-soft)}
+
+/* Riesgos */
+.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.risk{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev);border-radius:14px;padding:14px;display:grid;gap:4px}
+.risk .lvl{font:600 .72rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--sev)}
+
+/* Propuesta */
+.prop{display:grid;gap:10px}
+.prop .card{grid-template-columns:auto 1fr;align-items:start;column-gap:14px}
+.prop .ic{width:36px;height:36px;border-radius:10px;background:var(--mint-soft);display:grid;place-items:center;font:700 .95rem var(--f-display);color:var(--ink-strong)}
+
+/* Preguntas */
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;font:600 1.05rem/1.35 var(--f-display);color:var(--ink-strong);padding:14px 0;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:16px}
+summary:focus-visible{outline:3px solid var(--lilac);outline-offset:4px;border-radius:8px}
+
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:grid;gap:8px}
+footer ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+
+
+/* Evidencia */
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure.ev{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;scroll-margin-top:70px}
+figure.ev a.shot{display:block;background:#fff;border-bottom:1px solid var(--line)}
+figure.ev img{display:block;width:100%;height:auto}
+figure.ev figcaption{padding:12px 14px;display:grid;gap:6px;font-size:.9rem}
+figure.ev figcaption b{color:var(--ink-strong)}
+.src{display:inline-flex;gap:6px;align-items:center;font:600 .82rem/1.3 var(--f-body);color:var(--lilac);text-decoration:none}
+.src:hover{text-decoration:underline}
+.proof{font:600 .82rem var(--f-body);color:var(--lilac);text-decoration:none;border-bottom:1px dashed currentColor}
+.seal{display:flex;gap:10px;align-items:center;background:var(--mint-soft);border-radius:14px;padding:12px 14px;font-size:.92rem}
+.seal b{color:var(--ink-strong)}
+/* Pedimento */
+.ped-key{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem}
+.ped-key span{padding:6px 10px;border-radius:999px;font-weight:600;color:var(--ink-strong)}
+.k-of{background:var(--mint-soft)} .k-ej{background:var(--lemon-soft)} .k-nt{background:var(--line)}
+.ped{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.ped-top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;padding:14px 18px;background:var(--ink-strong);color:var(--bg)}
+.ped-top b{font:700 1.05rem var(--f-mono);letter-spacing:.06em}
+.ped-top span{font:600 .74rem var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.pblock{border-top:1px solid var(--line)}
+.pblock>h3{display:flex;gap:10px;align-items:center;padding:12px 18px;background:var(--bg);font-size:1.05rem}
+.pn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 .9rem var(--f-display);background:var(--pink);color:#fff;flex:none}
+.prow{display:grid;grid-template-columns:140px minmax(0,200px) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:10px 18px;border-top:1px dashed var(--line)}
+.pf{font:600 .72rem/1.35 var(--f-mono);letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
+.pv{font:700 .92rem/1.35 var(--f-mono);color:var(--ink-strong);padding:4px 8px;border-radius:8px;justify-self:start;overflow-wrap:anywhere}
+.pv.of{background:var(--mint-soft)} .pv.ej{background:var(--lemon-soft)} .pv.nt{background:var(--line)}
+.prow p{font-size:.9rem;min-width:0}
+.prow p small{color:var(--muted);font-size:.78rem}
+.ped-liq{padding:4px 10px 12px;overflow-x:auto}
+.ped-liq td:first-child{font-family:var(--f-mono);font-weight:700}
+.ped-note{padding:0 18px 16px;font-size:.88rem;color:var(--muted)}
+@media (max-width:680px){.prow{grid-template-columns:minmax(0,1fr)}}
+/* Pedimento real señalado */
+.pform-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.pform{min-width:860px;padding:14px}
+.pform table{table-layout:fixed;border-collapse:collapse;width:100%;margin:0 0 -1.5px;font-variant-numeric:tabular-nums}
+.pform td{border:1.5px solid var(--ink);padding:6px 8px;vertical-align:top;text-align:left}
+.pform .hd td{background:var(--ink-strong);color:var(--bg);font:700 .78rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:6px}
+.pform .hd td.pg{text-align:right;letter-spacing:0;text-transform:none;font-weight:500}
+.lb{display:flex;gap:6px;align-items:center;font:700 .66rem/1.25 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pform td b{display:block;font:700 .84rem/1.35 var(--f-mono);color:var(--ink-strong);margin-top:3px;overflow-wrap:anywhere}
+.pform td small{display:block;color:var(--muted);font-size:.72rem}
+.pform .sheet{margin-top:22px}
+.pform .sheet-t{font:600 .8rem var(--f-body);color:var(--muted);margin-bottom:6px}
+.pform .pt td{font:600 .7rem/1.3 var(--f-mono);color:var(--ink-strong);padding:5px 4px}
+.pform .pt tr.hd td{color:var(--bg);font:700 .78rem/1.2 var(--f-body)}
+.pform .pt th{font:700 .62rem/1.2 var(--f-body);text-transform:uppercase;color:var(--muted);border:1.5px solid var(--ink);padding:5px 6px;text-align:left}
+a.nb{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font:700 .66rem/1 var(--f-body);text-decoration:none;letter-spacing:0}
+a.nb:hover,a.nb:focus-visible{outline:2px solid var(--ink-strong);outline-offset:1px}
+.real-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.real-card div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;min-width:0}
+.real-card span{font:600 .72rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.real-card b{font:700 1rem/1.3 var(--f-mono);color:var(--ink-strong);overflow-wrap:anywhere}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:.92rem}
+.checks li::before{content:"✓";font-weight:700;color:var(--good)}
+.warn{background:var(--lemon-soft);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--ink-strong)}
+.legend-g{display:grid;gap:8px}
+.legend-g h3{margin-top:10px}
+.els{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.els li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;scroll-margin-top:80px}
+.els li:target{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+.els .nb{width:28px;height:28px;font-size:.8rem}
+.els b{color:var(--ink-strong);font-size:.9rem}
+.els code{display:inline-block;margin:3px 0;font:600 .8rem/1.35 var(--f-mono);padding:3px 7px;border-radius:7px;background:var(--mint-soft);color:var(--ink-strong);overflow-wrap:anywhere}
+.els p{font-size:.86rem;color:var(--muted)}
+@media (max-width:680px){.els{grid-template-columns:1fr}.real-card{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.evs{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .hero{grid-template-columns:1fr}
+  .toys{max-width:260px;justify-self:center;order:-1}
+  .grid2,.actors,.docs,.risks,.calc{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===================== Rediseño visual ===================== */
+body{background:
+  radial-gradient(900px 640px at -10% -5%, color-mix(in srgb, var(--pink) 16%, transparent), transparent 62%),
+  radial-gradient(820px 620px at 110% 18%, color-mix(in srgb, var(--lilac) 16%, transparent), transparent 62%),
+  radial-gradient(760px 560px at 40% 108%, color-mix(in srgb, var(--mint) 14%, transparent), transparent 62%),
+  var(--bg);background-attachment:fixed}
+.wrap{max-width:1120px}
+/* Barra de lectura */
+.readbar{position:fixed;left:0;right:0;top:0;height:4px;z-index:20;pointer-events:none}
+.readbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lilac),var(--mint));border-radius:0 4px 4px 0}
+/* Portada */
+.hero{margin-top:22px;padding:clamp(24px,4.5vw,56px);border-radius:34px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--pink-soft),var(--lilac-soft) 55%,var(--mint-soft));border:1px solid var(--line);
+  box-shadow:0 40px 80px -50px rgba(70,30,110,.55)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-200px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--lemon) 40%,transparent),transparent 70%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);color:var(--ink-strong);border:1px solid var(--line)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.hero h1{font-size:clamp(2.7rem,7.4vw,5rem);letter-spacing:-.025em;line-height:1}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--pink),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.08rem;color:var(--ink)}
+.chip{padding:10px 14px;font-size:.86rem;background:var(--surface);box-shadow:0 3px 0 var(--line)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font:700 .95rem/1 var(--f-body);text-decoration:none;
+  background:var(--ink-strong);color:var(--bg);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.btn.alt{background:var(--surface);color:var(--ink-strong);border:1.5px solid var(--line)}
+.team{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.team span{font:500 .78rem/1 var(--f-body);padding:7px 10px;border-radius:999px;background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--muted);border:1px solid var(--line)}
+/* Menú */
+nav.toc{margin-top:18px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;
+  margin-inline:0;padding:6px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{transition:background .15s,color .15s}
+nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
+/* Secciones como tarjetas grandes */
+.wrap>section{margin-top:28px;padding:clamp(20px,3.4vw,44px);background:color-mix(in srgb,var(--surface) 88%,transparent);
+  border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 60px -48px rgba(50,20,90,.5);scroll-margin-top:84px}
+.wrap>section :is(.card,.part,figure.ev,.risk,.doc,.els li,.real-card>div,.ped,.pform-wrap,.opts label,.step-box){background:var(--bg)}
+.sec-head{padding-bottom:16px;border-bottom:1.5px dashed var(--line)}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.015em}
+.badge{width:56px;height:56px;border-radius:18px;font-size:1.35rem;box-shadow:0 14px 26px -14px rgba(0,0,0,.45);transform:rotate(-4deg)}
+.b1{background:linear-gradient(135deg,var(--lilac),var(--pink))}
+.b2{background:linear-gradient(135deg,var(--pink),var(--lemon))}
+.b3{background:linear-gradient(135deg,var(--mint),var(--lilac))}
+.b4{background:linear-gradient(135deg,var(--lemon),var(--mint))}
+.card,.part,.risk,.doc,figure.ev{transition:transform .18s,box-shadow .18s}
+.card:hover,.part:hover,.risk:hover,.doc:hover{transform:translateY(-2px);box-shadow:0 16px 30px -24px rgba(40,20,70,.6)}
+.quote{font-size:clamp(1.2rem,2.6vw,1.55rem);position:relative;padding:22px 24px 22px 56px}
+.quote::before{content:"“";position:absolute;left:18px;top:4px;font:700 3.4rem/1 var(--f-display);color:var(--lilac)}
+/* Evidencias: galería pareja */
+#evidencia .evs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#evidencia figure.ev a.shot{aspect-ratio:4/3;overflow:hidden}
+#evidencia figure.ev img{height:100%;object-fit:cover;object-position:top;transition:transform .35s}
+figure.ev:hover img{transform:scale(1.03)}
+figure.ev a.shot{cursor:zoom-in}
+/* Desplegables */
+details.fold{border:1.5px solid var(--line);border-radius:22px;background:var(--bg);overflow:hidden;scroll-margin-top:84px}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;font:600 1.1rem/1.25 var(--f-display);color:var(--ink-strong)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink);font:700 1rem var(--f-mono)}
+details.fold>summary small{display:block;font:500 .86rem/1.3 var(--f-body);color:var(--muted);margin-top:3px}
+details.fold>summary::after{content:"";flex:none;margin-left:auto;width:11px;height:11px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>summary:hover{background:color-mix(in srgb,var(--pink-soft) 50%,transparent)}
+.fold-body{padding:4px 16px 20px;display:grid;gap:14px}
+/* Visor de imágenes */
+.viewer{position:fixed;inset:0;z-index:30;background:rgba(12,10,24,.82);display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.viewer figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:grid;gap:10px;overflow:auto}
+.viewer img{width:100%;height:auto;border-radius:14px;background:#fff}
+.viewer .viewer-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#fff;font-size:.9rem}
+.viewer .viewer-bar a{color:#fff;font-weight:600}
+.viewer button{font:700 .9rem var(--f-body);border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#16132A;cursor:pointer}
+/* Botón arriba */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:15;width:48px;height:48px;border-radius:50%;border:0;
+  background:var(--ink-strong);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 28px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:22px;height:22px}
+/* Pie */
+footer{margin-top:28px;padding:clamp(20px,3vw,36px);border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent)}
+/* Aparición suave */
+.js .wrap>section{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .wrap>section.in{opacity:1;transform:none}
+@media (max-width:680px){
+  .hero{border-radius:26px}
+  .wrap>section{border-radius:24px;margin-top:20px}
+  nav.toc{border-radius:18px}
+  .badge{width:48px;height:48px;font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.js .wrap>section{opacity:1;transform:none}}
+
+/* ===== Unidad 7 ===== */
+.hero-art{display:grid;place-items:center}
+.hero-art svg{width:min(100%,340px);height:auto;filter:drop-shadow(0 24px 30px rgba(40,20,70,.25))}
+.board{background:#1f3b2f;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.06),transparent 40%),radial-gradient(circle at 80% 90%,rgba(255,255,255,.05),transparent 45%);
+  border:12px solid #8a5a33;border-radius:18px;padding:clamp(18px,3vw,30px);color:#f4f1e6;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 20px 40px -30px rgba(0,0,0,.6)}
+.board h3{font:700 clamp(1.6rem,4vw,2.2rem)/1.1 "Caveat",cursive;color:#fff7c2;margin-bottom:10px}
+.board .chalk{font:500 clamp(1.15rem,2.6vw,1.4rem)/1.35 "Caveat",cursive;color:#f4f1e6}
+.board ol{margin:6px 0 0;padding-left:1.3em;display:grid;gap:2px}
+.board .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.board .u{text-decoration:underline;text-decoration-color:#ffd6e7;text-underline-offset:4px}
+.board small{display:block;font:500 .78rem var(--f-body);color:#cfe3d6;margin-top:10px}
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+.tbl table{min-width:620px}
+.tbl th{font:700 .74rem/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--lilac-soft);position:sticky;top:0}
+.tbl td{font-size:.93rem;vertical-align:top}
+.tbl td b{color:var(--ink-strong)}
+.tbl td .m{font:700 .9rem var(--f-mono);color:var(--ink-strong);white-space:nowrap}
+.pill{display:inline-block;font:700 .72rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+.p-pink{background:var(--pink-soft);color:var(--ink-strong)} .p-mint{background:var(--mint-soft);color:var(--ink-strong)} .p-lemon{background:var(--lemon-soft);color:var(--ink-strong)} .p-lilac{background:var(--lilac-soft);color:var(--ink-strong)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vs .card h3{display:flex;gap:10px;align-items:center}
+.vs dl{margin:0;display:grid;gap:8px}
+.vs dt{font:700 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vs dd{margin:0}
+.frs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.frs .n{font:700 .95rem/40px var(--f-mono);text-align:center;border-radius:12px;background:var(--pink-soft);color:var(--ink-strong)}
+.frs small{display:block;color:var(--muted);margin-top:2px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini .card b.big{font:700 1.5rem/1.1 var(--f-mono);color:var(--ink-strong)}
+.scen{display:grid;gap:12px}
+.scen details{border:1.5px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
+.scen summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.scen summary::-webkit-details-marker{display:none}
+.scen summary .q{font:600 1.02rem/1.35 var(--f-display);color:var(--ink-strong)}
+.scen summary .tag2{flex:none;font:700 .8rem/32px var(--f-mono);width:32px;text-align:center;border-radius:10px;background:var(--lemon-soft);color:var(--ink-strong)}
+.scen .ans{padding:0 18px 18px 62px;display:grid;gap:8px}
+.scen .ans .m{font:700 .95rem var(--f-mono);color:var(--ink-strong)}
+.calc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.calc2 .opts label{width:100%}
+.out{border-radius:20px;padding:20px;background:var(--mint-soft);display:grid;gap:8px}
+.out .range{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 var(--f-mono);color:var(--ink-strong)}
+.out .warn2{border-radius:12px;padding:10px 12px;font-size:.9rem;background:var(--surface);border:1px solid var(--line)}
+.quiz{display:grid;gap:14px}
+.qcard{border:1.5px solid var(--line);border-radius:20px;background:var(--bg);padding:18px;display:grid;gap:10px}
+.qcard .qh{display:flex;justify-content:space-between;gap:10px;font:600 .82rem var(--f-body);color:var(--muted)}
+.qcard .qq{font:600 1.08rem/1.4 var(--f-display);color:var(--ink-strong)}
+.qcard .qo{display:grid;gap:8px}
+.qcard button.o{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.4 var(--f-body)}
+.qcard button.o:hover{border-color:var(--lilac)}
+.qcard button.o:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.qcard button.o.ok{border-color:var(--good);background:var(--mint-soft)}
+.qcard button.o.no{border-color:var(--bad);background:var(--pink-soft)}
+.qcard .fb{font-size:.92rem;border-radius:12px;padding:10px 12px;background:var(--lilac-soft)}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qbar .score{font:700 1.1rem var(--f-mono);color:var(--ink-strong)}
+.qbar button{font:700 .9rem var(--f-body);border:0;border-radius:999px;padding:11px 18px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
+.qbar button.alt{background:var(--surface);color:var(--ink-strong);border:1.5px solid var(--line)}
+.timeline{display:grid;gap:0}
+.tl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl b.d{font:700 .9rem var(--f-mono);color:var(--ink-strong)}
+@media (max-width:680px){
+  .board .row,.vs,.frs,.mini,.calc2{grid-template-columns:1fr}
+  .board{border-width:8px}
+  .scen .ans{padding-left:18px}
+  .tl{grid-template-columns:1fr;gap:4px}
+  .tbl table{min-width:0}
+  .tbl thead{display:none}
+  .tbl tr{display:grid;gap:4px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{border:0;padding:0}
+  .tbl td:first-child{font-weight:600;color:var(--ink-strong)}
+  .tbl td .m{white-space:normal}
+}
+
+/* ===== Tema sobrio (sobrescribe el estilo juvenil) ===== */
+:root{--bg:#F5F3EE;--surface:#FFFFFF;--ink:#1D2330;--muted:#5A6271;--line:#E1DDD3;
+  --pink:#8C2F39;--pink-soft:#F2E3E4;--mint:#2E6B56;--mint-soft:#E0EDE7;--lemon:#A9843A;--lemon-soft:#F3EBDA;
+  --lilac:#1F3A5F;--lilac-soft:#E2E8F0;--ink-strong:#111722;--good:#2E6B56;--bad:#8C2F39;
+  --f-display:"Source Serif 4",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
+  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
+  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}
+body{background:var(--bg);font-size:16px}
+.readbar i{background:var(--lemon);border-radius:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em}
+/* Portada tipo expediente */
+.hero{background:var(--ink-strong);color:#E9ECF1;border:0;border-radius:18px;box-shadow:0 30px 60px -40px rgba(0,0,0,.6);grid-template-columns:1.35fr 1fr}
+:root[data-theme="dark"] .hero{background:#0B0E13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#0B0E13;border:1px solid var(--line)}}
+.hero::after{display:none}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.02em;line-height:1.05}
+.hero h1 span{display:inline;background:none;-webkit-background-clip:initial;background-clip:initial;color:#D6B46A}
+.hero p.lead{color:#C9CED8}
+.eyebrow{background:transparent;color:#D6B46A;border:1px solid rgba(214,180,106,.45);border-radius:6px;padding:7px 12px;letter-spacing:.14em}
+.eyebrow::before{background:#D6B46A;border-radius:1px}
+.chip{background:rgba(255,255,255,.06);color:#E9ECF1;border:1px solid rgba(255,255,255,.16);box-shadow:none;border-radius:6px}
+.chip b{color:#fff}
+.btn{border-radius:8px;background:#D6B46A;color:#111722}
+.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.facts{display:grid;gap:12px;align-self:stretch;align-content:center}
+.fact{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.fact b{display:block;font:600 clamp(1.4rem,3.2vw,1.9rem)/1.1 var(--f-display);color:#fff}
+.fact span{display:block;margin-top:4px;font-size:.85rem;color:#AEB5C2}
+.fact i{font-style:normal;font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A}
+/* Menú y secciones */
+nav.toc{border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+nav.toc a{border-radius:6px}
+nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
+.wrap>section{border-radius:16px;background:var(--surface);box-shadow:0 1px 0 var(--line),0 18px 40px -36px rgba(0,0,0,.35)}
+.sec-head{border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem)}
+.badge{transform:none;width:44px;height:44px;border-radius:8px;font:600 1.05rem/1 var(--f-display);box-shadow:none;background:var(--lilac);color:#fff}
+.b1,.b2,.b3,.b4{background:var(--lilac);color:#fff}
+.b2{background:var(--pink)} .b3{background:var(--mint)} .b4{background:var(--lemon);color:#111722}
+.card,.part,.risk,.doc,figure.ev,.frs li,.qcard,.scen details,details.fold{border-radius:10px}
+.card:hover,.part:hover,.risk:hover,.doc:hover{transform:none;box-shadow:none}
+.quote{border-radius:10px;background:var(--lilac-soft);font-family:var(--f-display);font-weight:500;font-style:italic}
+.quote::before{color:var(--lemon)}
+.pill{border-radius:4px}
+.frs .n{border-radius:6px;background:var(--lilac-soft);color:var(--lilac);font-weight:700}
+.tbl{border-radius:10px}
+.tbl th{background:var(--bg)}
+.scen summary .tag2{border-radius:6px;background:var(--lilac-soft);color:var(--lilac)}
+.out{border-radius:12px;background:var(--lilac-soft)}
+.opts label{border-radius:8px}
+.opts label:has(input:checked){border-color:var(--lilac);background:var(--lilac-soft)}
+.opts input{accent-color:var(--lilac)}
+.qcard button.o{border-radius:8px}
+.qbar button{border-radius:8px}
+.warn{border-radius:10px;border-left:4px solid var(--lemon)}
+.totop{border-radius:10px}
+/* Pizarrón más sobrio */
+.board{background:#1E2A26;border:0;border-left:6px solid #A9843A;border-radius:12px;box-shadow:none;background-image:none}
+.board h3{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--f-display);color:#F3EBDA;letter-spacing:0}
+.board .chalk{font:400 1rem/1.55 var(--f-body);color:#DDE5E0}
+.board .u{text-decoration:none;display:block;font:700 .74rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A;margin-bottom:6px}
+.board small{color:#9FB2AA}
+@media (max-width:680px){.hero{grid-template-columns:1fr}}
+
+.corto{border-left:4px solid var(--lemon);background:var(--lemon-soft);border-radius:10px;padding:14px 18px}
+.corto-t{display:block;font:700 .72rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong);margin-bottom:8px}
+.corto ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.corto li{font-size:1rem;color:var(--ink)}
+.corto b{color:var(--ink-strong)}
+.moreb{justify-self:start;font:600 .9rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink-strong);border-radius:8px;padding:10px 16px;cursor:pointer;display:none}
+.moreb:hover{border-color:var(--lilac)}
+.more{display:grid;gap:18px}
+body.resumen .more{display:none}
+body.resumen section.open .more{display:grid}
+body.resumen .moreb{display:inline-block}
+.modebtn{font:700 .82rem/1 var(--f-body);border:0;border-radius:6px;padding:9px 12px;margin-right:6px;cursor:pointer;background:var(--lemon);color:#111722;white-space:nowrap}
+.modebtn[aria-pressed="false"]{background:var(--lilac-soft);color:var(--ink-strong)}
+/* Mapa */
+.map{display:grid;gap:10px}
+.map-h,.route{display:grid;grid-template-columns:1.3fr 22px .8fr 22px 1.2fr 22px 1.3fr;align-items:stretch;gap:6px}
+.map-h span{font:700 .72rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.route .box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.93rem;color:var(--ink)}
+.route .box b{display:block;font:600 1rem/1.25 var(--f-display);color:var(--ink-strong)}
+.route .box.a{border-left:4px solid var(--lilac)} .route .box.m{border-left:4px solid var(--lemon)} .route .box.d{border-left:4px solid var(--pink)}
+.route .arr{display:grid;place-items:center;color:var(--muted);font-weight:700}
+.tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trick{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.trick b{color:var(--ink-strong)}
+/* Juego */
+.game{display:grid;gap:14px}
+.gcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:clamp(16px,3vw,24px);display:grid;gap:14px}
+.gtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
+.gcase{font:600 clamp(1.1rem,2.6vw,1.35rem)/1.35 var(--f-display);color:var(--ink-strong)}
+.gstep{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gopts button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.35 var(--f-body)}
+.gopts button:hover{border-color:var(--lilac)}
+.gopts button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.gopts button.ok{border-color:var(--good);background:var(--mint-soft)}
+.gopts button.no{border-color:var(--bad);background:var(--pink-soft)}
+.gopts button[disabled]{cursor:default}
+.gfb{border-radius:10px;padding:12px 14px;background:var(--lilac-soft);font-size:.95rem}
+.gnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.gnav button{font:700 .9rem var(--f-body);border:0;border-radius:8px;padding:11px 18px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
+.gscore{font:700 1rem var(--f-mono);color:var(--ink-strong)}
+@media (max-width:860px){
+  .map-h{display:none}
+  .route{grid-template-columns:1fr;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}
+  .route .arr{transform:rotate(90deg);height:14px}
+  .tricks,.gopts{grid-template-columns:1fr}
+}
+
+.route-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st}
+.route-steps li{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:6px;align-content:start;position:relative}
+.route-steps li.done{border-color:var(--good);background:var(--mint-soft)}
+.route-steps .st{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.route-steps a{font:600 1rem/1.3 var(--f-display);color:var(--ink-strong);text-decoration:none}
+.route-steps a:hover{text-decoration:underline}
+.route-steps small{color:var(--muted)}
+.route-steps label{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--ink);cursor:pointer;margin-top:4px}
+.route-steps input{accent-color:var(--good);width:16px;height:16px}
+.rprog{display:flex;align-items:center;gap:12px}
+.rprog .bar{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.rprog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.rprog b{font:700 .95rem var(--f-mono);color:var(--ink-strong)}
+.fc{display:grid;gap:12px}
+.fc-card{min-height:190px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:clamp(18px,3vw,28px);display:grid;place-content:center;text-align:center;gap:10px;cursor:pointer}
+.fc-card .side{font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fc-card .txt{font:600 clamp(1.15rem,2.8vw,1.45rem)/1.35 var(--f-display);color:var(--ink-strong)}
+.fc-card.back{background:var(--lilac-soft);border-color:var(--lilac)}
+.fc-card:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fc-actions button{font:700 .9rem var(--f-body);border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink-strong)}
+.fc-actions button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.fc-actions button.rep{background:var(--pink-soft)}
+.fc-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
+.diag{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:16px 18px;display:grid;gap:8px}
+.diag b{color:var(--ink-strong)}
+.diag ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+@media (max-width:860px){.route-steps{grid-template-columns:1fr}}
+
+.scen summary{justify-content:flex-start;text-align:left;align-items:center}
+.scen summary .q{flex:1;text-align:left}
+.fc-actions button.ok{color:var(--bg)}
+
+.badge{font-size:.95rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.b1,:root:not([data-theme="light"]) .badge.b2,:root:not([data-theme="light"]) .badge.b3{color:#111722}}
+:root[data-theme="dark"] .badge.b1,:root[data-theme="dark"] .badge.b2,:root[data-theme="dark"] .badge.b3{color:#111722}
+.legend3{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.9rem;color:var(--muted)}
+.v{display:inline-block;font:700 .74rem/1 var(--f-body);padding:6px 9px;border-radius:6px;color:var(--ink-strong);white-space:nowrap}
+.v.ok{background:var(--mint-soft);box-shadow:inset 3px 0 0 var(--good)}
+.v.mid{background:var(--lemon-soft);box-shadow:inset 3px 0 0 var(--lemon)}
+.v.ej{background:var(--lilac-soft);box-shadow:inset 3px 0 0 var(--lilac)}
+.v.no{background:var(--pink-soft);box-shadow:inset 3px 0 0 var(--bad)}
+.vgrid{display:grid;gap:14px}
+.vcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:clamp(16px,2.6vw,22px);display:grid;gap:12px;scroll-margin-top:80px}
+.vcard>h3{margin:0;font:600 clamp(1.15rem,2.6vw,1.35rem)/1.25 var(--f-display);color:var(--ink-strong);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.vcard>h3 .k{font:700 .8rem/1 var(--f-mono);color:var(--muted)}
+.simple{border-radius:10px;background:var(--lilac-soft);padding:12px 14px;font-size:1.02rem;color:var(--ink-strong)}
+.simple b{font-weight:700}
+.vrow{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.vlab{font:700 .7rem/1.5 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vrow ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.vrow li{font-size:.96rem}
+.vrow .art{font:700 .78rem var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.real{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.real>div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:8px;align-content:start}
+.real b.n{font:600 clamp(1.5rem,3.6vw,2rem)/1 var(--f-display);color:var(--ink-strong)}
+.real h3{margin:0;font:600 1.05rem/1.3 var(--f-display);color:var(--ink-strong)}
+.real p{margin:0;font-size:.94rem}
+.real .hint{margin:0}
+.pol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
+.pol>li{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px 16px 60px;position:relative;display:grid;gap:6px}
+.pol>li::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:8px;background:var(--mint);color:var(--bg);display:grid;place-items:center;font:700 .95rem var(--f-body)}
+.pol h3{margin:0;font:600 1.08rem/1.3 var(--f-display);color:var(--ink-strong)}
+.pol p{margin:0;font-size:.95rem}
+.pol .who{font:700 .72rem/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.answer{border-left:4px solid var(--mint);background:var(--mint-soft);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.answer p{margin:0;font-size:1.02rem;color:var(--ink-strong)}
+.copyb{justify-self:start;font:700 .88rem var(--f-body);border:0;border-radius:8px;padding:10px 16px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
+.task{border:2px solid var(--lemon);border-radius:14px;padding:16px 18px;background:var(--lemon-soft);display:grid;gap:6px}
+.task b{color:var(--ink-strong)}
+.quote.prof{font-style:normal}
+@media (max-width:760px){.vrow{grid-template-columns:1fr;gap:4px}.real{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="readbar" aria-hidden="true"><i id="prog"></i></div>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Derecho Aduanero · UVM · Clase del 2 de diciembre de 2026</div>
+      <h1>Infracciones y <span>sanciones</span></h1>
+      <p class="lead">Todo lo que se dijo en la clase, explicado fácil y revisado contra la Ley Aduanera y el Código Fiscal vigentes. Al final está la tarea que dejó el profe: las políticas de prevención del Estado mexicano.</p>
+      <div class="chips"><span class="chip">Ley Aduanera <b>arts. 146–200</b></span><span class="chip">CFF <b>arts. 102–107</b></span><span class="chip">Participaciones <b>1 décima</b></span></div>
+      <div class="hero-cta"><a class="btn" href="#tarea">Ver la tarea</a><a class="btn alt" href="#concepto">Empezar los apuntes</a></div>
+    </div>
+    <div class="facts" aria-label="Resumen de la clase">
+      <div class="fact"><i>Infracciones</i><b>5 grupos</b><span>importación y exportación, documentos, NOM y permisos, transporte, agentes</span></div>
+      <div class="fact"><i>Sanciones</i><b>6 tipos</b><span>multa, embargo, decomiso, patente, clausura y contrabando</span></div>
+      <div class="fact"><i>Tarea</i><b>Prevención</b><span>qué hace el Estado mexicano para evitar estos delitos</span></div>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Secciones"><a href="#concepto">Concepto</a><a href="#infracciones">Las 5 infracciones</a><a href="#sanciones">Los 6 tipos</a><a href="#reales">Casos reales</a><a href="#tarea">Tarea: prevención</a><a href="#quiz">Quiz</a><a href="#fuentes">Fuentes</a></nav>
+
+  <section id="concepto">
+    <div class="sec-head"><span class="badge b1">1</span><div><h2>El concepto</h2><p class="kicker">Con esto empezó la clase</p></div></div>
+
+    <div class="quote prof">Infracción es toda <b>acción u omisión</b> que viola las disposiciones de la Ley Aduanera.</div>
+    <div class="simple"><b>En palabras simples:</b> te pueden sancionar por <b>hacer</b> algo mal (meter mercancía escondida) y también por <b>no hacer</b> algo que tenías que hacer (no presentar un documento). Por eso el profe insistió: «revisen todos los documentos».</div>
+    <p>La Ley Aduanera no tiene una definición general de infracción: enumera cada conducta y su sanción en el Título Octavo (arts. 176 a 202). La idea de «acción u omisión» sí aparece en la ley: muchas fracciones empiezan con «omitan…».</p>
+    <div class="legend3"><span class="v ok">✓ Lo confirma la ley</span><span class="v mid">≈ Casi: tiene un matiz</span><span class="v ej">✎ Ejemplo del profe</span><span class="v no">? No lo encontré en la ley</span></div>
+  </section>
+
+  <section id="infracciones">
+    <div class="sec-head"><span class="badge b2">2</span><div><h2>Las 5 infracciones</h2><p class="kicker">Se agrupan según quién las comete o qué se hizo mal. La «I.» del pizarrón es de «infracciones»</p></div></div>
+<div class="vgrid"><article class="vcard" id="inf-a"><h3><span class="k">A</span>Infracciones por importación y exportación</h3>
+      <div class="simple"><b>Meter o sacar mercancía sin cumplir lo que pide la ley</b>: sin pagar los impuestos, sin permiso, o algo que está prohibido.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Introducir mercancías al país sin cumplir los requisitos legales.</li><li>Extraer mercancías del territorio nacional sin autorización.</li><li>Lo que te pasa: pagar lo que omitiste, multa y, según el caso, embargo precautorio.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>Están en el <span class="art">art. 176</span> (14 fracciones). Las principales: I no pagar, II sin permiso o sin NOM, III mercancía prohibida.</li><li>La multa está en el <span class="art">art. 178</span>: 130 % a 150 % de lo que no pagaste; 250 % a 300 % del valor si es prohibida o sin permiso.</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span></div></div></article><article class="vcard" id="inf-b"><h3><span class="k">B</span>Infracciones con documentos y declaraciones</h3>
+      <div class="simple">Es la <b>más común</b>. Pasa cuando el papel no dice la verdad: facturas alteradas, datos mal declarados o documentos falsos.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Alterar facturas, declarar incorrectamente y presentar documentos falsos.</li><li>«En el Centro les ofrecen facturas falsas»: si te cachan, te llega una infracción.</li><li>Margen de error: 10 %.</li><li>Consejo: si se dedican a esto, siempre tengan un contador y un abogado.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>No transmitir o presentar documentos: <span class="art">184 I</span> → $4,790 a $7,190; la mitad si es tarde (<span class="art">185 I</span>).</li><li>Datos inexactos: <span class="art">184 III</span> → $2,640 a $3,750 por documento.</li><li>Valor falso en la factura o el COVE: <span class="art">184-A</span> → $53,500 a $106,970 (<span class="art">184-B</span>).</li><li>Proveedor o domicilio falso: embargo (<span class="art">151 VI</span>) y la mercancía pasa al Fisco (<span class="art">183-A II</span>). Los documentos falsos además son agravante (<span class="art">198</span>).</li><li>El 10 % sí está en la ley, pero en dos reglas concretas: hay <b>embargo</b> si traes mercancía no declarada que pase del 10 % del valor declarado (<span class="art">151 IV</span>), y no hay declaratoria de contrabando si lo omitido no pasa de $255,790 o del 10 % de los impuestos (<span class="art">CFF 102</span>).</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span> <span class="v mid">≈ Casi: tiene un matiz</span></div></div></article><article class="vcard" id="inf-c"><h3><span class="k">C</span>Infracciones por regulaciones y restricciones no arancelarias</h3>
+      <div class="simple">No es sobre impuestos: es <b>traer algo sin el permiso o sin la norma (NOM)</b> que le toca, aunque hayas pagado todo.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Importar sin los permisos necesarios: «esa tiro por viaje les va a salir».</li><li>Introducir mercancía sujeta a NOM sin cumplirla, como en el ejercicio de los dulces (NOM-051, etiquetado de alimentos).</li><li>Importar sin autorización de COFEPRIS: lo que es para consumo humano tiene que venir avalado.</li><li>«En el ejercicio era más fácil pagar la multa».</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>Infracción: <span class="art">176 II</span>. Multa: 250 % a 300 % del valor comercial (<span class="art">178 IV</span>) y embargo (<span class="art">151 II</span>).</li><li>Ojo con «pagar la multa y ya»: la mercancía <b>pasa al Fisco</b> si no cumples la NOM o el permiso dentro de los 30 días siguientes, con un pedimento de rectificación (<span class="art">183-A IV</span>).</li><li>COFEPRIS es la autoridad sanitaria que da permisos para ciertas mercancías; esos permisos cuentan como regulaciones no arancelarias.</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span> <span class="v mid">≈ Casi: tiene un matiz</span></div></div></article><article class="vcard" id="inf-d"><h3><span class="k">D</span>Infracciones en el transporte de mercancías</h3>
+      <div class="simple">La mercancía extranjera <b>siempre tiene que viajar con sus papeles</b>. Si el camión no los trae, se llevan la mercancía y también el camión.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Las cometen transportistas y conductores durante el traslado.</li><li>Transportar mercancía extranjera sin documentación (por ejemplo, sin el pedimento).</li><li>No conservar los documentos que acrediten la legal estancia en el país.</li><li>«¿Qué les hacen? Les quitan la mercancía… y el camión también».</li><li>Ejemplo: por eso detienen camiones en el Periférico.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>La tenencia o transporte de mercancía extranjera debe ampararse <b>en todo momento</b> con: pedimento, nota de venta de la autoridad, o CFDI; en transporte, el CFDI debe llevar <b>complemento carta porte</b> (<span class="art">146</span>).</li><li>No acreditar la legal estancia es infracción (<span class="art">176 X</span>).</li><li>El embargo es «de las mercancías <b>y de los medios en que se transporten</b>» (<span class="art">151</span>): el camión también, como dijo el profe.</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span></div></div></article><article class="vcard" id="inf-e"><h3><span class="k">E</span>Infracciones de agentes aduanales y agencias aduanales</h3>
+      <div class="simple">El agente aduanal <b>responde por lo que declara</b>. Si da información falsa o no guarda los papeles, el problema es suyo.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Dar información falsa.</li><li>No conservar los documentos que exige la autoridad.</li><li>Consejo: guarden copia de todo, mejor digital, «porque el papel se borra».</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>El agente y la agencia responden por la <b>veracidad y exactitud</b> de los datos, el pago, el régimen y la clasificación (<span class="art">54</span>).</li><li>Deben formar un <b>expediente electrónico</b> de cada pedimento (<span class="art">162 VII</span>); el importador también (<span class="art">59 V</span>).</li><li>Si la falta es del agente, la multa la paga él (<span class="art">195</span>), y puede llegar a suspensión o cancelación de patente (<span class="art">164</span> y <span class="art">165</span>).</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span></div></div></article></div>
+  </section>
+
+  <section id="sanciones">
+    <div class="sec-head"><span class="badge b3">3</span><div><h2>Los 6 tipos de sanción</h2><p class="kicker">Los 5 primeros son administrativos (los pone la autoridad). El 6 es penal (lo decide un juez)</p></div></div>
+<div class="vgrid"><article class="vcard" id="san-1"><h3><span class="k">1</span>Multas económicas</h3>
+      <div class="simple">Es la sanción <b>más común</b>: pagas dinero. Puede ser un porcentaje (de lo que no pagaste o del valor) o una cantidad fija en pesos.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Lo más común: errores en el pedimento, como los que encontraron en los pedimentos de la semana pasada.</li><li>Omisión de contribuciones: «si no pagan un impuesto, se los van a cobrar doble».</li><li>Presentación extemporánea de documentos: «COFEPRIS da 6 meses; si los presentas a los 6 meses y un día, te multan».</li><li>Incumplimiento de obligaciones informativas. Ejemplo: los camiones de carga que ahora tienen que circular de noche en el Periférico.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>Datos mal en el pedimento: $2,640 a $3,750 por documento (<span class="art">185 II</span>).</li><li>No pagar: pagas lo omitido <b>más</b> una multa de 130 % a 150 % (<span class="art">178 I</span>), más actualización y recargos. O sea, es <b>más que el doble</b>.</li><li>Presentar tarde: la multa del <span class="art">185 I</span> baja a la mitad cuando el documento se presenta extemporáneamente.</li><li>El plazo de 6 meses de COFEPRIS no aparece en la Ley Aduanera; pregúntale al profe de dónde sale.</li><li>Lo de los camiones en el Periférico no viene de la Ley Aduanera; es más bien una regla de tránsito de la ciudad. En aduanas, las «obligaciones informativas» son transmitir y presentar información (<span class="art">184</span>).</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span> <span class="v mid">≈ Casi: tiene un matiz</span> <span class="v ej">✎ Ejemplo del profe</span></div></div></article><article class="vcard" id="san-2"><h3><span class="k">2</span>Embargo precautorio</h3>
+      <div class="simple">La aduana <b>te retiene la mercancía mientras se aclara</b> el problema. Es «precautorio» porque todavía la puedes recuperar si demuestras que todo está en orden.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Te embargan si no acreditas la legal estancia (lo que pasa con la «fayuca» que llega de Estados Unidos).</li><li>Cuando hay irregularidades en los documentos: el pedimento dice 2 toneladas y el camión trae 20.</li><li>Cuando se quiere evitar pagar contribuciones.</li><li>Solo te quitan la mercancía de ese momento, no todo tu negocio.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>Las causas están en el <span class="art">151</span>: sin legal estancia (III), mercancía no declarada o que pase del 10 % del valor declarado (IV), proveedor o domicilio falso (VI) y, desde el 1 de enero de 2027, valor declarado menor al de mercancías idénticas o similares (VII).</li><li>Se embarga también el medio de transporte.</li><li>Después viene el PAMA: <b>10 días</b> para dar pruebas y <b>4 meses</b> para que la autoridad resuelva (<span class="art">153</span>).</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span></div></div></article><article class="vcard" id="san-3"><h3><span class="k">3</span>Decomiso de mercancías</h3>
+      <div class="simple">Aquí ya <b>no la recuperas</b>: la mercancía pasa a ser del gobierno (del Fisco Federal).</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Por perder el PAMA: no te defendiste en los días hábiles que tenías.</li><li>Por mercancía prohibida.</li><li>Cuando hay contrabando o probable contrabando: «todos son inocentes hasta que se demuestre lo contrario».</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>La ley dice que las mercancías «pasarán a ser propiedad del Fisco Federal» (<span class="art">183-A</span>): con proveedor o domicilio falso (II), si son prohibidas o sin legal estancia (III) y si no cumples la NOM o el permiso en 30 días (IV).</li><li>«Perder el PAMA» es cuando la resolución del PAMA (<span class="art">153</span>) confirma la irregularidad; entonces se aplica el 183-A.</li><li>El «probable contrabando» son las presunciones del <span class="art">CFF 103</span>: por ejemplo, mercancía extranjera sin documentos o descargada a escondidas.</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span> <span class="v mid">≈ Casi: tiene un matiz</span></div></div></article><article class="vcard" id="san-4"><h3><span class="k">4</span>Suspensión y cancelación de patente</h3>
+      <div class="simple">Es solo para <b>agentes aduanales</b>. Primero los suspenden (no pueden trabajar un tiempo) y, si es grave o repiten, les quitan la patente para siempre.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Solo aplica a los agentes aduanales.</li><li>Pasa cuando lo hacen constantemente: les dan una o dos oportunidades y luego se las cancelan.</li><li>Había despachos que preferían pagar multas en vez de cumplir la NOM-051 de los dulces; cuando empezaron las suspensiones, dejaron de hacerlo.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>Suspensión hasta por <b>90 días</b>, salvo algunos casos que duran más (<span class="art">164</span>).</li><li>Cancelación de la patente (<span class="art">165</span>).</li><li>La ley no cuenta «oportunidades»: enumera causas concretas.</li><li>Desde la reforma también existe la <b>agencia aduanal</b>, una empresa autorizada para despachar (<span class="art">167-D</span>).</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span> <span class="v mid">≈ Casi: tiene un matiz</span></div></div></article><article class="vcard" id="san-5"><h3><span class="k">5</span>Clausura de establecimientos</h3>
+      <div class="simple"><b>Cierran el lugar</b> con sellos durante un tiempo.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Se entiende fácil: clausuran el lugar en operativos, sobre todo contra la piratería.</li><li>Pasa en plazas de Tepito y el Centro: llegan, cierran la plaza y se llevan la mercancía; ponen el sello de clausurado.</li><li>Dura de una a tres semanas.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>En la Ley Aduanera la clausura es de <b>1 semana</b> la primera vez, <b>2</b> la segunda y <b>3</b> la tercera y siguientes, dentro del mismo año (<span class="art">187 VII</span>). Coincide con lo que dijo el profe.</li><li>Pero en esa ley solo aplica a las <b>tiendas libres de impuestos</b> que venden a quien no sale del país (<span class="art">186 XV</span>).</li><li>Los operativos de plazas usan otras leyes además de la aduanera, como el de Izazaga 89 (ver «Casos reales»).</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span> <span class="v mid">≈ Casi: tiene un matiz</span></div></div></article><article class="vcard" id="san-6"><h3><span class="k">6</span>Contrabando</h3>
+      <div class="simple">Ya es un <b>delito</b>: lo juzga un juez penal y puede haber <b>cárcel</b>. Es meter o sacar mercancía brincándote el control de la aduana.</div>
+      <div class="vrow"><span class="vlab">Lo que dijo el profe</span><ul><li>Es la introducción o extracción de mercancías evitando el control aduanero.</li><li>Ejemplo 1: cruzar por lugares no autorizados, «por debajo del agua» (el río entre México y Estados Unidos).</li><li>Ejemplo 2: ocultar mercancías; hay quien hasta se las traga.</li><li>Ejemplo 3, el clásico: documentación falsa.</li></ul></div>
+      <div class="vrow"><span class="vlab">Lo que dice la ley</span><ul><li>Lo define el <span class="art">CFF 102</span>: meter o sacar mercancías <b>sin pagar</b>, <b>sin permiso</b> o <b>prohibidas</b>.</li><li>Cárcel de 3 meses a 5 años si lo omitido es hasta $1,815,560, y de 3 a 9 años si es más o si es prohibida (<span class="art">CFF 104</span>).</li><li>Es <b>calificado</b> (más cárcel: 3 meses a 3 años extra) si es de noche o por lugar no autorizado, con documentos falsos, con violencia o entre 3 o más personas (<span class="art">CFF 107</span>). Los ejemplos 1 y 3 del profe caen aquí.</li><li>Esconder o descargar mercancía a escondidas hace presumir el contrabando (<span class="art">CFF 103</span>).</li></ul></div>
+      <div class="vrow"><span class="vlab">Verificación</span><div><span class="v ok">✓ Lo confirma la ley</span></div></div></article></div>
+  </section>
+
+  <section id="reales">
+    <div class="sec-head"><span class="badge b4">4</span><div><h2>Casos reales que confirman lo de la clase</h2><p class="kicker">Datos de comunicados oficiales del gobierno de México</p></div></div>
+
+    <div class="real">
+      <div><b class="n">156 toneladas</b><h3>Cigarros ilegales asegurados en el aeropuerto de la CDMX</h3><p>En 2025 y 2026 la aduana del AICM, con la SSPC y Marina, aseguró más de 156 toneladas de cigarros, más de 400 kg de sustancias ilícitas escondidas en más de 200 envíos, y unos 600 kg de mercurio <b>ocultos dentro de maletas</b>. Lo detectaron con perfiles de riesgo, revisión de documentos y tecnología de revisión no intrusiva. Es el «ocultar mercancías» del profe.</p><p class="hint"><a href="https://www.gob.mx/semar/prensa/mas-de-156-toneladas-de-mercancias-ilicitas-aseguradas-anam-sspc-y-marina-fortalecen-el-blindaje-de-mexico-desde-el-aicm" target="_blank" rel="noopener">Secretaría de Marina, comunicado del 21-07-2026 ↗</a></p></div>
+      <div><b class="n">Izazaga 89</b><h3>El operativo en la plaza del Centro de la CDMX</h3><p>El 28 de noviembre de 2024 empezó la «Operación Limpieza» contra la piratería y el contrabando en el Centro Histórico. El secretario de Economía dijo que la mercancía no tenía documentos y que no cumplía ninguna norma mexicana, «ni etiqueta». Es el tipo de operativo que contó el profe.</p><p class="hint"><a href="https://www.gob.mx/se/prensa/conferencia-de-prensa-para-dar-a-conocer-los-resultados-del-operativo-en-centro-de-la-ciudad-de-mexico" target="_blank" rel="noopener">Secretaría de Economía, conferencia del 29-11-2024 ↗</a></p></div>
+      <div><b class="n">7 millones</b><h3>De piezas decomisadas en la primera fase</h3><p>Operativos en Baja California, Sonora, Coahuila, Durango y CDMX, sobre todo de mercancía de Asia: juguetes, textil, calzado, electrónica, maquillaje… En la segunda fase se cancelaron 8 empresas que simulaban manufactura y exportación (programa IMMEX) para no pagar aranceles; el daño estimado superó los <b>$24 mil millones</b>.</p><p class="hint"><a href="https://www.gob.mx/se/prensa/la-secretaria-de-economia-mantendra-la-operacion-limpieza-para-proteger-a-la-industria-y-los-empleos-nacionales" target="_blank" rel="noopener">Secretaría de Economía, comunicado del 04-04-2025 ↗</a></p></div>
+      <div><b class="n">Ojo</b><h3>Por qué importa para el examen</h3><p>Los tres casos combinan lo que vimos: <b>embargo</b> y <b>decomiso</b> de mercancía, <b>clausura</b> de establecimientos, denuncias por <b>contrabando</b> y documentos que no amparan la mercancía (art. 146).</p></div>
+    </div>
+  </section>
+
+  <section id="tarea">
+    <div class="sec-head"><span class="badge b2">5</span><div><h2>Tarea: políticas de prevención</h2><p class="kicker">Lo que pidió el profe al final de la clase (grabación 97)</p></div></div>
+
+    <div class="task"><b>Lo que dijo el profe:</b><span>«Van a buscar cuáles son las <b>políticas de prevención</b> que hace el Estado mexicano para evitar todos estos delitos». También avisó que la palabra «prevención» la van a ver en todos sus cursos.</span></div>
+    <div class="simple"><b>En palabras simples:</b> prevenir es <b>evitar que pase</b>, no castigar después. Una política de prevención es una medida del gobierno para que nadie pueda o quiera meter mercancía de forma ilegal.</div>
+    <h3>10 políticas de prevención, con su fuente</h3>
+    <ol class="pol"><li><span class="who">ANAM · Ley Aduanera art. 43</span><h3>El semáforo y la gestión de riesgos</h3><p>Cada pedimento pasa por el mecanismo de selección automatizado; los envíos con riesgo se revisan. Así se detectan irregularidades antes de que la mercancía entre.</p><p class="hint">Fuente: Ley Aduanera, art. 43</p></li><li><span class="who">ANAM, SSPC y Marina</span><h3>Revisión no intrusiva e inteligencia aduanera</h3><p>Rayos X y gamma, perfiles de riesgo y revisión de documentos para encontrar mercancía escondida, como en el AICM (156 toneladas de cigarros).</p><p class="hint">Fuente: <a href="https://www.gob.mx/semar/prensa/mas-de-156-toneladas-de-mercancias-ilicitas-aseguradas-anam-sspc-y-marina-fortalecen-el-blindaje-de-mexico-desde-el-aicm" target="_blank" rel="noopener">Comunicado del 21-07-2026</a></p></li><li><span class="who">SAT · Ley Aduanera art. 59 IV</span><h3>Padrones de importadores</h3><p>Para importar tienes que estar inscrito en el Padrón de Importadores y, para mercancías sensibles, en el sectorial (Anexo 10). Así el SAT sabe quién importa y puede revisarlo.</p><p class="hint">Fuente: Ley Aduanera, art. 59 IV</p></li><li><span class="who">SAT · Ley Aduanera arts. 36-A y 146</span><h3>Documentos que siempre acompañan la mercancía</h3><p>Pedimento con sus anexos y, en transporte, CFDI con complemento carta porte. Así se puede comprobar en cualquier momento que la mercancía entró legalmente.</p><p class="hint">Fuente: Ley Aduanera, arts. 36-A y 146</p></li><li><span class="who">Reforma DOF 19-11-2025 · art. 59 V</span><h3>Expediente electrónico obligatorio</h3><p>El importador debe guardar el pedimento, sus anexos y las pruebas del pago de la operación (transferencias, contratos, fletes). Sirve para frenar las operaciones simuladas.</p><p class="hint">Fuente: Ley Aduanera, arts. 59 V y 162 VII</p></li><li><span class="who">SAT · Ley Aduanera arts. 100-A y 100-B</span><h3>Empresas confiables: certificación OEA</h3><p>Las empresas que demuestran que cumplen se certifican como Operador Económico Autorizado y reciben facilidades. Premia cumplir en vez de solo castigar.</p><p class="hint">Fuente: Ley Aduanera, arts. 100-A y 100-B</p></li><li><span class="who">Ley Aduanera arts. 47 y 89 · CFF art. 73</span><h3>Corregirse antes de que te sancionen</h3><p>Puedes consultar la clasificación antes de importar (47), rectificar el pedimento por tu cuenta sin multa (89) y pagar de forma espontánea antes de que te descubran (CFF 73).</p><p class="hint">Fuente: Ley Aduanera y CFF</p></li><li><span class="who">UIF y ANAM · convenio del 1-06-2026</span><h3>Coordinación e inteligencia financiera</h3><p>Comparten información para detectar contrabando y dinero ilícito en el comercio exterior y aplicar medidas preventivas.</p><p class="hint">Fuente: <a href="https://www.anam.gob.mx/comunicado-conjunto-22-2026/" target="_blank" rel="noopener">Comunicado conjunto 22/2026</a></p></li><li><span class="who">Secretaría de Economía, FGR, ANAM, SAT, UIF, Marina, estados</span><h3>Operativos contra el comercio ilícito</h3><p>La Operación Limpieza (desde noviembre de 2024) y la estrategia transversal de 2026: decomisos, trazabilidad de productos, controles aduanales más fuertes y un observatorio con información del sector privado.</p><p class="hint">Fuente: <a href="https://www.gob.mx/se/prensa/economia-impulsa-estrategia-transversal-contra-el-comercio-ilicito" target="_blank" rel="noopener">Comunicados del 04-04-2025 y del 08-02-2026</a></p></li><li><span class="who">Ley Aduanera Título Octavo · CFF 102–107</span><h3>Sanciones que disuaden</h3><p>Las multas, el embargo, el decomiso, la suspensión de patentes, la clausura y la cárcel por contrabando también previenen: hacen que no convenga arriesgarse.</p><p class="hint">Fuente: Ley Aduanera y CFF</p></li></ol>
+    <h3>Respuesta corta para participar o entregar</h3>
+    <div class="answer"><p id="ans">El Estado mexicano previene los delitos aduaneros de dos formas. Primero, con controles antes de que la mercancía entre: el semáforo fiscal y la gestión de riesgos (art. 43 de la Ley Aduanera), la revisión no intrusiva con rayos X y gamma, el padrón de importadores (art. 59) y la obligación de que la mercancía siempre viaje con sus documentos (art. 146). Segundo, con incentivos para cumplir y coordinación entre autoridades: la certificación OEA (art. 100-A), la rectificación espontánea sin multa (art. 89), el expediente electrónico que pide la reforma de 2025, el convenio entre la UIF y la ANAM de 2026 y la Operación Limpieza de la Secretaría de Economía. Las sanciones del Título Octavo y el delito de contrabando del Código Fiscal completan la prevención, porque hacen que no convenga arriesgarse.</p><button class="copyb" type="button" id="copyb">Copiar respuesta</button></div>
+    <p class="hint">Las participaciones valen una décima. Con decir dos o tres de estas políticas y su artículo ya llevas una respuesta sólida.</p>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-head"><span class="badge b1">Q</span><div><h2>Quiz rápido de la clase</h2><p class="kicker">9 preguntas; al final te dice qué repasar</p></div></div>
+
+    <div class="qbar"><span class="score" id="qscore">0 / 9</span><span><button class="alt" type="button" id="qreset">Reiniciar</button></span></div>
+    <div class="quiz" id="quizbox"></div>
+  </section>
+
+  <footer id="fuentes">
+    <p><b>Fuentes (consultadas el 2 de diciembre de 2026)</b></p>
+    <ul>
+      <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf" target="_blank" rel="noopener">Ley Aduanera</a>, Cámara de Diputados, texto vigente, última reforma DOF 23-10-2026.</li>
+      <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf" target="_blank" rel="noopener">Código Fiscal de la Federación</a>, Cámara de Diputados, texto vigente, última reforma DOF 09-04-2026.</li>
+      <li><a href="https://www.gob.mx/semar/prensa/mas-de-156-toneladas-de-mercancias-ilicitas-aseguradas-anam-sspc-y-marina-fortalecen-el-blindaje-de-mexico-desde-el-aicm" target="_blank" rel="noopener">ANAM, SSPC y Marina: más de 156 toneladas de mercancías ilícitas aseguradas en el AICM</a>, 21-07-2026.</li>
+      <li><a href="https://www.gob.mx/se/prensa/conferencia-de-prensa-para-dar-a-conocer-los-resultados-del-operativo-en-centro-de-la-ciudad-de-mexico" target="_blank" rel="noopener">Secretaría de Economía: conferencia sobre el operativo en el Centro de la CDMX</a>, 29-11-2024.</li>
+      <li><a href="https://www.gob.mx/se/prensa/la-secretaria-de-economia-mantendra-la-operacion-limpieza-para-proteger-a-la-industria-y-los-empleos-nacionales" target="_blank" rel="noopener">Secretaría de Economía: mantendrá la Operación Limpieza</a>, 04-04-2025.</li>
+      <li><a href="https://www.gob.mx/se/prensa/economia-impulsa-estrategia-transversal-contra-el-comercio-ilicito" target="_blank" rel="noopener">Secretaría de Economía: estrategia transversal contra el comercio ilícito</a>, 08-02-2026.</li>
+      <li><a href="https://www.anam.gob.mx/comunicado-conjunto-22-2026/" target="_blank" rel="noopener">UIF y ANAM suscriben convenio de intercambio de información</a>, 01-06-2026.</li>
+      <li>Grabaciones de la clase de Derecho Aduanero (UVM) del 2 de diciembre de 2026.</li>
+    </ul>
+    <p>Página de estudio de Derecho Aduanero · UVM · David Callejas Munera.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  // Quiz
+  var Q = [["¿Qué es una infracción aduanera?", ["Toda acción u omisión que viola la Ley Aduanera", "Solo meter mercancía prohibida", "Solo no pagar impuestos", "Un delito que juzga un juez"], 0, "Puede ser por hacer algo mal o por no hacer lo que tocaba.", "concepto", "El concepto"], ["¿Cuál dijo el profe que es la infracción más común?", ["La de documentos y declaraciones", "La de transporte", "La de agentes aduanales", "El contrabando"], 0, "Facturas alteradas, datos mal declarados o documentos falsos (arts. 184 y 184-A).", "inf-b", "Infracciones con documentos"], ["Si el camión no trae la documentación de la mercancía extranjera, ¿qué embargan?", ["La mercancía y el camión", "Solo la mercancía", "Solo el camión", "Nada, es una multa"], 0, "El art. 151 embarga las mercancías y los medios en que se transporten.", "inf-d", "Infracciones de transporte"], ["No pagaste $10,000 de impuestos. ¿Cuánto terminas pagando, sin contar recargos?", ["Entre $23,000 y $25,000", "Exactamente $20,000", "$10,000", "$13,000"], 0, "Pagas los $10,000 más una multa de 130 % a 150 % (art. 178 I): más que el doble.", "san-1", "Multas"], ["¿Por qué el embargo se llama «precautorio»?", ["Porque todavía puedes recuperar la mercancía", "Porque es para siempre", "Porque lo pone un juez", "Porque solo aplica a agentes"], 0, "Se resuelve en el PAMA: 10 días para pruebas, 4 meses para resolver.", "san-2", "Embargo precautorio"], ["En el decomiso, ¿de quién se vuelve la mercancía?", ["Del Fisco Federal", "Del agente aduanal", "Del transportista", "Se devuelve al extranjero"], 0, "Art. 183-A de la Ley Aduanera.", "san-3", "Decomiso"], ["¿A quién se le suspende o cancela la patente?", ["Al agente aduanal", "Al importador", "Al transportista", "A la tienda"], 0, "Arts. 164 y 165 de la Ley Aduanera.", "san-4", "Suspensión de patente"], ["Cruzar mercancía por un lugar no autorizado y con documentos falsos es…", ["Contrabando calificado", "Solo una multa", "Una clausura", "Una infracción de agentes"], 0, "CFF 107: lugar no autorizado y documentos falsos agravan el contrabando.", "san-6", "Contrabando"], ["¿Cuál de estas es una política de PREVENCIÓN?", ["La certificación OEA", "La cárcel por contrabando", "El decomiso", "La clausura"], 0, "Prevenir es evitar que pase: el OEA premia a las empresas que cumplen (art. 100-A).", "tarea", "Políticas de prevención"]];
+  var box = document.getElementById('quizbox'), sc = document.getElementById('qscore');
+  var right = 0, done = 0, wrong = {};
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function render(){
+    box.innerHTML = ''; right = 0; done = 0; wrong = {}; sc.textContent = '0 / ' + Q.length; var od = document.getElementById('qdiag'); if (od) od.remove();
+    Q.forEach(function(q, k){
+      var c = document.createElement('div'); c.className = 'qcard';
+      var h = document.createElement('div'); h.className = 'qh'; h.innerHTML = '<span>Pregunta ' + (k + 1) + '</span>';
+      var t = document.createElement('div'); t.className = 'qq'; t.textContent = q[0];
+      var os = document.createElement('div'); os.className = 'qo';
+      var fb = document.createElement('div'); fb.className = 'fb'; fb.hidden = true;
+      shuffle(q[1].map(function(x, i){ return [x, i]; })).forEach(function(p){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'o'; b.textContent = p[0];
+        b.addEventListener('click', function(){
+          if (c.dataset.done) return; c.dataset.done = 1; done++;
+          var ok = p[1] === q[2]; if (ok) right++;
+          b.classList.add(ok ? 'ok' : 'no');
+          os.querySelectorAll('button').forEach(function(x){ if (x.textContent === q[1][q[2]]) x.classList.add('ok'); });
+          fb.hidden = false; fb.textContent = (ok ? '¡Correcto! ' : 'Casi. La respuesta es: ' + q[1][q[2]] + '. ') + q[3];
+          sc.textContent = right + ' / ' + Q.length + (done === Q.length ? ' · ' + (right >= Math.ceil(Q.length * 0.8) ? '¡Listo para el examen!' : 'Repasa las que fallaste') : '');
+          if (!ok) wrong[q[4]] = q[5];
+          if (done === Q.length) diag();
+        });
+        os.appendChild(b);
+      });
+      c.appendChild(h); c.appendChild(t); c.appendChild(os); c.appendChild(fb); box.appendChild(c);
+    });
+  }
+  function diag(){
+    var d = document.createElement('div'); d.className = 'diag'; d.id = 'qdiag';
+    var keys = Object.keys(wrong);
+    var h = document.createElement('b'); h.textContent = keys.length ? 'Tu diagnóstico: repasa estos temas' : 'Tu diagnóstico: dominas la unidad';
+    d.appendChild(h);
+    if (keys.length) { var ul = document.createElement('ul'); keys.forEach(function(k){ var li = document.createElement('li'); var a = document.createElement('a'); a.href = '#' + k; a.textContent = wrong[k]; li.appendChild(a); ul.appendChild(li); }); d.appendChild(ul); }
+    else { var p = document.createElement('p'); p.textContent = 'Acertaste todo. Repasa la tarea de prevención antes de la próxima clase.'; d.appendChild(p); }
+    box.parentNode.appendChild(d);
+    
+  }
+  document.getElementById('qreset').addEventListener('click', render);
+  render();
+
+  var cb = document.getElementById('copyb');
+  cb.addEventListener('click', function(){
+    var t = document.getElementById('ans').textContent;
+    function sel(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('ans')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent = 'Texto seleccionado: cópialo'; }
+    try { navigator.clipboard.writeText(t).then(function(){ cb.textContent = '¡Copiada!'; setTimeout(function(){ cb.textContent = 'Copiar respuesta'; }, 1800); }, sel); } catch (e) { sel(); }
+  });
+})();
+</script>
+
+<button class="totop" id="totop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.wrap>section'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Aparición al hacer scroll
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    secs.forEach(function(s){ io.observe(s); });
+  } else { secs.forEach(function(s){ s.classList.add('in'); }); }
+  setTimeout(function(){ secs.forEach(function(s){ s.classList.add('in'); }); }, 4000);
+  // Menú activo, barra de progreso y botón arriba
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var nav = document.querySelector('nav.toc');
+  var prog = document.getElementById('prog');
+  var top = document.getElementById('totop');
+  var last = null;
+  function onScroll(){
+    var y = window.scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (H > 0 ? Math.min(100, y / H * 100) : 0) + '%';
+    top.classList.toggle('show', y > 900);
+    var cur = null;
+    secs.forEach(function(s){ if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s.id; });
+    if (cur !== last) {
+      last = cur;
+      links.forEach(function(a){
+        var on = a.getAttribute('href') === '#' + cur;
+        a.classList.toggle('on', on);
+        if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.addEventListener('click', function(){ scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  // Abrir desplegables cuando un enlace apunta adentro
+  function openFor(id){
+    var t = document.getElementById(id); if (!t) return null;
+    if (t.tagName === 'DETAILS') t.open = true;
+    for (var d = t.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    return t;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var t = openFor(id);
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (t.tagName !== 'DETAILS' && history.replaceState) history.replaceState(null, '', '#' + id); }
+  });
+  if (location.hash) { var t0 = openFor(location.hash.slice(1)); if (t0) setTimeout(function(){ t0.scrollIntoView(); }, 50); }
+  // Visor de imágenes
+  document.addEventListener('click', function(e){
+    var img = e.target.closest && e.target.closest('figure.ev a.shot img');
+    if (!img) return;
+    e.preventDefault();
+    var a = img.closest('a'), fig = img.closest('figure');
+    var cap = fig.querySelector('figcaption b');
+    var lb = document.createElement('div'); lb.className = 'viewer'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    var f = document.createElement('figure');
+    var big = document.createElement('img'); big.src = img.src; big.alt = img.alt;
+    var bar = document.createElement('div'); bar.className = 'viewer-bar';
+    var t = document.createElement('span'); t.textContent = cap ? cap.textContent : '';
+    var src = document.createElement('a'); src.href = a.href; src.target = '_blank'; src.rel = 'noopener'; src.textContent = 'Abrir la fuente ↗';
+    var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Cerrar';
+    var right = document.createElement('span'); right.style.display = 'flex'; right.style.gap = '12px'; right.style.alignItems = 'center';
+    right.appendChild(src); right.appendChild(close);
+    bar.appendChild(t); bar.appendChild(right);
+    f.appendChild(big); f.appendChild(bar); lb.appendChild(f);
+    function shut(){ lb.remove(); document.removeEventListener('keydown', key); }
+    function key(ev){ if (ev.key === 'Escape') shut(); }
+    lb.addEventListener('click', function(ev){ if (ev.target === lb || ev.target === close) shut(); });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(lb); close.focus();
+  });
+})();
+</script>
+</body>
+</html>
