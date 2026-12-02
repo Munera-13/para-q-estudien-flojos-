@@ -6,7 +6,7 @@
 <title>Infracciones y sanciones aduaneras</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Estilos de la página */
 :root{
@@ -406,6 +406,72 @@ footer{margin-top:28px;padding:clamp(20px,3vw,36px);border-radius:30px;border:1p
   .tbl td:first-child{font-weight:600;color:var(--ink-strong)}
   .tbl td .m{white-space:normal}
 }
+
+/* ===== Tema sobrio (sobrescribe el estilo juvenil) ===== */
+:root{--bg:#F5F3EE;--surface:#FFFFFF;--ink:#1D2330;--muted:#5A6271;--line:#E1DDD3;
+  --pink:#8C2F39;--pink-soft:#F2E3E4;--mint:#2E6B56;--mint-soft:#E0EDE7;--lemon:#A9843A;--lemon-soft:#F3EBDA;
+  --lilac:#1F3A5F;--lilac-soft:#E2E8F0;--ink-strong:#111722;--good:#2E6B56;--bad:#8C2F39;
+  --f-display:"Source Serif 4",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
+  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
+  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}
+body{background:var(--bg);font-size:16px}
+.readbar i{background:var(--lemon);border-radius:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em}
+/* Portada tipo expediente */
+.hero{background:var(--ink-strong);color:#E9ECF1;border:0;border-radius:18px;box-shadow:0 30px 60px -40px rgba(0,0,0,.6);grid-template-columns:1.35fr 1fr}
+:root[data-theme="dark"] .hero{background:#0B0E13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#0B0E13;border:1px solid var(--line)}}
+.hero::after{display:none}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.02em;line-height:1.05}
+.hero h1 span{display:inline;background:none;-webkit-background-clip:initial;background-clip:initial;color:#D6B46A}
+.hero p.lead{color:#C9CED8}
+.eyebrow{background:transparent;color:#D6B46A;border:1px solid rgba(214,180,106,.45);border-radius:6px;padding:7px 12px;letter-spacing:.14em}
+.eyebrow::before{background:#D6B46A;border-radius:1px}
+.chip{background:rgba(255,255,255,.06);color:#E9ECF1;border:1px solid rgba(255,255,255,.16);box-shadow:none;border-radius:6px}
+.chip b{color:#fff}
+.btn{border-radius:8px;background:#D6B46A;color:#111722}
+.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.facts{display:grid;gap:12px;align-self:stretch;align-content:center}
+.fact{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.fact b{display:block;font:600 clamp(1.4rem,3.2vw,1.9rem)/1.1 var(--f-display);color:#fff}
+.fact span{display:block;margin-top:4px;font-size:.85rem;color:#AEB5C2}
+.fact i{font-style:normal;font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A}
+/* Menú y secciones */
+nav.toc{border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+nav.toc a{border-radius:6px}
+nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
+.wrap>section{border-radius:16px;background:var(--surface);box-shadow:0 1px 0 var(--line),0 18px 40px -36px rgba(0,0,0,.35)}
+.sec-head{border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem)}
+.badge{transform:none;width:44px;height:44px;border-radius:8px;font:600 1.05rem/1 var(--f-display);box-shadow:none;background:var(--lilac);color:#fff}
+.b1,.b2,.b3,.b4{background:var(--lilac);color:#fff}
+.b2{background:var(--pink)} .b3{background:var(--mint)} .b4{background:var(--lemon);color:#111722}
+.card,.part,.risk,.doc,figure.ev,.frs li,.qcard,.scen details,details.fold{border-radius:10px}
+.card:hover,.part:hover,.risk:hover,.doc:hover{transform:none;box-shadow:none}
+.quote{border-radius:10px;background:var(--lilac-soft);font-family:var(--f-display);font-weight:500;font-style:italic}
+.quote::before{color:var(--lemon)}
+.pill{border-radius:4px}
+.frs .n{border-radius:6px;background:var(--lilac-soft);color:var(--lilac);font-weight:700}
+.tbl{border-radius:10px}
+.tbl th{background:var(--bg)}
+.scen summary .tag2{border-radius:6px;background:var(--lilac-soft);color:var(--lilac)}
+.out{border-radius:12px;background:var(--lilac-soft)}
+.opts label{border-radius:8px}
+.opts label:has(input:checked){border-color:var(--lilac);background:var(--lilac-soft)}
+.opts input{accent-color:var(--lilac)}
+.qcard button.o{border-radius:8px}
+.qbar button{border-radius:8px}
+.warn{border-radius:10px;border-left:4px solid var(--lemon)}
+.totop{border-radius:10px}
+/* Pizarrón más sobrio */
+.board{background:#1E2A26;border:0;border-left:6px solid #A9843A;border-radius:12px;box-shadow:none;background-image:none}
+.board h3{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--f-display);color:#F3EBDA;letter-spacing:0}
+.board .chalk{font:400 1rem/1.55 var(--f-body);color:#DDE5E0}
+.board .u{text-decoration:none;display:block;font:700 .74rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A;margin-bottom:6px}
+.board small{color:#9FB2AA}
+@media (max-width:680px){.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -421,33 +487,27 @@ footer{margin-top:28px;padding:clamp(20px,3vw,36px);border-radius:30px;border:1p
         <span class="chip">CFF <b>arts. 102–107</b></span>
         <span class="chip">Reforma <b>1-01-2027</b></span>
       </div>
-      <div class="hero-cta"><a class="btn" href="#pizarron">Empezar por el pizarrón</a><a class="btn alt" href="#quiz">Hacer el quiz</a></div>
+      <div class="hero-cta"><a class="btn" href="#pizarron">Empezar a estudiar</a><a class="btn alt" href="#quiz">Hacer el quiz</a></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
-        <rect x="104" y="196" width="32" height="96" rx="8" fill="#8E7CE6"/>
-        <rect x="60" y="20" width="120" height="196" rx="34" fill="#24203A"/>
-        <circle cx="120" cy="66" r="26" fill="#F47FA8"><animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
-        <circle cx="120" cy="120" r="26" fill="#F7C948" opacity=".8"/>
-        <circle cx="120" cy="174" r="26" fill="#3DBE9C"><animate attributeName="opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></circle>
-        <circle cx="111" cy="58" r="7" fill="#fff" opacity=".55"/><circle cx="111" cy="166" r="7" fill="#fff" opacity=".55"/>
-        <rect x="40" y="286" width="160" height="12" rx="6" fill="#E6DFEE"/>
-      </svg>
+    <div class="facts" aria-label="Cifras clave">
+      <div class="fact"><i>Omitir impuestos</i><b>130 % – 150 %</b><span>de los impuestos omitidos (art. 178 I)</span></div>
+      <div class="fact"><i>Mercancía prohibida o sin NOM</i><b>250 % – 300 %</b><span>del valor comercial (art. 178 III y IV)</span></div>
+      <div class="fact"><i>Contrabando</i><b>3 meses – 9 años</b><span>de prisión (art. 104 CFF)</span></div>
     </div>
   </header>
-  <nav class="toc" aria-label="Secciones"><a href="#pizarron">Pizarrón</a><a href="#delito">Infracción o delito</a><a href="#art176">Art. 176</a><a href="#multas">Multas</a><a href="#otras">Otras infracciones</a><a href="#reducciones">Agravantes y reducciones</a><a href="#contrabando">Contrabando</a><a href="#embargo">Embargo y PAMA</a><a href="#prevencion">Prevención</a><a href="#reforma">Reforma 2027</a><a href="#caso">Caso squishies</a><a href="#calculadora">Calculadora</a><a href="#quiz">Quiz</a><a href="#preguntas">Preguntas</a><a href="#evidencia">Evidencia</a></nav>
+  <nav class="toc" aria-label="Secciones"><a href="#pizarron">Notas de clase</a><a href="#delito">Infracción o delito</a><a href="#art176">Art. 176</a><a href="#multas">Multas</a><a href="#otras">Otras infracciones</a><a href="#reducciones">Agravantes y reducciones</a><a href="#contrabando">Contrabando</a><a href="#embargo">Embargo y PAMA</a><a href="#prevencion">Prevención</a><a href="#reforma">Reforma 2027</a><a href="#caso">Caso squishies</a><a href="#calculadora">Calculadora</a><a href="#quiz">Quiz</a><a href="#preguntas">Preguntas</a><a href="#evidencia">Evidencia</a></nav>
 
   <section id="pizarron">
-    <div class="sec-head"><span class="badge b1">7</span><div><h2>El pizarrón de la clase</h2><p class="kicker">Unidad 7: 7.1 Infracciones y sanciones reconocidas en la Ley Aduanera · 7.2 Medidas de prevención</p></div></div>
+    <div class="sec-head"><span class="badge b1">7</span><div><h2>Notas de la clase</h2><p class="kicker">Unidad 7: 7.1 Infracciones y sanciones reconocidas en la Ley Aduanera · 7.2 Medidas de prevención</p></div></div>
 
-    <div class="board" role="img" aria-label="Pizarrón con el tema infracciones y sanciones">
-      <h3>Tema: Infracciones y sanciones en materia aduanera</h3>
+    <div class="board" role="img" aria-label="Notas de clase sobre infracciones y sanciones">
+      <h3>Infracciones y sanciones en materia aduanera</h3>
       <div class="row">
-        <div class="chalk"><span class="u">1. Concepto</span><br>Conducta que viola la Ley Aduanera. La ley no da una definición general: enumera cada conducta (arts. 176 a 193) y su sanción.</div>
-        <div class="chalk"><span class="u">2. Finalidad</span><br>Proteger la recaudación, hacer cumplir permisos y NOM, y controlar lo que entra y sale del país.</div>
-        <div class="chalk"><span class="u">3. Tipos de sanción</span>
+        <div class="chalk"><span class="u">1 · Concepto</span>Conducta que viola la Ley Aduanera. La ley no da una definición general: enumera cada conducta (arts. 176 a 193) y su sanción.</div>
+        <div class="chalk"><span class="u">2 · Finalidad</span>Proteger la recaudación, hacer cumplir permisos y NOM, y controlar lo que entra y sale del país.</div>
+        <div class="chalk"><span class="u">3 · Tipos de sanción</span>
           <ol><li>Multa (en % o en pesos)</li><li>Embargo precautorio de la mercancía</li><li>Mercancía que pasa al Fisco</li><li>Suspensión del agente o del importador</li></ol></div>
-        <div class="chalk"><span class="u">4. ¿Quién responde?</span>
+        <div class="chalk"><span class="u">4 · ¿Quién responde?</span>
           <ol><li>Quien importa o exporta (art. 52)</li><li>Responsables solidarios: agente aduanal, transportista… (art. 53)</li><li>El agente, por la exactitud de lo que declara (art. 54)</li></ol></div>
       </div>
       <small>Título Octavo de la Ley Aduanera, «Infracciones y sanciones», capítulo único (arts. 176 a 202).</small>
