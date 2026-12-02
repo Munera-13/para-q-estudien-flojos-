@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formalidades del despacho aduanero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Estilos de la página */
+:root{
+  --bg:#FBF8FC; --surface:#FFFFFF; --ink:#24203A; --muted:#625C78; --line:#E6DFEE;
+  --pink:#F47FA8; --pink-soft:#FDE6EF; --mint:#3DBE9C; --mint-soft:#DDF5EE; --lemon:#F7C948; --lemon-soft:#FDF3D3;
+  --lilac:#8E7CE6; --lilac-soft:#ECE8FC; --ink-strong:#16132A;
+  --good:#1F8A5B; --bad:#C2413A;
+  --f-display:"Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#17142A; --surface:#211D38; --ink:#EEEAF8; --muted:#ABA4C4; --line:#37315A;
+  --pink:#FF94BA; --pink-soft:#3A2440; --mint:#5ED6B6; --mint-soft:#1B3836; --lemon:#FFD866; --lemon-soft:#3A3322;
+  --lilac:#A897FF; --lilac-soft:#2C2752; --ink-strong:#FFFFFF; --good:#5ED6A0; --bad:#FF8A80; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#17142A; --surface:#211D38; --ink:#EEEAF8; --muted:#ABA4C4; --line:#37315A;
+  --pink:#FF94BA; --pink-soft:#3A2440; --mint:#5ED6B6; --mint-soft:#1B3836; --lemon:#FFD866; --lemon-soft:#3A3322;
+  --lilac:#A897FF; --lilac-soft:#2C2752; --ink-strong:#FFFFFF; --good:#5ED6A0; --bad:#FF8A80; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body)}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--f-display);color:var(--ink-strong);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:600}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+a{color:var(--lilac)}
+.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding-block:36px 28px}
+.eyebrow{font:600 .78rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:700;margin-top:10px}
+.hero h1 span{color:var(--pink)}
+.hero p.lead{margin-top:14px;color:var(--muted);max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font:600 .8rem/1 var(--f-body);padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.chip b{font-family:var(--f-mono)}
+.toys{position:relative;aspect-ratio:1/1;max-width:100%}
+.toys canvas{width:100%;height:100%;display:block}
+
+/* Nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:10px max(16px, env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc a{display:inline-block;font:600 .85rem/1 var(--f-body);color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--lilac-soft);color:var(--ink-strong);outline:none}
+
+section{padding-top:44px;display:grid;gap:18px;scroll-margin-top:70px}
+.sec-head{display:flex;gap:14px;align-items:center}
+.sec-head>div{min-width:0}
+.sec-head .kicker{overflow-wrap:anywhere}
+.badge{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 1.2rem/1 var(--f-display);color:#fff}
+.b1{background:var(--lilac)} .b2{background:var(--pink)} .b3{background:var(--mint)} .b4{background:var(--lemon);color:#3a2d00}
+.kicker{color:var(--muted);font-size:.95rem}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;min-width:0}
+.card p,.card li{color:var(--ink)}
+.card ul,.card ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.quote{font-family:var(--f-display);font-size:1.25rem;font-weight:500;color:var(--ink-strong);background:var(--lilac-soft);border-radius:18px;padding:18px 20px}
+
+/* Estructura MOA */
+.parts{display:grid;gap:8px;counter-reset:p}
+.part{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.part .n{font:700 1.1rem/38px var(--f-display);text-align:center;border-radius:12px;background:var(--lilac-soft);color:var(--lilac)}
+.part small{color:var(--muted);display:block}
+.formato{display:flex;flex-wrap:wrap;gap:6px}
+.formato span{font:600 .82rem/1 var(--f-mono);padding:8px 10px;border-radius:10px;background:var(--lemon-soft);color:var(--ink-strong)}
+
+/* Actores */
+.actors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tag{display:inline-block;font:600 .8rem/1 var(--f-body);padding:7px 10px;border-radius:999px;margin:3px 4px 3px 0}
+.t-gov{background:var(--lilac-soft);color:var(--ink-strong)} .t-priv{background:var(--pink-soft);color:var(--ink-strong)} .t-oth{background:var(--lemon-soft);color:var(--ink-strong)}
+
+/* Caso */
+.case{background:linear-gradient(135deg,var(--pink-soft),var(--lilac-soft));border-radius:22px;padding:22px;display:grid;gap:10px}
+.case h3{font-size:1.4rem}
+
+/* Clasificador */
+.classify{display:grid;gap:14px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer;display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:500}
+.opts input{accent-color:var(--pink)}
+.opts label:has(input:checked){border-color:var(--pink);background:var(--pink-soft)}
+.result{border-radius:18px;padding:18px;background:var(--mint-soft);display:grid;gap:6px}
+.result .code{font:700 clamp(1.6rem,5vw,2.2rem)/1 var(--f-mono);color:var(--ink-strong)}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem;color:var(--muted)}
+.ladder b{font-family:var(--f-mono);color:var(--ink-strong);background:var(--surface);padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+
+/* Calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
+.field{display:grid;gap:6px}
+.field label{font-weight:600}
+.field input{font:600 1.2rem var(--f-mono);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-strong);width:100%}
+.field input:focus-visible{outline:3px solid var(--lilac);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;font-family:var(--f-mono)}
+tr.total td{font-weight:700;color:var(--ink-strong);border-bottom:0;background:var(--lemon-soft)}
+tr.total td:first-child{border-radius:12px 0 0 12px} tr.total td:last-child{border-radius:0 12px 12px 0}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px;background:var(--line)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+
+/* Documentos */
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.doc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
+.doc input{margin-top:4px;accent-color:var(--mint);width:18px;height:18px;flex:none}
+.doc:has(input:checked){background:var(--mint-soft);border-color:var(--mint)}
+.doc small{display:block;color:var(--muted)}
+.nope{display:flex;flex-wrap:wrap;gap:8px}
+.nope span{font-size:.85rem;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px dashed var(--line);color:var(--muted)}
+.nope span b{color:var(--bad)}
+.progress{font:600 .9rem var(--f-body);color:var(--muted)}
+
+/* Flujo */
+.flow{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:16px}
+.step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 1.05rem var(--f-display);background:var(--surface);border:2px solid var(--pink);color:var(--ink-strong);z-index:1}
+.step:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.step div{padding-top:8px}
+.step small{color:var(--muted)}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fork span{padding:10px 12px;border-radius:12px;font-size:.9rem}
+.green{background:var(--mint-soft)} .red{background:var(--pink-soft)}
+
+/* Riesgos */
+.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.risk{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev);border-radius:14px;padding:14px;display:grid;gap:4px}
+.risk .lvl{font:600 .72rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--sev)}
+
+/* Propuesta */
+.prop{display:grid;gap:10px}
+.prop .card{grid-template-columns:auto 1fr;align-items:start;column-gap:14px}
+.prop .ic{width:36px;height:36px;border-radius:10px;background:var(--mint-soft);display:grid;place-items:center;font:700 .95rem var(--f-display);color:var(--ink-strong)}
+
+/* Preguntas */
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;font:600 1.05rem/1.35 var(--f-display);color:var(--ink-strong);padding:14px 0;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:16px}
+summary:focus-visible{outline:3px solid var(--lilac);outline-offset:4px;border-radius:8px}
+
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:grid;gap:8px}
+footer ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+
+
+/* Evidencia */
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure.ev{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;scroll-margin-top:70px}
+figure.ev a.shot{display:block;background:#fff;border-bottom:1px solid var(--line)}
+figure.ev img{display:block;width:100%;height:auto}
+figure.ev figcaption{padding:12px 14px;display:grid;gap:6px;font-size:.9rem}
+figure.ev figcaption b{color:var(--ink-strong)}
+.src{display:inline-flex;gap:6px;align-items:center;font:600 .82rem/1.3 var(--f-body);color:var(--lilac);text-decoration:none}
+.src:hover{text-decoration:underline}
+.proof{font:600 .82rem var(--f-body);color:var(--lilac);text-decoration:none;border-bottom:1px dashed currentColor}
+.seal{display:flex;gap:10px;align-items:center;background:var(--mint-soft);border-radius:14px;padding:12px 14px;font-size:.92rem}
+.seal b{color:var(--ink-strong)}
+/* Pedimento */
+.ped-key{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem}
+.ped-key span{padding:6px 10px;border-radius:999px;font-weight:600;color:var(--ink-strong)}
+.k-of{background:var(--mint-soft)} .k-ej{background:var(--lemon-soft)} .k-nt{background:var(--line)}
+.ped{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.ped-top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;padding:14px 18px;background:var(--ink-strong);color:var(--bg)}
+.ped-top b{font:700 1.05rem var(--f-mono);letter-spacing:.06em}
+.ped-top span{font:600 .74rem var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.pblock{border-top:1px solid var(--line)}
+.pblock>h3{display:flex;gap:10px;align-items:center;padding:12px 18px;background:var(--bg);font-size:1.05rem}
+.pn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 .9rem var(--f-display);background:var(--pink);color:#fff;flex:none}
+.prow{display:grid;grid-template-columns:140px minmax(0,200px) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:10px 18px;border-top:1px dashed var(--line)}
+.pf{font:600 .72rem/1.35 var(--f-mono);letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
+.pv{font:700 .92rem/1.35 var(--f-mono);color:var(--ink-strong);padding:4px 8px;border-radius:8px;justify-self:start;overflow-wrap:anywhere}
+.pv.of{background:var(--mint-soft)} .pv.ej{background:var(--lemon-soft)} .pv.nt{background:var(--line)}
+.prow p{font-size:.9rem;min-width:0}
+.prow p small{color:var(--muted);font-size:.78rem}
+.ped-liq{padding:4px 10px 12px;overflow-x:auto}
+.ped-liq td:first-child{font-family:var(--f-mono);font-weight:700}
+.ped-note{padding:0 18px 16px;font-size:.88rem;color:var(--muted)}
+@media (max-width:680px){.prow{grid-template-columns:minmax(0,1fr)}}
+/* Pedimento real señalado */
+.pform-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.pform{min-width:860px;padding:14px}
+.pform table{table-layout:fixed;border-collapse:collapse;width:100%;margin:0 0 -1.5px;font-variant-numeric:tabular-nums}
+.pform td{border:1.5px solid var(--ink);padding:6px 8px;vertical-align:top;text-align:left}
+.pform .hd td{background:var(--ink-strong);color:var(--bg);font:700 .78rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:6px}
+.pform .hd td.pg{text-align:right;letter-spacing:0;text-transform:none;font-weight:500}
+.lb{display:flex;gap:6px;align-items:center;font:700 .66rem/1.25 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.pform td b{display:block;font:700 .84rem/1.35 var(--f-mono);color:var(--ink-strong);margin-top:3px;overflow-wrap:anywhere}
+.pform td small{display:block;color:var(--muted);font-size:.72rem}
+.pform .sheet{margin-top:22px}
+.pform .sheet-t{font:600 .8rem var(--f-body);color:var(--muted);margin-bottom:6px}
+.pform .pt td{font:600 .7rem/1.3 var(--f-mono);color:var(--ink-strong);padding:5px 4px}
+.pform .pt tr.hd td{color:var(--bg);font:700 .78rem/1.2 var(--f-body)}
+.pform .pt th{font:700 .62rem/1.2 var(--f-body);text-transform:uppercase;color:var(--muted);border:1.5px solid var(--ink);padding:5px 6px;text-align:left}
+a.nb{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font:700 .66rem/1 var(--f-body);text-decoration:none;letter-spacing:0}
+a.nb:hover,a.nb:focus-visible{outline:2px solid var(--ink-strong);outline-offset:1px}
+.real-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.real-card div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;min-width:0}
+.real-card span{font:600 .72rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.real-card b{font:700 1rem/1.3 var(--f-mono);color:var(--ink-strong);overflow-wrap:anywhere}
+.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:.92rem}
+.checks li::before{content:"✓";font-weight:700;color:var(--good)}
+.warn{background:var(--lemon-soft);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--ink-strong)}
+.legend-g{display:grid;gap:8px}
+.legend-g h3{margin-top:10px}
+.els{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.els li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;scroll-margin-top:80px}
+.els li:target{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+.els .nb{width:28px;height:28px;font-size:.8rem}
+.els b{color:var(--ink-strong);font-size:.9rem}
+.els code{display:inline-block;margin:3px 0;font:600 .8rem/1.35 var(--f-mono);padding:3px 7px;border-radius:7px;background:var(--mint-soft);color:var(--ink-strong);overflow-wrap:anywhere}
+.els p{font-size:.86rem;color:var(--muted)}
+@media (max-width:680px){.els{grid-template-columns:1fr}.real-card{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.evs{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .hero{grid-template-columns:1fr}
+  .toys{max-width:260px;justify-self:center;order:-1}
+  .grid2,.actors,.docs,.risks,.calc{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===================== Rediseño visual ===================== */
+body{background:
+  radial-gradient(900px 640px at -10% -5%, color-mix(in srgb, var(--pink) 16%, transparent), transparent 62%),
+  radial-gradient(820px 620px at 110% 18%, color-mix(in srgb, var(--lilac) 16%, transparent), transparent 62%),
+  radial-gradient(760px 560px at 40% 108%, color-mix(in srgb, var(--mint) 14%, transparent), transparent 62%),
+  var(--bg);background-attachment:fixed}
+.wrap{max-width:1120px}
+/* Barra de lectura */
+.readbar{position:fixed;left:0;right:0;top:0;height:4px;z-index:20;pointer-events:none}
+.readbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lilac),var(--mint));border-radius:0 4px 4px 0}
+/* Portada */
+.hero{margin-top:22px;padding:clamp(24px,4.5vw,56px);border-radius:34px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--pink-soft),var(--lilac-soft) 55%,var(--mint-soft));border:1px solid var(--line);
+  box-shadow:0 40px 80px -50px rgba(70,30,110,.55)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-200px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--lemon) 40%,transparent),transparent 70%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);color:var(--ink-strong);border:1px solid var(--line)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.hero h1{font-size:clamp(2.7rem,7.4vw,5rem);letter-spacing:-.025em;line-height:1}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--pink),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.08rem;color:var(--ink)}
+.chip{padding:10px 14px;font-size:.86rem;background:var(--surface);box-shadow:0 3px 0 var(--line)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font:700 .95rem/1 var(--f-body);text-decoration:none;
+  background:var(--ink-strong);color:var(--bg);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
+.btn.alt{background:var(--surface);color:var(--ink-strong);border:1.5px solid var(--line)}
+.team{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.team span{font:500 .78rem/1 var(--f-body);padding:7px 10px;border-radius:999px;background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--muted);border:1px solid var(--line)}
+/* Menú */
+nav.toc{margin-top:18px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;
+  margin-inline:0;padding:6px;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{transition:background .15s,color .15s}
+nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
+/* Secciones como tarjetas grandes */
+.wrap>section{margin-top:28px;padding:clamp(20px,3.4vw,44px);background:color-mix(in srgb,var(--surface) 88%,transparent);
+  border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 60px -48px rgba(50,20,90,.5);scroll-margin-top:84px}
+.wrap>section :is(.card,.part,figure.ev,.risk,.doc,.els li,.real-card>div,.ped,.pform-wrap,.opts label,.step-box){background:var(--bg)}
+.sec-head{padding-bottom:16px;border-bottom:1.5px dashed var(--line)}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.015em}
+.badge{width:56px;height:56px;border-radius:18px;font-size:1.35rem;box-shadow:0 14px 26px -14px rgba(0,0,0,.45);transform:rotate(-4deg)}
+.b1{background:linear-gradient(135deg,var(--lilac),var(--pink))}
+.b2{background:linear-gradient(135deg,var(--pink),var(--lemon))}
+.b3{background:linear-gradient(135deg,var(--mint),var(--lilac))}
+.b4{background:linear-gradient(135deg,var(--lemon),var(--mint))}
+.card,.part,.risk,.doc,figure.ev{transition:transform .18s,box-shadow .18s}
+.card:hover,.part:hover,.risk:hover,.doc:hover{transform:translateY(-2px);box-shadow:0 16px 30px -24px rgba(40,20,70,.6)}
+.quote{font-size:clamp(1.2rem,2.6vw,1.55rem);position:relative;padding:22px 24px 22px 56px}
+.quote::before{content:"“";position:absolute;left:18px;top:4px;font:700 3.4rem/1 var(--f-display);color:var(--lilac)}
+/* Evidencias: galería pareja */
+#evidencia .evs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+#evidencia figure.ev a.shot{aspect-ratio:4/3;overflow:hidden}
+#evidencia figure.ev img{height:100%;object-fit:cover;object-position:top;transition:transform .35s}
+figure.ev:hover img{transform:scale(1.03)}
+figure.ev a.shot{cursor:zoom-in}
+/* Desplegables */
+details.fold{border:1.5px solid var(--line);border-radius:22px;background:var(--bg);overflow:hidden;scroll-margin-top:84px}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;font:600 1.1rem/1.25 var(--f-display);color:var(--ink-strong)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink);font:700 1rem var(--f-mono)}
+details.fold>summary small{display:block;font:500 .86rem/1.3 var(--f-body);color:var(--muted);margin-top:3px}
+details.fold>summary::after{content:"";flex:none;margin-left:auto;width:11px;height:11px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>summary:hover{background:color-mix(in srgb,var(--pink-soft) 50%,transparent)}
+.fold-body{padding:4px 16px 20px;display:grid;gap:14px}
+/* Visor de imágenes */
+.viewer{position:fixed;inset:0;z-index:30;background:rgba(12,10,24,.82);display:grid;place-items:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.viewer figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:grid;gap:10px;overflow:auto}
+.viewer img{width:100%;height:auto;border-radius:14px;background:#fff}
+.viewer .viewer-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#fff;font-size:.9rem}
+.viewer .viewer-bar a{color:#fff;font-weight:600}
+.viewer button{font:700 .9rem var(--f-body);border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#16132A;cursor:pointer}
+/* Botón arriba */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:15;width:48px;height:48px;border-radius:50%;border:0;
+  background:var(--ink-strong);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 28px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:22px;height:22px}
+/* Pie */
+footer{margin-top:28px;padding:clamp(20px,3vw,36px);border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent)}
+/* Aparición suave */
+.js .wrap>section{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .wrap>section.in{opacity:1;transform:none}
+@media (max-width:680px){
+  .hero{border-radius:26px}
+  .wrap>section{border-radius:24px;margin-top:20px}
+  nav.toc{border-radius:18px}
+  .badge{width:48px;height:48px;font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){.js .wrap>section{opacity:1;transform:none}}
+
+/* ===== Unidad 7 ===== */
+.hero-art{display:grid;place-items:center}
+.hero-art svg{width:min(100%,340px);height:auto;filter:drop-shadow(0 24px 30px rgba(40,20,70,.25))}
+.board{background:#1f3b2f;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.06),transparent 40%),radial-gradient(circle at 80% 90%,rgba(255,255,255,.05),transparent 45%);
+  border:12px solid #8a5a33;border-radius:18px;padding:clamp(18px,3vw,30px);color:#f4f1e6;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 20px 40px -30px rgba(0,0,0,.6)}
+.board h3{font:700 clamp(1.6rem,4vw,2.2rem)/1.1 "Caveat",cursive;color:#fff7c2;margin-bottom:10px}
+.board .chalk{font:500 clamp(1.15rem,2.6vw,1.4rem)/1.35 "Caveat",cursive;color:#f4f1e6}
+.board ol{margin:6px 0 0;padding-left:1.3em;display:grid;gap:2px}
+.board .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.board .u{text-decoration:underline;text-decoration-color:#ffd6e7;text-underline-offset:4px}
+.board small{display:block;font:500 .78rem var(--f-body);color:#cfe3d6;margin-top:10px}
+.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+.tbl table{min-width:620px}
+.tbl th{font:700 .74rem/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--lilac-soft);position:sticky;top:0}
+.tbl td{font-size:.93rem;vertical-align:top}
+.tbl td b{color:var(--ink-strong)}
+.tbl td .m{font:700 .9rem var(--f-mono);color:var(--ink-strong);white-space:nowrap}
+.pill{display:inline-block;font:700 .72rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
+.p-pink{background:var(--pink-soft);color:var(--ink-strong)} .p-mint{background:var(--mint-soft);color:var(--ink-strong)} .p-lemon{background:var(--lemon-soft);color:var(--ink-strong)} .p-lilac{background:var(--lilac-soft);color:var(--ink-strong)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vs .card h3{display:flex;gap:10px;align-items:center}
+.vs dl{margin:0;display:grid;gap:8px}
+.vs dt{font:700 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vs dd{margin:0}
+.frs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.frs .n{font:700 .95rem/40px var(--f-mono);text-align:center;border-radius:12px;background:var(--pink-soft);color:var(--ink-strong)}
+.frs small{display:block;color:var(--muted);margin-top:2px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini .card b.big{font:700 1.5rem/1.1 var(--f-mono);color:var(--ink-strong)}
+.scen{display:grid;gap:12px}
+.scen details{border:1.5px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
+.scen summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.scen summary::-webkit-details-marker{display:none}
+.scen summary .q{font:600 1.02rem/1.35 var(--f-display);color:var(--ink-strong)}
+.scen summary .tag2{flex:none;font:700 .8rem/32px var(--f-mono);width:32px;text-align:center;border-radius:10px;background:var(--lemon-soft);color:var(--ink-strong)}
+.scen .ans{padding:0 18px 18px 62px;display:grid;gap:8px}
+.scen .ans .m{font:700 .95rem var(--f-mono);color:var(--ink-strong)}
+.calc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.calc2 .opts label{width:100%}
+.out{border-radius:20px;padding:20px;background:var(--mint-soft);display:grid;gap:8px}
+.out .range{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 var(--f-mono);color:var(--ink-strong)}
+.out .warn2{border-radius:12px;padding:10px 12px;font-size:.9rem;background:var(--surface);border:1px solid var(--line)}
+.quiz{display:grid;gap:14px}
+.qcard{border:1.5px solid var(--line);border-radius:20px;background:var(--bg);padding:18px;display:grid;gap:10px}
+.qcard .qh{display:flex;justify-content:space-between;gap:10px;font:600 .82rem var(--f-body);color:var(--muted)}
+.qcard .qq{font:600 1.08rem/1.4 var(--f-display);color:var(--ink-strong)}
+.qcard .qo{display:grid;gap:8px}
+.qcard button.o{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.4 var(--f-body)}
+.qcard button.o:hover{border-color:var(--lilac)}
+.qcard button.o:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.qcard button.o.ok{border-color:var(--good);background:var(--mint-soft)}
+.qcard button.o.no{border-color:var(--bad);background:var(--pink-soft)}
+.qcard .fb{font-size:.92rem;border-radius:12px;padding:10px 12px;background:var(--lilac-soft)}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.qbar .score{font:700 1.1rem var(--f-mono);color:var(--ink-strong)}
+.qbar button{font:700 .9rem var(--f-body);border:0;border-radius:999px;padding:11px 18px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
+.qbar button.alt{background:var(--surface);color:var(--ink-strong);border:1.5px solid var(--line)}
+.timeline{display:grid;gap:0}
+.tl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl:last-child{border-bottom:0}
+.tl b.d{font:700 .9rem var(--f-mono);color:var(--ink-strong)}
+@media (max-width:680px){
+  .board .row,.vs,.frs,.mini,.calc2{grid-template-columns:1fr}
+  .board{border-width:8px}
+  .scen .ans{padding-left:18px}
+  .tl{grid-template-columns:1fr;gap:4px}
+  .tbl table{min-width:0}
+  .tbl thead{display:none}
+  .tbl tr{display:grid;gap:4px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{border:0;padding:0}
+  .tbl td:first-child{font-weight:600;color:var(--ink-strong)}
+  .tbl td .m{white-space:normal}
+}
+
+/* ===== Tema sobrio (sobrescribe el estilo juvenil) ===== */
+:root{--bg:#F5F3EE;--surface:#FFFFFF;--ink:#1D2330;--muted:#5A6271;--line:#E1DDD3;
+  --pink:#8C2F39;--pink-soft:#F2E3E4;--mint:#2E6B56;--mint-soft:#E0EDE7;--lemon:#A9843A;--lemon-soft:#F3EBDA;
+  --lilac:#1F3A5F;--lilac-soft:#E2E8F0;--ink-strong:#111722;--good:#2E6B56;--bad:#8C2F39;
+  --f-display:"Source Serif 4",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
+  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
+  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}
+body{background:var(--bg);font-size:16px}
+.readbar i{background:var(--lemon);border-radius:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em}
+/* Portada tipo expediente */
+.hero{background:var(--ink-strong);color:#E9ECF1;border:0;border-radius:18px;box-shadow:0 30px 60px -40px rgba(0,0,0,.6);grid-template-columns:1.35fr 1fr}
+:root[data-theme="dark"] .hero{background:#0B0E13}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#0B0E13;border:1px solid var(--line)}}
+.hero::after{display:none}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.02em;line-height:1.05}
+.hero h1 span{display:inline;background:none;-webkit-background-clip:initial;background-clip:initial;color:#D6B46A}
+.hero p.lead{color:#C9CED8}
+.eyebrow{background:transparent;color:#D6B46A;border:1px solid rgba(214,180,106,.45);border-radius:6px;padding:7px 12px;letter-spacing:.14em}
+.eyebrow::before{background:#D6B46A;border-radius:1px}
+.chip{background:rgba(255,255,255,.06);color:#E9ECF1;border:1px solid rgba(255,255,255,.16);box-shadow:none;border-radius:6px}
+.chip b{color:#fff}
+.btn{border-radius:8px;background:#D6B46A;color:#111722}
+.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.facts{display:grid;gap:12px;align-self:stretch;align-content:center}
+.fact{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.fact b{display:block;font:600 clamp(1.4rem,3.2vw,1.9rem)/1.1 var(--f-display);color:#fff}
+.fact span{display:block;margin-top:4px;font-size:.85rem;color:#AEB5C2}
+.fact i{font-style:normal;font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A}
+/* Menú y secciones */
+nav.toc{border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+nav.toc a{border-radius:6px}
+nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
+.wrap>section{border-radius:16px;background:var(--surface);box-shadow:0 1px 0 var(--line),0 18px 40px -36px rgba(0,0,0,.35)}
+.sec-head{border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem)}
+.badge{transform:none;width:44px;height:44px;border-radius:8px;font:600 1.05rem/1 var(--f-display);box-shadow:none;background:var(--lilac);color:#fff}
+.b1,.b2,.b3,.b4{background:var(--lilac);color:#fff}
+.b2{background:var(--pink)} .b3{background:var(--mint)} .b4{background:var(--lemon);color:#111722}
+.card,.part,.risk,.doc,figure.ev,.frs li,.qcard,.scen details,details.fold{border-radius:10px}
+.card:hover,.part:hover,.risk:hover,.doc:hover{transform:none;box-shadow:none}
+.quote{border-radius:10px;background:var(--lilac-soft);font-family:var(--f-display);font-weight:500;font-style:italic}
+.quote::before{color:var(--lemon)}
+.pill{border-radius:4px}
+.frs .n{border-radius:6px;background:var(--lilac-soft);color:var(--lilac);font-weight:700}
+.tbl{border-radius:10px}
+.tbl th{background:var(--bg)}
+.scen summary .tag2{border-radius:6px;background:var(--lilac-soft);color:var(--lilac)}
+.out{border-radius:12px;background:var(--lilac-soft)}
+.opts label{border-radius:8px}
+.opts label:has(input:checked){border-color:var(--lilac);background:var(--lilac-soft)}
+.opts input{accent-color:var(--lilac)}
+.qcard button.o{border-radius:8px}
+.qbar button{border-radius:8px}
+.warn{border-radius:10px;border-left:4px solid var(--lemon)}
+.totop{border-radius:10px}
+/* Pizarrón más sobrio */
+.board{background:#1E2A26;border:0;border-left:6px solid #A9843A;border-radius:12px;box-shadow:none;background-image:none}
+.board h3{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--f-display);color:#F3EBDA;letter-spacing:0}
+.board .chalk{font:400 1rem/1.55 var(--f-body);color:#DDE5E0}
+.board .u{text-decoration:none;display:block;font:700 .74rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A;margin-bottom:6px}
+.board small{color:#9FB2AA}
+@media (max-width:680px){.hero{grid-template-columns:1fr}}
+
+.corto{border-left:4px solid var(--lemon);background:var(--lemon-soft);border-radius:10px;padding:14px 18px}
+.corto-t{display:block;font:700 .72rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong);margin-bottom:8px}
+.corto ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.corto li{font-size:1rem;color:var(--ink)}
+.corto b{color:var(--ink-strong)}
+.moreb{justify-self:start;font:600 .9rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink-strong);border-radius:8px;padding:10px 16px;cursor:pointer;display:none}
+.moreb:hover{border-color:var(--lilac)}
+.more{display:grid;gap:18px}
+body.resumen .more{display:none}
+body.resumen section.open .more{display:grid}
+body.resumen .moreb{display:inline-block}
+.modebtn{font:700 .82rem/1 var(--f-body);border:0;border-radius:6px;padding:9px 12px;margin-right:6px;cursor:pointer;background:var(--lemon);color:#111722;white-space:nowrap}
+.modebtn[aria-pressed="false"]{background:var(--lilac-soft);color:var(--ink-strong)}
+/* Mapa */
+.map{display:grid;gap:10px}
+.map-h,.route{display:grid;grid-template-columns:1.3fr 22px .8fr 22px 1.2fr 22px 1.3fr;align-items:stretch;gap:6px}
+.map-h span{font:700 .72rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 4px}
+.route .box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.93rem;color:var(--ink)}
+.route .box b{display:block;font:600 1rem/1.25 var(--f-display);color:var(--ink-strong)}
+.route .box.a{border-left:4px solid var(--lilac)} .route .box.m{border-left:4px solid var(--lemon)} .route .box.d{border-left:4px solid var(--pink)}
+.route .arr{display:grid;place-items:center;color:var(--muted);font-weight:700}
+.tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trick{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.trick b{color:var(--ink-strong)}
+/* Juego */
+.game{display:grid;gap:14px}
+.gcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:clamp(16px,3vw,24px);display:grid;gap:14px}
+.gtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
+.gcase{font:600 clamp(1.1rem,2.6vw,1.35rem)/1.35 var(--f-display);color:var(--ink-strong)}
+.gstep{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gopts button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.35 var(--f-body)}
+.gopts button:hover{border-color:var(--lilac)}
+.gopts button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.gopts button.ok{border-color:var(--good);background:var(--mint-soft)}
+.gopts button.no{border-color:var(--bad);background:var(--pink-soft)}
+.gopts button[disabled]{cursor:default}
+.gfb{border-radius:10px;padding:12px 14px;background:var(--lilac-soft);font-size:.95rem}
+.gnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.gnav button{font:700 .9rem var(--f-body);border:0;border-radius:8px;padding:11px 18px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
+.gscore{font:700 1rem var(--f-mono);color:var(--ink-strong)}
+@media (max-width:860px){
+  .map-h{display:none}
+  .route{grid-template-columns:1fr;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}
+  .route .arr{transform:rotate(90deg);height:14px}
+  .tricks,.gopts{grid-template-columns:1fr}
+}
+
+.route-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st}
+.route-steps li{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:6px;align-content:start;position:relative}
+.route-steps li.done{border-color:var(--good);background:var(--mint-soft)}
+.route-steps .st{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.route-steps a{font:600 1rem/1.3 var(--f-display);color:var(--ink-strong);text-decoration:none}
+.route-steps a:hover{text-decoration:underline}
+.route-steps small{color:var(--muted)}
+.route-steps label{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--ink);cursor:pointer;margin-top:4px}
+.route-steps input{accent-color:var(--good);width:16px;height:16px}
+.rprog{display:flex;align-items:center;gap:12px}
+.rprog .bar{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.rprog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.rprog b{font:700 .95rem var(--f-mono);color:var(--ink-strong)}
+.fc{display:grid;gap:12px}
+.fc-card{min-height:190px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:clamp(18px,3vw,28px);display:grid;place-content:center;text-align:center;gap:10px;cursor:pointer}
+.fc-card .side{font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fc-card .txt{font:600 clamp(1.15rem,2.8vw,1.45rem)/1.35 var(--f-display);color:var(--ink-strong)}
+.fc-card.back{background:var(--lilac-soft);border-color:var(--lilac)}
+.fc-card:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.fc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fc-actions button{font:700 .9rem var(--f-body);border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink-strong)}
+.fc-actions button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.fc-actions button.rep{background:var(--pink-soft)}
+.fc-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
+.diag{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:16px 18px;display:grid;gap:8px}
+.diag b{color:var(--ink-strong)}
+.diag ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+@media (max-width:860px){.route-steps{grid-template-columns:1fr}}
+
+.scen summary{justify-content:flex-start;text-align:left;align-items:center}
+.scen summary .q{flex:1;text-align:left}
+.fc-actions button.ok{color:var(--bg)}
+
+/* ===== Unidad 6 ===== */
+.route-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.badge{font-size:.92rem}
+.side-div{border-radius:16px;padding:clamp(20px,3.5vw,32px);background:#1F3A5F;color:#E9ECF1;display:grid;gap:8px;scroll-margin-top:70px}
+.side-div.b{background:#24533F}
+.side-div i{font:700 .74rem/1 var(--f-body);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#D6B46A}
+.side-div h2{margin:0;color:#fff;font:600 clamp(1.7rem,4vw,2.4rem)/1.1 var(--f-display)}
+.side-div p{margin:0;color:#D9DFE8;max-width:62ch}
+.side-div a{color:#fff}
+.sfil{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sfil button{font:600 .85rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink-strong);border-radius:999px;padding:8px 14px;cursor:pointer}
+.sfil button[aria-pressed="true"]{background:var(--ink-strong);color:var(--bg);border-color:var(--ink-strong)}
+.scount{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scount div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.scount b{display:block;font:600 1.8rem/1 var(--f-display);color:var(--ink-strong)}
+.scount span{font-size:.85rem;color:var(--muted)}
+.sides{display:grid;gap:8px}
+.sh,.srow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.3fr) 118px;gap:12px;align-items:start}
+.sh span{font:700 .72rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.srow{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.srow .t{font:600 1rem/1.3 var(--f-display);color:var(--ink-strong)}
+.srow .t small{display:block;font:700 .68rem/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.srow .c,.srow .p{font-size:.93rem;min-width:0}
+.srow .none{color:var(--muted);font-style:italic}
+.stp{justify-self:start;font:700 .74rem/1 var(--f-body);padding:7px 10px;border-radius:6px;white-space:nowrap}
+.stp.ok{background:var(--mint-soft);color:var(--ink-strong);box-shadow:inset 3px 0 0 var(--good)}
+.stp.par{background:var(--lemon-soft);color:var(--ink-strong);box-shadow:inset 3px 0 0 var(--lemon)}
+.stp.new{background:var(--pink-soft);color:var(--ink-strong);box-shadow:inset 3px 0 0 var(--bad)}
+.srow[hidden]{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.b1,:root:not([data-theme="light"]) .badge.b2,:root:not([data-theme="light"]) .badge.b3{color:#111722}}
+:root[data-theme="dark"] .badge.b1,:root[data-theme="dark"] .badge.b2,:root[data-theme="dark"] .badge.b3{color:#111722}
+.dflow{list-style:none;margin:0;padding:0;counter-reset:f}
+.dflow>li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding-bottom:18px}
+.dflow>li::before{counter-increment:f;content:counter(f);width:40px;height:40px;border-radius:50%;background:var(--lilac);color:var(--bg);display:grid;place-items:center;font:700 1rem var(--f-body);position:relative;z-index:1}
+.dflow>li::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.dflow>li:last-child::after{display:none}
+.dflow b{font:600 1.05rem/1.3 var(--f-display);color:var(--ink-strong);display:block}
+.dflow .art{display:inline-block;margin:6px 6px 0 0;font:700 .75rem/1.4 var(--f-mono);background:var(--lilac-soft);color:var(--ink-strong);border-radius:4px;padding:2px 7px}
+.dflow .cls{display:block;font-size:.86rem;color:var(--muted);margin-top:4px}
+.dfork{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dfork div{border-radius:8px;padding:10px 12px;font-size:.92rem;border:1px solid var(--line)}
+.dfork .g{background:var(--mint-soft)} .dfork .r{background:var(--pink-soft)}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who>div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:6px;align-content:start}
+.who h3{margin:0;font:600 1.1rem/1.3 var(--f-display);color:var(--ink-strong)}
+.who ol{margin:0;padding-left:1.2em;display:grid;gap:3px}
+.pnum{display:flex;flex-wrap:wrap;gap:10px}
+.pseg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:6px;min-width:0;flex:1 1 120px}
+.pseg b{font:700 clamp(1.4rem,4vw,2rem)/1 var(--f-mono);color:var(--ink-strong);letter-spacing:.04em}
+.pseg span{font-size:.84rem;color:var(--muted)}
+.pseg.s1{border-top:4px solid var(--lilac)} .pseg.s2{border-top:4px solid var(--lemon)} .pseg.s3{border-top:4px solid var(--mint)} .pseg.s4{border-top:4px solid var(--pink)}
+.pin-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pin{font:600 1.05rem var(--f-mono);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink-strong);width:100%;max-width:300px}
+.pout{font-size:.95rem;border-radius:10px;padding:12px 14px;background:var(--lilac-soft)}
+.ord{display:grid;gap:8px}
+.ord button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.35 var(--f-body);display:flex;gap:12px;align-items:center}
+.ord button:hover{border-color:var(--lilac)}
+.ord button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.ord button .k{font:700 .85rem var(--f-mono);min-width:22px;color:var(--muted)}
+.ord button.ok{border-color:var(--good);background:var(--mint-soft);cursor:default}
+.ord button.ok .k{color:var(--ink-strong)}
+.ord button.no{border-color:var(--bad);background:var(--pink-soft)}
+.games{display:grid;gap:22px}
+.games h3{margin:0;font:600 1.2rem/1.3 var(--f-display);color:var(--ink-strong)}
+.gval{font:700 clamp(1.3rem,3.6vw,1.8rem)/1.2 var(--f-mono);color:var(--ink-strong);word-break:break-word}
+.liq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.liq div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.liq b{display:block;font:600 1.3rem/1.1 var(--f-display);color:var(--ink-strong)}
+.liq span{font-size:.84rem;color:var(--muted)}
+.liq .tot{background:var(--lilac-soft);border-color:var(--lilac)}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.jump a{font:600 .92rem var(--f-body);border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-decoration:none;color:var(--ink-strong);background:var(--bg)}
+.jump a:hover{border-color:var(--lilac)}
+@media (max-width:860px){
+  .route-steps{grid-template-columns:1fr}
+  .sh{display:none}
+  .srow{grid-template-columns:1fr;gap:6px}
+  .srow .c::before,.srow .p::before{display:block;font:700 .68rem/1.6 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .srow .c::before{content:"En clase"} .srow .p::before{content:"Programa / ley"}
+  .who,.dfork,.liq{grid-template-columns:1fr}
+  .scount{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="readbar" aria-hidden="true"><i id="prog"></i></div>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Derecho Aduanero · UVM · Unidad 6</div>
+      <h1>Formalidades del <span>despacho aduanero</span></h1>
+      <p class="lead">Repaso para el parcial en dos lados: lo que ya vimos en clase (MOA, llenado del pedimento, squishies y el pedimento real) y lo que pide el programa en 6.1, 6.2 y 6.3, sacado de la Ley Aduanera vigente y de los Anexos 1 y 22 de las RGCE 2026.</p>
+      <div class="chips">
+        <span class="chip">Ley Aduanera <b>arts. 35–46, 59, 81, 83</b></span>
+        <span class="chip">RGCE 2026 <b>Anexos 1 y 22</b></span>
+        <span class="chip">MOA <b>ANAM</b></span>
+      </div>
+      <div class="hero-cta"><a class="btn" href="#lados">Ver qué ya viste y qué te falta</a><a class="btn alt" href="#juegos">Jugar: arma el despacho</a></div>
+    </div>
+    <div class="facts" aria-label="Datos clave">
+      <div class="fact"><i>Número de pedimento</i><b>15 dígitos</b><span>año · aduana · patente · consecutivo</span></div>
+      <div class="fact"><i>Semáforo</i><b>Art. 43</b><span>primero se paga, luego se activa la selección automatizada</span></div>
+      <div class="fact"><i>Pago en depósito marítimo</i><b>2 meses</b><span>después hay recargos (art. 83)</span></div>
+    </div>
+  </header>
+  <nav class="toc" aria-label="Secciones"><button class="modebtn" id="modebtn" type="button" aria-pressed="true">Modo resumen</button><a href="#ruta">Tu ruta</a><a href="#lados">Clase vs programa</a><a href="#clase-moa">MOA</a><a href="#clase-llenado">Llenado</a><a href="#clase-real">Pedimento real</a><a href="#p61">6.1 Despacho</a><a href="#p62">6.2 Pedimento</a><a href="#p63">6.3 Requisitos</a><a href="#puente">Si fallas…</a><a href="#juegos">Juegos</a><a href="#tarjetas">Tarjetas</a><a href="#quiz">Quiz</a><a href="#preguntas">Preguntas</a><a href="#evidencia">Evidencia</a></nav>
+
+  <section id="ruta">
+    <div class="sec-head"><span class="badge b1">★</span><div><h2>Tu ruta para repasar la Unidad 6</h2><p class="kicker">Unos 30 minutos en 6 pasos: primero ubicar, luego repasar, al final comprobar</p></div></div>
+
+    <ol class="route-steps"><li data-step="0"><span class="st">Paso 1 · 2 min</span><a href="#lados">Compara los dos lados</a><small>Mira qué ya viste en clase y qué te falta.</small><label><input type="checkbox" data-step="0"> Listo</label></li><li data-step="1"><span class="st">Paso 2 · 6 min</span><a href="#clase-moa">Repasa lo de clase</a><small>Lado 1: lee solo los «En corto».</small><label><input type="checkbox" data-step="1"> Listo</label></li><li data-step="2"><span class="st">Paso 3 · 10 min</span><a href="#p61">Aprende lo que falta</a><small>Lado 2: 6.1, 6.2 y 6.3 con la ley.</small><label><input type="checkbox" data-step="2"> Listo</label></li><li data-step="3"><span class="st">Paso 4 · 5 min</span><a href="#juegos">Juega</a><small>Ordena el despacho y ubica cada dato del pedimento.</small><label><input type="checkbox" data-step="3"> Listo</label></li><li data-step="4"><span class="st">Paso 5 · 5 min</span><a href="#tarjetas">Domina las tarjetas</a><small>Las que no sepas vuelven a salir.</small><label><input type="checkbox" data-step="4"> Listo</label></li><li data-step="5"><span class="st">Paso 6 · 5 min</span><a href="#quiz">Haz el quiz final</a><small>Te dice qué tema repasar.</small><label><input type="checkbox" data-step="5"> Listo</label></li></ol>
+    <div class="rprog"><div class="bar"><i id="rbar"></i></div><b id="rtxt">0 de 6</b></div>
+  </section>
+
+  <section id="lados">
+    <div class="sec-head"><span class="badge b4">⇄</span><div><h2>Lo que vimos en clase vs. lo que pide el programa</h2><p class="kicker">Unidad 6 del programa: 6.1 Funcionamiento del despacho · 6.2 Llenado de pedimento · 6.3 Requerimientos para el despacho</p></div></div>
+
+    <div class="scount"><div><b>9</b><span>vistos en clase</span></div><div><b>6</b><span>vistos a medias</span></div><div><b>4</b><span>te faltan</span></div></div>
+    <div class="sfil" role="group" aria-label="Filtrar temas"><button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="ok" aria-pressed="false">Ya lo vimos</button><button type="button" data-f="falta" aria-pressed="false">Lo que me falta</button></div>
+    <div class="sides"><div class="sh"><span>Tema</span><span>Lado 1 · En clase</span><span>Lado 2 · Programa y ley</span><span>Estado</span></div><div class="srow" data-st="par"><div class="t"><small>Tema 6.1</small>Qué es el despacho</div><div class="c">MOA: «la ley dice qué, el manual dice cómo».</div><div class="p">Definición legal: conjunto de actos y formalidades ante la aduana (art. 35).</div><span class="stp par">Visto a medias</span></div><div class="srow" data-st="par"><div class="t"><small>Tema 6.1</small>Quién lo hace</div><div class="c">Actores del MOA: aduana, agente aduanal, importador, transportista, banco.</div><div class="p">Importador directo con representante legal, o agente o agencia aduanal (art. 40).</div><span class="stp par">Visto a medias</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.1</small>Pasos del despacho</div><div class="c">Flujo de los squishies en aduana marítima: arribo, previo, VUCEM, pedimento, pago, semáforo y salida.</div><div class="p">Depósito (23), pedimento (36), pago (83) y selección automatizada (43).</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.1</small>Semáforo y reconocimiento</div><div class="c">Verde: desaduanamiento libre. Rojo: reconocimiento.</div><div class="p">Mecanismo de selección automatizado (art. 43).</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.1</small>Irregularidades</div><div class="c">Rojo con irregularidad: acta y PAMA.</div><div class="p">Se hace constar en acta conforme a los arts. 150 a 153 (art. 46).</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="new"><div class="t"><small>Tema 6.1</small>Pedimento consolidado</div><div class="c none">No se vio en clase</div><div class="p">Un solo pedimento para varias operaciones de un contribuyente (art. 37).</div><span class="stp new">Te falta</span></div><div class="srow" data-st="new"><div class="t"><small>Tema 6.1</small>Qué fecha rige</div><div class="c none">No se vio en clase</div><div class="p">Cuotas, tipo de cambio y regulaciones de la fecha de fondeo o atraque si llega en barco (art. 56).</div><span class="stp new">Te falta</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.2</small>Bloques del pedimento</div><div class="c">Pizarrón: encabezado, importador, proveedor, transporte, mercancía y contribuciones.</div><div class="p">Formato oficial del pedimento (Anexo 1) e instructivo de llenado (Anexo 22).</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.2</small>Claves</div><div class="c">A1, IMD, 160, destino 9, transporte 1/7, CHN, contribuciones 6, 1 y 3.</div><div class="p">Apéndices del Anexo 22 de las RGCE 2026.</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.2</small>Pedimento real</div><div class="c">24 16 1742 4000835 con sus 48 elementos.</div><div class="p">Mismo orden de campos que el formato oficial.</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="par"><div class="t"><small>Tema 6.2</small>e.firma y código de aceptación</div><div class="c">Los vimos como elementos 17 y 37 del pedimento real.</div><div class="p">Transmisión electrónica con firma y acuse del sistema (art. 36).</div><span class="stp par">Visto a medias</span></div><div class="srow" data-st="par"><div class="t"><small>Tema 6.2</small>Bajo protesta</div><div class="c">Elemento 36 del pedimento real.</div><div class="p">Los 4 datos que se declaran bajo protesta (art. 81).</div><span class="stp par">Visto a medias</span></div><div class="srow" data-st="par"><div class="t"><small>Tema 6.3</small>Documentos del caso</div><div class="c">Checklist de 8 documentos de los squishies.</div><div class="p">Anexos obligatorios del pedimento (art. 36-A, incisos a a f).</div><span class="stp par">Visto a medias</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.3</small>NOM y permisos</div><div class="c">NOM-015-SCFI-2007 y NOM-252-SSA1-2011.</div><div class="p">Regulaciones y restricciones no arancelarias (art. 36-A I c).</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.3</small>Padrón</div><div class="c">Padrón general: los juguetes no están en el Anexo 10.</div><div class="p">Padrón de Importadores y sectorial (art. 59 IV).</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="ok"><div class="t"><small>Tema 6.3</small>Manifestación de valor y encargo</div><div class="c">E2 en la VUCEM y encargo conferido en el portal del SAT.</div><div class="p">Art. 59 III.</div><span class="stp ok">Visto en clase</span></div><div class="srow" data-st="par"><div class="t"><small>Tema 6.3</small>Origen</div><div class="c">No aplica certificado: China no tiene tratado con México.</div><div class="p">Documentar origen y procedencia (art. 59 II y 36-A I d).</div><span class="stp par">Visto a medias</span></div><div class="srow" data-st="new"><div class="t"><small>Tema 6.3</small>Inventarios y expediente</div><div class="c none">No se vio en clase</div><div class="p">Control de inventarios y expediente electrónico con pruebas del pago (art. 59 I y V, reforma DOF 19-11-2025).</div><span class="stp new">Te falta</span></div><div class="srow" data-st="new"><div class="t"><small>Tema 6.3</small>Plazo para pagar</div><div class="c none">No se vio en clase</div><div class="p">Al presentar el pedimento; en depósito, 1 mes o 2 si es marítimo (art. 83).</div><span class="stp new">Te falta</span></div></div>
+    <p class="hint">«Visto a medias» quiere decir que el tema salió en clase, pero no con el artículo de la ley que lo regula. Esos y los de «Te falta» están explicados en el lado 2.</p>
+  </section>
+
+  <div class="side-div" id="lado1"><i>Lado 1</i><h2>Lo que vimos en clase</h2><p>Las notas del MOA, el llenado del pedimento con los squishies y el pedimento real que buscamos. Es lo que ya practicaste; aquí está ordenado para repasar rápido.</p></div>
+
+  <section id="clase-moa">
+    <div class="sec-head"><span class="badge b1">A1</span><div><h2>El Manual de Operación Aduanera (MOA)</h2><p class="kicker">Notas del pizarrón: concepto, finalidad, estructura, procedimientos y actores</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>La <b>Ley Aduanera</b> dice qué se debe hacer; el <b>MOA</b> (ANAM, mayo 2022) dice cómo y quién lo hace.</li><li>El MOA tiene <b>5 partes</b>; la parte 2 es el despacho por tipo de aduana (fronteriza, interior y marítima).</li><li>Cada proceso sigue el mismo formato: objetivo, alcance, normatividad, glosario, diagrama y detalle.</li></ul></div>
+    <div class="more">
+
+    <div class="board" role="img" aria-label="Notas de clase sobre el MOA">
+      <h3>Manual de Operación Aduanera</h3>
+      <div class="row">
+        <div class="chalk"><span class="u">1 · Concepto</span>Manual de la ANAM que describe paso a paso los procesos de la operación aduanera. Versión vigente: mayo de 2022 (en actualización).</div>
+        <div class="chalk"><span class="u">2 · Finalidad</span>
+          <ol><li>Que todas las aduanas operen igual</li><li>Certeza al usuario</li><li>Menos discrecionalidad</li><li>Cada actor sabe qué le toca</li></ol></div>
+        <div class="chalk"><span class="u">3 · Estructura (5 partes)</span>
+          <ol><li>Actuaciones previas al despacho</li><li>Despacho aduanero (fronteriza, interior, marítima)</li><li>Inspección, control y usuarios externos</li><li>Actos y procedimientos legales (PAMA, contrabando)</li><li>Beneficios en la operación</li></ol></div>
+        <div class="chalk"><span class="u">4 · Actores</span>Aduana (administrador, módulos, verificador, área legal), agente aduanal, importador o exportador, transportista, pasajeros, banco y Ministerio Público.</div>
+      </div>
+      <small>Cada proceso del MOA tiene el mismo formato: I. Objetivo · II. Alcance · III. Normatividad · IV. Glosario · V. Diagrama de flujo · VI. Detalle del proceso.</small>
+    </div>
+    <div class="quote">La Ley Aduanera dice qué se debe hacer; el MOA dice cómo se hace y quién lo hace.</div>
+    <p>Procesos que más usamos en el caso: modulación (semáforo), reconocimiento aduanero, revisión con rayos X y gamma, consultas de clasificación, muestreo y PAMA.</p>
+    <div class="jump"><a href="../moa-squishies/#moa" target="_blank" rel="noopener">Ver el MOA en la página de los squishies ↗</a></div>
+    <p class="hint">Fuente: <a href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=1" target="_blank" rel="noopener">Manual de Operación Aduanera, ANAM (mayo de 2022) ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="clase-llenado">
+    <div class="sec-head"><span class="badge b2">A2</span><div><h2>Llenado del pedimento: los squishies</h2><p class="kicker">Pedimento A1 de ejemplo, bloque por bloque, con las claves oficiales del Anexo 22</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>El pedimento se llena por <b>bloques</b>: encabezado, importador, proveedor, transporte, partidas y contribuciones.</li><li>Casi todo va con <b>claves del Anexo 22</b>: A1, IMD, 160, 9, 1/7, CHN, 6-1-3.</li><li>Squishies con $100,000 de valor en aduana: IGI <b>$30,000</b> + DTA <b>$800</b> + IVA <b>$20,928</b> = <b>$51,728</b>.</li></ul></div>
+    <div class="more">
+
+    <div class="board" role="img" aria-label="Notas de clase sobre el llenado del pedimento">
+      <h3>Llenado del pedimento A1</h3>
+      <div class="row">
+        <div class="chalk"><span class="u">1 · Encabezado</span>Número 26 16 3XXX 6XXXXXX · IMP · clave A1 · régimen IMD · aduana 160 (Manzanillo) · destino 9 · tipo de cambio · peso bruto · valor en aduana.</div>
+        <div class="chalk"><span class="u">2 · Importador</span>RFC, razón social y domicilio fiscal. La CURP solo si es persona física. Debe estar en el Padrón de Importadores.</div>
+        <div class="chalk"><span class="u">3 · Proveedor</span>ID fiscal, nombre y domicilio en China. Vinculación NO. País de origen y vendedor: CHN.</div>
+        <div class="chalk"><span class="u">4 · Transporte</span>Medio 1 (marítimo); arribo 1 y salida 7 (carretero). Nombre del barco y bandera, B/L (M = master) y contenedor.</div>
+        <div class="chalk"><span class="u">5 · Mercancía</span>Fracción 9503.00.93 · descripción · método de valoración 1 · UMC 6 (pieza) · UMT 1 (kilo) · valor comercial.</div>
+        <div class="chalk"><span class="u">6 · Contribuciones</span>IGI clave 6 (30 %) · DTA clave 1 (8 al millar) · IVA clave 3 (16 %) · cuota compensatoria clave 2: no aplica. Forma de pago 0: efectivo.</div>
+      </div>
+      <small>Nombres, RFC, barco y cantidades son de ejemplo; las claves son las oficiales del Anexo 22 de las RGCE 2026.</small>
+    </div>
+    <h3>La cuenta que hicimos con $100,000 de valor en aduana</h3>
+    <div class="liq"><div><b>$30,000</b><span>IGI: 30 % del valor en aduana</span></div><div><b>$800</b><span>DTA: 8 al millar del valor en aduana</span></div><div><b>$20,928</b><span>IVA: 16 % de (100,000 + 30,000 + 800)</span></div><div class="tot"><b>$51,728</b><span>Total a pagar antes del semáforo</span></div></div>
+    <p class="hint">El IGI de 30 % para la fracción 9503.00.93 viene del decreto DOF 29-12-2025 (antes 15 %).</p>
+    <div class="jump"><a href="../moa-squishies/#pedimento" target="_blank" rel="noopener">Ver el llenado completo en la página de los squishies ↗</a></div>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="clase-real">
+    <div class="sec-head"><span class="badge b3">A3</span><div><h2>El pedimento real que buscamos</h2><p class="kicker">Pedimento 24 16 1742 4000835: pinturas de China por Manzanillo, marzo de 2024</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>Pedimento <b>24 16 1742 4000835</b>: A1 por Manzanillo, pinturas de China, marzo de 2024.</li><li>Tiene <b>48 elementos</b> en 3 hojas; la factura es CIF, por eso el valor en aduana es igual al precio pagado.</li><li>Comprobamos que cuadra: DTA <b>$4,691</b> + PRV $290 + IVA/PRV $46 + IVA $94,572 = <b>$99,599</b>.</li></ul></div>
+    <div class="more">
+
+    <div class="grid2">
+      <div>
+<div class="tbl"><table><thead><tr><th>Dato</th><th>En el pedimento real</th></tr></thead><tbody><tr><td>Clave · régimen</td><td>A1 · IMD</td></tr><tr><td>Aduana</td><td>160 · Manzanillo, Colima</td></tr><tr><td>Transporte</td><td>1 · 1 · 7 (barco, barco, camión)</td></tr><tr><td>Partidas</td><td>4 · fracción 3209.90.99 · IGI 0 %</td></tr><tr><td>Factura</td><td>CIF, USD 34,528.12, tipo de cambio 16.98280</td></tr><tr><td>Valor en aduana</td><td>$586,384 (igual al precio pagado porque es CIF)</td></tr><tr><td>Código de aceptación</td><td>Z71QN6HR</td></tr><tr><td>Regulación de cada partida</td><td>NOM-003-SSA1-2006 (etiquetado de pinturas)</td></tr></tbody></table></div>
+      </div>
+      <figure class="ev"><a class="shot" href="evidencia/real-p1-senalado.jpg" target="_blank" rel="noopener"><img src="evidencia/real-p1-senalado.jpg" alt="Hoja 1 del pedimento real 24 16 1742 4000835 con sus elementos numerados; datos personales del agente tapados" loading="lazy"></a>
+        <figcaption><b>Hoja 1 con los elementos numerados</b><span>Tapamos RFC, CURP y e.firma del agente aduanal.</span></figcaption></figure>
+    </div>
+    <h3>Revisamos que cuadre</h3>
+    <div class="liq"><div><b>$4,691</b><span>DTA: $586,384 × 8 al millar</span></div><div><b>$94,572</b><span>IVA de las 4 partidas</span></div><div><b>$336</b><span>Prevalidación $290 + su IVA $46</span></div><div class="tot"><b>$99,599</b><span>Total pagado el 08/03/2024</span></div></div>
+    <div class="jump"><a href="../moa-squishies/#real" target="_blank" rel="noopener">Ver los 48 elementos explicados ↗</a></div>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="clase-preguntas">
+    <div class="sec-head"><span class="badge b4">A4</span><div><h2>Preguntas del pizarrón</h2><p class="kicker">Las tres que dejó el profe en la clase del MOA, con respuesta corta</p></div></div>
+<div class="scen"><details><summary><span class="tag2">1</span><span class="q">¿Cuál es la importancia de la correcta clasificación arancelaria?</span></summary><div class="ans"><p>La fracción decide el arancel, las NOM que aplican y el IVA. Mal puesta, se paga de más o de menos, hay multas y la mercancía se puede detener. El agente responde por ella (art. 54).</p></div></details><details><summary><span class="tag2">2</span><span class="q">¿Cómo impacta el cumplimiento aduanero en la competitividad?</span></summary><div class="ans"><p>Quien cumple conoce su costo real, despacha rápido, evita multas y almacenaje y puede certificarse como OEA.</p></div></details><details><summary><span class="tag2">3</span><span class="q">¿Qué riesgos trae una gestión incorrecta?</span></summary><div class="ans"><p>Económicos (multas y diferencias), operativos (retrasos), legales (PAMA, embargo, suspensión del padrón, contrabando) y de reputación.</p></div></details></div>
+  </section>
+
+  <div class="side-div b" id="lado2"><i>Lado 2</i><h2>Lo que tienes que aprender</h2><p>Los tres temas del programa con lo que dice la Ley Aduanera vigente (última reforma DOF 23-10-2026) y las RGCE 2026. Cada tema dice cómo se conecta con lo que vimos en clase.</p></div>
+
+  <section id="p61">
+    <div class="sec-head"><span class="badge b1">6.1</span><div><h2>Funcionamiento del despacho aduanero</h2><p class="kicker">Qué es, quién lo hace y en qué orden pasa todo (Ley Aduanera, arts. 23, 35 a 46 y 83)</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>Despacho = <b>actos y formalidades</b> para meter o sacar mercancía ante la aduana (art. 35).</li><li>Lo promueve el <b>importador</b> (con representante legal) o un <b>agente o agencia aduanal</b> (art. 40).</li><li>Orden: depósito (23) → pedimento (36) → <b>pago (83)</b> → <b>semáforo (43)</b> → verde se entrega, rojo reconocimiento → irregularidad = acta (46).</li></ul></div>
+    <div class="more">
+
+    <div class="quote">«Para efectos de esta Ley, se entiende por despacho aduanero el conjunto de actos y formalidades relativos a la entrada de mercancías al territorio nacional y a su salida del mismo». Art. 35</div>
+    <p>Esos actos los hacen ante la aduana las autoridades aduaneras y quienes meten o sacan mercancía (consignatarios, destinatarios, propietarios, poseedores o tenedores, remitentes, agentes y agencias aduanales) usando el sistema electrónico aduanero.</p>
+    <h3>¿Quién puede despachar? (art. 40)</h3>
+    <div class="who">
+      <div><h3>Por medio de agente o agencia aduanal</h3><p>Actúan como consignatarios o mandatarios del importador. Es lo que hicimos en el caso de los squishies, con encargo conferido.</p></div>
+      <div><h3>El importador por su cuenta</h3><p>Si es persona moral, por medio de un representante legal acreditado ante el SAT que debe:</p><ol><li>Ser persona física y estar al corriente en sus obligaciones fiscales</li><li>Ser de nacionalidad mexicana</li><li>Tener relación laboral con el importador</li><li>Tener experiencia o conocimientos en comercio exterior</li></ol></div>
+    </div>
+    <h3>El despacho paso a paso (importación por mar)</h3>
+    <ol class="dflow">
+      <li><div><b>La mercancía llega y queda en depósito</b>En recintos fiscales o fiscalizados, para destinarla a un régimen. <span class="art">Art. 23</span><span class="cls">En clase: el barco llega a Manzanillo.</span></div></li>
+      <li><div><b>Se transmiten los anexos y el pedimento</b>Por el sistema electrónico aduanero, con e.firma; el sistema devuelve el código de aceptación. <span class="art">Art. 36</span><span class="art">Art. 36-A</span><span class="cls">En clase: COVE y manifestación de valor en la VUCEM, luego el pedimento A1.</span></div></li>
+      <li><div><b>Se pagan las contribuciones</b>Al presentar el pedimento y antes de activar el semáforo. Pagar no te libra de cumplir las NOM y permisos. <span class="art">Art. 83</span><span class="cls">En clase: IGI, DTA e IVA.</span></div></li>
+      <li><div><b>Se presentan mercancía y pedimento: semáforo</b>Se activa el mecanismo de selección automatizado. <span class="art">Art. 43</span>
+        <div class="dfork"><div class="g"><b>No hay reconocimiento</b>La mercancía se entrega de inmediato.</div><div class="r"><b>Reconocimiento aduanero</b>La aduana revisa la mercancía en el recinto.</div></div></div></li>
+      <li><div><b>Si hay irregularidad</b>Se hace constar en un acta y sigue el procedimiento de los arts. 150 a 153. <span class="art">Art. 46</span><span class="cls">Esto conecta con la Unidad 7: embargo y multas.</span></div></li>
+      <li><div><b>Se guarda el expediente electrónico</b>Pedimento, anexos, acuses y pruebas del pago de la operación. <span class="art">Art. 59 V</span></div></li>
+    </ol>
+    <h3>Reglas que completan el tema</h3>
+<div class="tbl"><table><thead><tr><th>Artículo</th><th>Qué dice</th><th>Ejemplo</th></tr></thead><tbody><tr><td><b>6o</b></td><td>Todo trámite ante la aduana se hace por el sistema electrónico aduanero con e.firma o sello digital.</td><td>El pedimento de los squishies se transmite firmado por el agente.</td></tr><tr><td><b>37</b></td><td>Pedimento consolidado: uno solo para varias operaciones de un contribuyente (por ejemplo, exportaciones o empresas con programa de la Secretaría de Economía).</td><td>Una maquiladora que exporta todos los días.</td></tr><tr><td><b>56</b></td><td>Las cuotas, tipo de cambio, regulaciones y prohibiciones que se aplican son las de la fecha de fondeo o, si no hubo, de amarre o atraque del barco.</td><td>Pedimento real: entrada el 06/03/2024.</td></tr><tr><td><b>83</b></td><td>En depósito, el pago se hace a más tardar en el mes siguiente, o en los 2 meses siguientes en aduanas marítimas; si no, hay recargos.</td><td>Pedimento real: entró el 06/03 y se pagó el 08/03/2024.</td></tr></tbody></table></div>
+    <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=24" target="_blank" rel="noopener">Ley Aduanera, Cámara de Diputados (última reforma DOF 23-10-2026) ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="p62">
+    <div class="sec-head"><span class="badge b2">6.2</span><div><h2>Llenado de pedimento</h2><p class="kicker">Número, bloques, claves y lo que se declara bajo protesta (art. 36 y 81 LA, Anexos 1 y 22 de las RGCE 2026)</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>El número tiene <b>15 dígitos</b>: año (2), aduana (2), patente (4) y consecutivo (7).</li><li>Se transmite con <b>e.firma</b> y el sistema devuelve un <b>código de aceptación</b> (art. 36).</li><li>Bajo protesta (art. 81) se declara: <b>descripción y origen, valor y método, fracción y NICO, contribuciones</b>.</li></ul></div>
+    <div class="more">
+
+    <h3>Desarma el número de pedimento</h3>
+    <div class="pnum" aria-label="Número de pedimento 24 16 1742 4000835">
+      <div class="pseg s1"><b>24</b><span>Año (2024)</span></div>
+      <div class="pseg s2"><b>16</b><span>Aduana (Manzanillo, clave 160)</span></div>
+      <div class="pseg s3"><b>1742</b><span>Patente del agente aduanal</span></div>
+      <div class="pseg s4"><b>4000835</b><span>Consecutivo: empieza con el último dígito del año</span></div>
+    </div>
+    <div class="pin-row"><label for="pin"><b>Prueba con otro número:</b></label><input class="pin" id="pin" inputmode="numeric" autocomplete="off" value="26 16 3XXX 6XXXXXX" aria-describedby="pout"></div>
+    <div class="pout" id="pout" aria-live="polite"></div>
+    <h3>Los bloques del formato oficial</h3>
+<div class="tbl"><table><thead><tr><th>Bloque</th><th>Qué lleva</th><th>Claves (Anexo 22)</th></tr></thead><tbody><tr><td><b>Encabezado</b></td><td>Número, tipo de operación, clave de pedimento, régimen, destino, tipo de cambio, peso, aduana, medios de transporte y valores.</td><td>Ap. 2 claves de pedimento (A1), Ap. 16 regímenes (IMD), Ap. 1 aduanas (160), Ap. 15 destino (9), Ap. 3 transporte (1, 7)</td></tr><tr><td><b>Importador</b></td><td>RFC, nombre o razón social, CURP si es persona física y domicilio; incrementables y decrementables.</td><td>—</td></tr><tr><td><b>Proveedor</b></td><td>ID fiscal, nombre, domicilio, vinculación y datos de la factura o CFDI (fecha, Incoterm, moneda, valor).</td><td>Ap. 14 Incoterms (CIF)</td></tr><tr><td><b>Transporte</b></td><td>Identificación y país del medio, guía o B/L, contenedor y tipo.</td><td>Ap. 4 países, Ap. 10 contenedores</td></tr><tr><td><b>Partidas</b></td><td>Fracción y NICO, método de valoración, UMC y UMT, países de origen y vendedor, descripción, valores y regulaciones.</td><td>Ap. 11 métodos (1), Ap. 7 unidades (6 pieza, 1 kilo), Ap. 8 identificadores</td></tr><tr><td><b>Contribuciones y liquidación</b></td><td>Cada contribución con tasa, tipo de tasa, forma de pago e importe; totales y certificación del pago.</td><td>Ap. 12 contribuciones (1 DTA, 3 IVA, 6 IGI), Ap. 13 formas de pago (0), Ap. 18 tipo de tasa</td></tr></tbody></table></div>
+    <h3>Firma y lo que se declara (arts. 36 y 81)</h3>
+    <p>El pedimento se transmite en documento electrónico con e.firma, sello digital u otro medio de identificación. Con esa firma y el <b>código de aceptación</b> que genera el sistema, se considera que lo transmitió el titular de la firma, y vale igual que una firma autógrafa (art. 36). Quien lo firma declara <b>bajo protesta de decir verdad</b> (art. 81):</p>
+    <ol class="frs">
+      <li><span class="n">I</span><div>Descripción, estado y origen de la mercancía</div></li>
+      <li><span class="n">II</span><div>Valor en aduana, método de valoración y si hay vinculación</div></li>
+      <li><span class="n">III</span><div>Clasificación arancelaria y número de identificación comercial (NICO)</div></li>
+      <li><span class="n">IV</span><div>Contribuciones causadas y, en su caso, cuotas compensatorias</div></li>
+    </ol>
+    <p class="hint">Fuente: <a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo22delasRGCEpara2026.pdf" target="_blank" rel="noopener">Anexo 22 de las RGCE 2026, instructivo de llenado del pedimento (SAT) ↗</a></p>
+    <p class="hint">Fuente: <a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf#page=497" target="_blank" rel="noopener">Anexo 1 de las RGCE 2026, formato oficial del pedimento (SAT) ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="p63">
+    <div class="sec-head"><span class="badge b3">6.3</span><div><h2>Requerimientos para el despacho de mercancías</h2><p class="kicker">Anexos del pedimento (art. 36-A), obligaciones del importador (art. 59) y pago (art. 83)</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>Anexos del pedimento (art. 36-A): <b>factura/COVE, transporte, NOM y permisos, origen, garantía y dictamen</b>.</li><li>Obligaciones del importador (art. 59): <b>inventarios, origen, manifestación de valor, padrón y expediente electrónico</b>.</li><li>Se paga al presentar el pedimento; en depósito, dentro del <b>mes</b> siguiente (o <b>2 meses</b> si es marítimo) o hay recargos (art. 83).</li></ul></div>
+    <div class="more">
+
+    <h3>Anexos que se transmiten con el pedimento en importación (art. 36-A, fracción I)</h3>
+<div class="tbl"><table><thead><tr><th>Inciso</th><th>Qué se transmite</th><th>¿En los squishies?</th></tr></thead><tbody><tr><td><b>a)</b></td><td>Valor y datos de la compra del CFDI o documento equivalente, con el acuse del art. 59-A (COVE).</td><td>Sí: factura del proveedor chino y su COVE.</td></tr><tr><td><b>b)</b></td><td>Conocimiento de embarque, lista de empaque, guía u otros documentos de transporte.</td><td>Sí: conocimiento de embarque (B/L).</td></tr><tr><td><b>c)</b></td><td>Lo que pruebe que se cumplen las regulaciones y restricciones no arancelarias publicadas en el DOF.</td><td>Sí: NOM-015-SCFI-2007 y NOM-252-SSA1-2011.</td></tr><tr><td><b>d)</b></td><td>Origen y procedencia, para preferencias de un tratado, cuotas compensatorias, cupos o marcado de país de origen.</td><td>Sin preferencia: China no tiene tratado con México.</td></tr><tr><td><b>e)</b></td><td>Garantía en cuenta aduanera de garantía, si el valor declarado es menor al precio estimado.</td><td>No aplica.</td></tr><tr><td><b>f)</b></td><td>Dictamen de peso, volumen u otras características, cuando las reglas lo pidan.</td><td>No aplica.</td></tr></tbody></table></div>
+    <h3>Obligaciones de quien importa (art. 59)</h3>
+    <ol class="frs">
+      <li><span class="n">I</span><div><b>Control de inventarios</b> automatizado y permanente, a disposición de la aduana.<small>Si no, se presume que la mercancía análoga es extranjera.</small></div></li>
+      <li><span class="n">II</span><div><b>Pruebas del origen y la procedencia</b> para preferencias, marcado, cuotas compensatorias y cupos.</div></li>
+      <li><span class="n">III</span><div><b>Manifestación de valor</b> bajo protesta, entregada al agente. Si hay agente, también el documento del <b>encargo conferido</b>.</div></li>
+      <li><span class="n">IV</span><div><b>Padrón de Importadores</b> y, si toca, el de sectores específicos (Anexo 10), al corriente en obligaciones fiscales.</div></li>
+      <li><span class="n">V</span><div><b>Expediente electrónico</b> de cada pedimento con anexos y acuses, más lo que pruebe los recursos de la operación.<small>Transferencias o cartas de crédito, CFDI, facturas, fletes y seguros, contratos…</small></div></li>
+    </ol>
+    <div class="warn"><b>Reforma a tener en cuenta:</b> las fracciones I y V del art. 59 se reformaron en el DOF del 19-11-2025. La V ahora pide que el expediente incluya la documentación que acredite los recursos usados en la operación (incisos a a h).</div>
+    <h3>Pago (art. 83)</h3>
+    <p>Las contribuciones se pagan al presentar el pedimento, antes de activar el semáforo. El pago <b>no exime</b> de cumplir las regulaciones no arancelarias. Si la mercancía está en depósito, se paga a más tardar en el mes siguiente, o en los <b>2 meses</b> siguientes en aduanas de tráfico marítimo; después corren recargos y actualización.</p>
+    <p class="hint">Fuente: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=25" target="_blank" rel="noopener">Ley Aduanera, arts. 36-A, 59 y 83, Cámara de Diputados ↗</a></p>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="puente">
+    <div class="sec-head"><span class="badge b4">→</span><div><h2>Si fallas un requisito: conexión con la Unidad 7</h2><p class="kicker">Cada formalidad que no se cumple tiene su infracción y su multa</p></div></div>
+    <div class="corto"><span class="corto-t">En corto</span><ul><li>No transmitir pedimento o anexos: <b>$4,790 a $7,190</b> (185 I).</li><li>Valor inexacto en el COVE: <b>$53,500 a $106,970</b> (184-B I). Sin inventarios: <b>$27,070 a $54,180</b> (185-B).</li><li>Sin NOM: <b>250 % a 300 %</b> del valor (178 IV) y embargo.</li></ul></div>
+    <div class="more">
+<div class="tbl"><table><thead><tr><th>Si…</th><th>Infracción</th><th>Multa</th></tr></thead><tbody><tr><td>No transmites el pedimento o sus anexos (36 y 36-A)</td><td>184 I</td><td>$4,790 a $7,190; 50 % menos si es extemporáneo (185 I)</td></tr><tr><td>Transmites mal el valor en el COVE (59-A)</td><td>184-A I</td><td>$53,500 a $106,970 (184-B I)</td></tr><tr><td>No llevas inventarios (59 I)</td><td>185-A</td><td>$27,070 a $54,180 (185-B)</td></tr><tr><td>Importas sin la NOM o el permiso (36-A I c)</td><td>176 II</td><td>250 % a 300 % del valor comercial (178 IV) y embargo (151)</td></tr><tr><td>No pagas lo que corresponde (83)</td><td>176 I</td><td>130 % a 150 % de lo omitido (178 I)</td></tr></tbody></table></div>
+    <div class="jump"><a href="../unidad7-infracciones/" target="_blank" rel="noopener">Ir a la Unidad 7: Infracciones y sanciones ↗</a></div>
+    </div>
+    <button class="moreb" type="button" aria-expanded="false">Ver detalle</button>
+  </section>
+
+  <section id="juegos">
+    <div class="sec-head"><span class="badge b2">▶</span><div><h2>Juegos para practicar</h2><p class="kicker">Primero ordena el despacho; luego ubica en qué campo va cada dato del pedimento real</p></div></div>
+
+    <div class="games">
+      <div class="gcard"><h3>1 · Arma el despacho</h3><p class="hint">Toca los pasos en el orden en que pasan. Si te equivocas, el paso se marca y puedes intentar otro.</p><div class="ord" id="ord"></div><div class="gnav"><span class="gscore" id="ordsc"></span><button type="button" id="ordre">Revolver otra vez</button></div></div>
+      <div class="gcard" id="fcard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="tarjetas">
+    <div class="sec-head"><span class="badge b3">⟲</span><div><h2>Tarjetas inteligentes</h2><p class="kicker">Toca la tarjeta para voltearla. Si no te la sabías, vuelve a salir más adelante</p></div></div>
+
+    <div class="fc">
+      <div class="fc-meta"><span id="fc-pos"></span><span id="fc-dom"></span></div>
+      <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-live="polite"></div>
+      <div class="fc-actions"><button type="button" class="rep" id="fc-rep">No me la sabía</button><button type="button" class="ok" id="fc-ok">Me la sé</button><button type="button" id="fc-reset">Empezar de nuevo</button></div>
+      <div class="rprog"><div class="bar"><i id="fc-bar"></i></div><b id="fc-txt">0 de 0</b></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-head"><span class="badge b1">Q</span><div><h2>Quiz rápido</h2><p class="kicker">13 preguntas con explicación; las opciones se revuelven cada vez</p></div></div>
+
+    <div class="qbar"><span class="score" id="qscore">0 / 13</span><span><button class="alt" type="button" id="qreset">Reiniciar</button></span></div>
+    <div class="quiz" id="quizbox"></div>
+  </section>
+
+  <section id="preguntas">
+    <div class="sec-head"><span class="badge b2">?</span><div><h2>Preguntas que puede hacer el profe</h2><p class="kicker">Con respuesta corta para decirla en clase</p></div></div>
+<div class="scen"><details><summary><span class="tag2">1</span><span class="q">¿Qué diferencia hay entre la Ley Aduanera y el MOA en el despacho?</span></summary><div class="ans"><p>La ley (arts. 35 a 46) dice qué formalidades hay que cumplir; el MOA de la ANAM dice cómo se ejecutan en cada aduana y quién hace cada paso.</p></div></details><details><summary><span class="tag2">2</span><span class="q">¿Por qué se paga antes del semáforo?</span></summary><div class="ans"><p>Porque el art. 43 pide que el pedimento esté elaborado y pagado antes de presentar la mercancía; el art. 83 lo confirma. Pagar no exime de cumplir las NOM y permisos.</p></div></details><details><summary><span class="tag2">3</span><span class="q">¿Qué es el código de aceptación?</span></summary><div class="ans"><p>El acuse que genera el sistema electrónico aduanero. Con la e.firma, prueba que el pedimento lo transmitió el titular de la firma (art. 36).</p></div></details><details><summary><span class="tag2">4</span><span class="q">¿Qué documentos acompañan al pedimento de importación?</span></summary><div class="ans"><p>Los del art. 36-A: CFDI o factura con su COVE, documentos de transporte, NOM y permisos, origen, garantía y dictamen cuando apliquen.</p></div></details><details><summary><span class="tag2">5</span><span class="q">¿Qué cambió hace poco en las obligaciones del importador?</span></summary><div class="ans"><p>Con la reforma del DOF 19-11-2025, el expediente electrónico del art. 59 V debe incluir lo que pruebe los recursos de la operación: transferencias, contratos, fletes, seguros, CFDI, etc.</p></div></details></div>
+  </section>
+
+  <section id="evidencia">
+    <div class="sec-head"><span class="badge b3">✓</span><div><h2>Evidencia oficial</h2><p class="kicker">Capturas de los textos oficiales, consultados el 2 de diciembre de 2026</p></div></div>
+<div class="evs"><figure class="ev" id="ev-la-35"><a class="shot" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=24" target="_blank" rel="noopener"><img src="evidencia/la-35.jpg" alt="Captura oficial: Ley Aduanera, art. 35. Definición de despacho aduanero; encabezado con la última reforma DOF 23-10-2026." loading="lazy"></a>
+        <figcaption><b>Ley Aduanera, art. 35</b><span>Definición de despacho aduanero; encabezado con la última reforma DOF 23-10-2026.</span><a class="src" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=24" target="_blank" rel="noopener">Abrir en diputados.gob.mx ↗</a></figcaption></figure><figure class="ev" id="ev-la-36"><a class="shot" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=25" target="_blank" rel="noopener"><img src="evidencia/la-36.jpg" alt="Captura oficial: Ley Aduanera, art. 36. Pedimento electrónico, e.firma y código de aceptación." loading="lazy"></a>
+        <figcaption><b>Ley Aduanera, art. 36</b><span>Pedimento electrónico, e.firma y código de aceptación.</span><a class="src" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=25" target="_blank" rel="noopener">Abrir en diputados.gob.mx ↗</a></figcaption></figure><figure class="ev" id="ev-la-36a"><a class="shot" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=25" target="_blank" rel="noopener"><img src="evidencia/la-36a.jpg" alt="Captura oficial: Ley Aduanera, art. 36-A. Anexos del pedimento en importación, incisos a) y b)." loading="lazy"></a>
+        <figcaption><b>Ley Aduanera, art. 36-A</b><span>Anexos del pedimento en importación, incisos a) y b).</span><a class="src" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=25" target="_blank" rel="noopener">Abrir en diputados.gob.mx ↗</a></figcaption></figure><figure class="ev" id="ev-la-43"><a class="shot" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=30" target="_blank" rel="noopener"><img src="evidencia/la-43.jpg" alt="Captura oficial: Ley Aduanera, art. 43. Pago, presentación y mecanismo de selección automatizado." loading="lazy"></a>
+        <figcaption><b>Ley Aduanera, art. 43</b><span>Pago, presentación y mecanismo de selección automatizado.</span><a class="src" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=30" target="_blank" rel="noopener">Abrir en diputados.gob.mx ↗</a></figcaption></figure><figure class="ev" id="ev-la-59"><a class="shot" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=38" target="_blank" rel="noopener"><img src="evidencia/la-59.jpg" alt="Captura oficial: Ley Aduanera, art. 59. Inventarios, origen y manifestación de valor (reformado DOF 19-11-2025)." loading="lazy"></a>
+        <figcaption><b>Ley Aduanera, art. 59</b><span>Inventarios, origen y manifestación de valor (reformado DOF 19-11-2025).</span><a class="src" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=38" target="_blank" rel="noopener">Abrir en diputados.gob.mx ↗</a></figcaption></figure><figure class="ev" id="ev-la-83"><a class="shot" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=56" target="_blank" rel="noopener"><img src="evidencia/la-83.jpg" alt="Captura oficial: Ley Aduanera, art. 83. Pago antes de activar el semáforo y plazos en depósito." loading="lazy"></a>
+        <figcaption><b>Ley Aduanera, art. 83</b><span>Pago antes de activar el semáforo y plazos en depósito.</span><a class="src" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf#page=56" target="_blank" rel="noopener">Abrir en diputados.gob.mx ↗</a></figcaption></figure><figure class="ev" id="ev-anexo1-pedimento-oficial"><a class="shot" href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf#page=497" target="_blank" rel="noopener"><img src="evidencia/anexo1-pedimento-oficial.jpg" alt="Captura oficial: Anexo 1 RGCE 2026, formato del pedimento. Así publica el SAT el formato; el pedimento real sigue el mismo orden." loading="lazy"></a>
+        <figcaption><b>Anexo 1 RGCE 2026, formato del pedimento</b><span>Así publica el SAT el formato; el pedimento real sigue el mismo orden.</span><a class="src" href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf#page=497" target="_blank" rel="noopener">Abrir en sat.gob.mx ↗</a></figcaption></figure><figure class="ev" id="ev-moa-estructura"><a class="shot" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=1" target="_blank" rel="noopener"><img src="evidencia/moa-estructura.jpg" alt="Captura oficial: MOA, página 1. Las 5 partes del Manual de Operación Aduanera (mayo de 2022)." loading="lazy"></a>
+        <figcaption><b>MOA, página 1</b><span>Las 5 partes del Manual de Operación Aduanera (mayo de 2022).</span><a class="src" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=1" target="_blank" rel="noopener">Abrir en anam.gob.mx ↗</a></figcaption></figure></div>
+  </section>
+
+  <footer>
+    <p><b>Fuentes</b></p>
+    <ul>
+      <li><a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf" target="_blank" rel="noopener">Ley Aduanera</a>, Cámara de Diputados, texto vigente, última reforma DOF 23-10-2026.</li>
+      <li><a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf" target="_blank" rel="noopener">Anexo 1</a> y <a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo22delasRGCEpara2026.pdf" target="_blank" rel="noopener">Anexo 22</a> de las Reglas Generales de Comercio Exterior para 2026, SAT.</li>
+      <li><a href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf" target="_blank" rel="noopener">Manual de Operación Aduanera</a>, ANAM, versión de mayo de 2022.</li>
+      <li>Organización de la asignatura Derecho Aduanero (DIG), UVM: Unidad 6.</li>
+    </ul>
+    <div class="jump"><a href="../moa-squishies/" target="_blank" rel="noopener">Caso squishies (MOA y pedimento) ↗</a><a href="../unidad7-infracciones/" target="_blank" rel="noopener">Unidad 7: Infracciones y sanciones ↗</a></div>
+    <p>Página de estudio de Derecho Aduanero · UVM · David Callejas Munera. Los nombres de empresa del caso squishies son de ejemplo.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Modo resumen
+  var KEY = 'u6-resumen';
+  var b = document.getElementById('modebtn');
+  var on = true;
+  try { var v = localStorage.getItem(KEY); if (v !== null) on = v === '1'; } catch (e) {}
+  function apply(){ document.body.classList.toggle('resumen', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? 'Modo resumen' : 'Modo completo'; }
+  b.addEventListener('click', function(){ on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {} apply(); });
+  apply();
+  document.querySelectorAll('.moreb').forEach(function(btn){
+    btn.addEventListener('click', function(){ var s = btn.closest('section'); var o = s.classList.toggle('open'); btn.textContent = o ? 'Ocultar detalle' : 'Ver detalle'; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  });
+  // Si un enlace apunta a algo oculto, abre su sección
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    var m = t.closest('.more'); if (m) { var s = m.closest('section'); s.classList.add('open'); var bb = s.querySelector('.moreb'); if (bb) { bb.textContent = 'Ocultar detalle'; bb.setAttribute('aria-expanded', 'true'); } }
+  }, true);
+
+})();
+</script>
+
+<script>
+(function(){
+  function ls(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  // Ruta
+  var boxes = document.querySelectorAll('.route-steps input');
+  var saved = {}; try { saved = JSON.parse(ls('u6-ruta') || '{}'); } catch (e) {}
+  function upd(){
+    var n = 0; boxes.forEach(function(b){ var li = b.closest('li'); li.classList.toggle('done', b.checked); if (b.checked) n++; });
+    document.getElementById('rbar').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('rtxt').textContent = n + ' de ' + boxes.length + (n === boxes.length ? ' · ¡Unidad lista!' : '');
+  }
+  boxes.forEach(function(b){ b.checked = !!saved[b.dataset.step]; b.addEventListener('change', function(){ saved[b.dataset.step] = b.checked; ls('u6-ruta', JSON.stringify(saved)); upd(); }); });
+  upd();
+  window.__markStep = function(i){ var b = document.querySelector('.route-steps input[data-step="' + i + '"]'); if (b && !b.checked) { b.checked = true; saved[i] = true; ls('u6-ruta', JSON.stringify(saved)); upd(); } };
+
+  // Tarjetas
+  var C = [["¿Qué es el despacho aduanero según la ley?", "El conjunto de actos y formalidades para la entrada y salida de mercancías ante la aduana (art. 35)"], ["¿Quién puede promover el despacho?", "El importador (persona moral, con representante legal) o un agente o agencia aduanal (art. 40)"], ["¿Qué va primero: el pago o el semáforo?", "El pago. Luego se presentan mercancía y pedimento y se activa la selección automatizada (arts. 43 y 83)"], ["¿Qué pasa si el semáforo manda reconocimiento y hay irregularidad?", "Se hace constar en acta y sigue el procedimiento de los arts. 150 a 153 (art. 46)"], ["Plazo para pagar si la mercancía está en depósito en aduana marítima", "Dentro de los 2 meses siguientes; en las demás, dentro del mes siguiente (art. 83)"], ["¿Qué es un pedimento consolidado?", "Un solo pedimento para varias operaciones de un contribuyente (art. 37)"], ["¿Qué fecha rige el tipo de cambio y las cuotas si llega en barco?", "La de fondeo o, si no hubo, la de amarre o atraque (art. 56)"], ["En 24 16 1742 4000835, ¿qué es 1742?", "La patente del agente aduanal"], ["¿Con qué dígito empieza el consecutivo del pedimento?", "Con el último dígito del año (2024 → 4000835)"], ["Clave de pedimento y régimen de una importación definitiva", "A1 e IMD"], ["Clave de la aduana de Manzanillo", "160 (Apéndice 1 del Anexo 22)"], ["Claves de contribución del IGI, DTA e IVA", "IGI 6, DTA 1 e IVA 3 (Apéndice 12)"], ["¿Qué prueba que el sistema aceptó el pedimento?", "El código de aceptación (art. 36). En el real: Z71QN6HR"], ["¿Qué se declara bajo protesta en el pedimento?", "Descripción y origen; valor y método; fracción y NICO; contribuciones (art. 81)"], ["¿Qué artículo enumera los anexos del pedimento?", "El 36-A: CFDI/COVE, transporte, NOM y permisos, origen, garantía y dictamen"], ["Las 5 obligaciones del art. 59", "Inventarios, origen, manifestación de valor, padrón y expediente electrónico"], ["¿Qué documento autoriza al agente aduanal a despachar por ti?", "El encargo conferido (art. 59 III)"], ["¿Qué cambió en el art. 59 con la reforma del 19-11-2025?", "El expediente electrónico debe probar los recursos de la operación (fracción V)"]];
+  var card = document.getElementById('fc-card');
+  var dom = {}, queue, cur, back = false;
+  try { dom = JSON.parse(ls('u6-fc') || '{}'); } catch (e) {}
+  function build(){ queue = []; C.forEach(function(c, k){ if (!dom[k]) queue.push(k); }); for (var i = queue.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = queue[i]; queue[i] = queue[j]; queue[j] = t; } }
+  function draw(){
+    var n = Object.keys(dom).length;
+    document.getElementById('fc-bar').style.width = (n / C.length * 100) + '%';
+    document.getElementById('fc-txt').textContent = n + ' de ' + C.length + ' dominadas';
+    document.getElementById('fc-dom').textContent = queue.length ? 'Faltan ' + queue.length : '';
+    card.className = 'fc-card'; back = false;
+    if (!queue.length) { card.innerHTML = '<span class="side">Listo</span><span class="txt">Dominaste todas las tarjetas</span>'; document.getElementById('fc-pos').textContent = ''; window.__markStep && window.__markStep(4); return; }
+    cur = queue[0];
+    document.getElementById('fc-pos').textContent = 'Tarjeta ' + (cur + 1);
+    card.innerHTML = '<span class="side">Pregunta · toca para ver la respuesta</span><span class="txt"></span>';
+    card.querySelector('.txt').textContent = C[cur][0];
+  }
+  function flip(){ if (!queue.length) return; back = !back; card.classList.toggle('back', back); card.querySelector('.side').textContent = back ? 'Respuesta' : 'Pregunta · toca para ver la respuesta'; card.querySelector('.txt').textContent = C[cur][back ? 1 : 0]; }
+  card.addEventListener('click', flip);
+  card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  document.getElementById('fc-ok').addEventListener('click', function(){ if (!queue.length) return; dom[cur] = 1; ls('u6-fc', JSON.stringify(dom)); queue.shift(); draw(); });
+  document.getElementById('fc-rep').addEventListener('click', function(){ if (!queue.length) return; var k = queue.shift(); queue.splice(Math.min(3, queue.length), 0, k); draw(); });
+  document.getElementById('fc-reset').addEventListener('click', function(){ dom = {}; ls('u6-fc', '{}'); build(); draw(); });
+  build(); draw();
+})();
+</script>
+
+<script>
+(function(){
+  function el(tag, cls, txt){ var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  function sh(a){ a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+  // Filtro clase vs programa
+  var fb = document.querySelectorAll('.sfil button');
+  fb.forEach(function(b){ b.addEventListener('click', function(){
+    fb.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var f = b.dataset.f;
+    document.querySelectorAll('.srow').forEach(function(r){ var s = r.dataset.st; r.hidden = !(f === 'all' || (f === 'ok' && s === 'ok') || (f === 'falta' && s !== 'ok')); });
+  }); });
+  // Decodificador del número de pedimento
+  var ADU = {'16': 'Manzanillo, Colima (clave 160)', '43': 'Veracruz, Veracruz (clave 430)'};
+  var pin = document.getElementById('pin'), pout = document.getElementById('pout');
+  function dec(){
+    var v = pin.value.replace(/\s+/g, '').toUpperCase();
+    if (v.length !== 15) { pout.textContent = 'Lleva ' + v.length + ' de 15 caracteres. Escribe los 15 dígitos (pueden ir con espacios).'; return; }
+    var y = v.slice(0, 2), a = v.slice(2, 4), p = v.slice(4, 8), c = v.slice(8);
+    var msg = 'Año 20' + y + ' · aduana ' + a + (ADU[a] ? ' = ' + ADU[a] : ' (búscala en el Apéndice 1 del Anexo 22)') + ' · patente ' + p + ' · consecutivo ' + c + '. ';
+    msg += (c[0] === y[1]) ? 'El consecutivo empieza con ' + c[0] + ', el último dígito del año: cuadra.' : (c[0] === 'X' ? '' : 'Ojo: el consecutivo debería empezar con ' + y[1] + ', el último dígito del año.');
+    pout.textContent = msg;
+  }
+  pin.addEventListener('input', dec); dec();
+  // Juego 1: ordenar el despacho
+  var O = ["La mercancía llega y queda en depósito en el recinto", "El agente hace el previo y clasifica la mercancía", "Se transmiten COVE y manifestación de valor en la VUCEM", "Se elabora, valida y firma el pedimento", "Se pagan IGI, DTA e IVA", "Se presentan mercancía y pedimento: semáforo", "Verde se entrega; rojo, reconocimiento", "Se arma el expediente electrónico"], ord = document.getElementById('ord'), osc = document.getElementById('ordsc'), nxt, err;
+  function ostart(){
+    ord.innerHTML = ''; nxt = 0; err = 0; osc.textContent = '0 de ' + O.length;
+    sh(O.map(function(t, i){ return [t, i]; })).forEach(function(p){
+      var b = el('button'); b.type = 'button'; b.appendChild(el('span', 'k', '·')); b.appendChild(el('span', null, p[0]));
+      b.addEventListener('click', function(){
+        if (b.classList.contains('ok')) return;
+        if (p[1] === nxt) {
+          b.classList.remove('no'); b.classList.add('ok'); b.disabled = true; b.querySelector('.k').textContent = (nxt + 1); nxt++;
+          ord.insertBefore(b, ord.children[nxt - 1]);
+          osc.textContent = nxt + ' de ' + O.length + (nxt === O.length ? ' · ¡Listo! ' + (err ? err + ' error' + (err > 1 ? 'es' : '') : 'sin errores') : '');
+        } else { err++; b.classList.add('no'); setTimeout(function(){ b.classList.remove('no'); }, 700); }
+      });
+      ord.appendChild(b);
+    });
+  }
+  document.getElementById('ordre').addEventListener('click', ostart); ostart();
+  // Juego 2: ¿en qué campo va?
+  var F = [["24 16 1742 4000835", "Número de pedimento", "Año, aduana, patente y consecutivo."], ["A1", "Clave de pedimento", "Importación definitiva (Apéndice 2)."], ["IMD", "Régimen", "Definitivo de importación (Apéndice 16)."], ["160", "Aduana de entrada", "Manzanillo, Colima (Apéndice 1)."], ["1 · 1 · 7", "Medios de transporte", "Entrada por barco, arribo en barco y salida en camión (Apéndice 3)."], ["16.98280", "Tipo de cambio", "Pesos por dólar para convertir la factura."], ["Z71QN6HR", "Código de aceptación", "Acuse con el que el sistema validó el pedimento (art. 36)."], ["CIF", "Incoterm de la factura", "Va en los datos del CFDI o documento equivalente (Apéndice 14)."], ["HKA2378698 · M", "Guía o conocimiento de embarque", "Número del B/L; M = master."], ["FSCU5011440", "Contenedor", "Número del contenedor; el tipo va aparte (Apéndice 10)."], ["3209.90.99", "Fracción arancelaria", "Va en cada partida, con su NICO."], ["NOM-003-SSA1-2006", "Regulaciones de la partida", "Norma que cumple esa mercancía (art. 36-A I c)."], ["Art. 81 LA", "Declaración bajo protesta", "El agente declara que los datos son verdaderos."], ["$99,599", "Total del cuadro de liquidación", "Lo que se pagó en efectivo (forma de pago 0)."]], card = document.getElementById('fcard'), order, i, pts;
+  var names = F.map(function(x){ return x[1]; });
+  function fstart(){ order = sh(F); i = 0; pts = 0; fshow(); }
+  function fshow(){
+    card.innerHTML = '';
+    card.appendChild(el('h3', null, '2 · ¿En qué campo del pedimento va?'));
+    if (i >= order.length) {
+      card.appendChild(el('div', 'gcase', 'Terminaste: ' + pts + ' de ' + order.length + ' aciertos.'));
+      card.appendChild(el('p', null, pts >= order.length - 2 ? 'Muy bien: ya ubicas los campos del pedimento.' : 'Repasa el pedimento real y vuelve a intentarlo.'));
+      if (window.__markStep) window.__markStep(3);
+      var nv0 = el('div', 'gnav'), ag = el('button', null, 'Jugar otra vez'); ag.type = 'button'; ag.addEventListener('click', fstart); nv0.appendChild(ag); card.appendChild(nv0); return;
+    }
+    var c = order[i];
+    var top = el('div', 'gtop'); top.appendChild(el('span', null, 'Dato ' + (i + 1) + ' de ' + order.length + ' · pedimento 24 16 1742 4000835')); top.appendChild(el('span', 'gscore', pts + ' aciertos')); card.appendChild(top);
+    card.appendChild(el('div', 'gval', c[0]));
+    var opts = sh(names.filter(function(n){ return n !== c[1]; })).slice(0, 3); opts.push(c[1]); opts = sh(opts);
+    var box = el('div', 'gopts');
+    opts.forEach(function(t){
+      var b = el('button', null, t); b.type = 'button';
+      b.addEventListener('click', function(){
+        var ok = t === c[1]; if (ok) pts++;
+        box.querySelectorAll('button').forEach(function(x){ x.disabled = true; if (x.textContent === c[1]) x.classList.add('ok'); });
+        if (!ok) b.classList.add('no');
+        var f = el('div', 'gfb', (ok ? '¡Bien! ' : 'Es «' + c[1] + '». ') + c[2]); card.appendChild(f);
+        var nv = el('div', 'gnav'); nv.appendChild(el('span', 'gscore', pts + ' aciertos'));
+        var nx = el('button', null, i + 1 < order.length ? 'Siguiente dato' : 'Ver resultado'); nx.type = 'button';
+        nx.addEventListener('click', function(){ i++; fshow(); }); nv.appendChild(nx); card.appendChild(nv); nx.focus();
+      });
+      box.appendChild(b);
+    });
+    card.appendChild(box);
+  }
+  fstart();
+  // Quiz
+  // Quiz
+  var Q = [["¿Qué artículo define el despacho aduanero?", ["35", "43", "81", "176"], 0, "El art. 35 lo define como el conjunto de actos y formalidades para la entrada y salida de mercancías.", "p61", "6.1 Funcionamiento del despacho"], ["Según el art. 43, ¿qué pasa primero?", ["Se paga y luego se activa el semáforo", "Se activa el semáforo y luego se paga", "Reconocimiento y luego pago", "Se entrega y después se paga"], 0, "Elaborado el pedimento y pagadas las contribuciones, se presentan las mercancías y se activa la selección automatizada.", "p61", "6.1 Funcionamiento del despacho"], ["Una empresa quiere despachar sin agente aduanal. ¿Qué necesita?", ["Un representante legal acreditado ante el SAT", "Nada, lo hace cualquier empleado", "Una patente de agente", "Permiso de la Secretaría de Economía"], 0, "Art. 40: persona física, mexicana, con relación laboral y experiencia en comercio exterior.", "p61", "6.1 Funcionamiento del despacho"], ["El reconocimiento detecta una irregularidad. ¿Qué procede?", ["Se hace constar en acta (arts. 150 a 153)", "Se devuelve la mercancía al extranjero", "Se cancela el pedimento y ya", "El agente lo corrige sin más"], 0, "Art. 46.", "p61", "6.1 Funcionamiento del despacho"], ["La mercancía llega por Manzanillo y queda en depósito. ¿Hasta cuándo pagas sin recargos?", ["Dentro de los 2 meses siguientes al depósito", "El mismo día", "En un año", "No hay plazo"], 0, "Art. 83: un mes, o dos en aduanas de tráfico marítimo.", "p61", "6.1 Funcionamiento del despacho"], ["En el número 24 16 1742 4000835, ¿qué indica «16»?", ["La aduana de Manzanillo", "El año", "La patente", "El número de partidas"], 0, "Año (24), aduana (16), patente (1742) y consecutivo (4000835).", "p62", "6.2 Llenado de pedimento"], ["¿Qué clave de contribución es el IVA en el pedimento?", ["3", "6", "1", "2"], 0, "Apéndice 12: 1 DTA, 2 cuotas compensatorias, 3 IVA, 6 IGI.", "p62", "6.2 Llenado de pedimento"], ["¿Qué se declara bajo protesta de decir verdad (art. 81)?", ["Descripción, valor, clasificación y contribuciones", "Solo el nombre del importador", "El nombre del barco", "El precio de reventa en México"], 0, "Art. 81, fracciones I a IV.", "p62", "6.2 Llenado de pedimento"], ["¿Qué hace que el pedimento electrónico valga como si estuviera firmado a mano?", ["La e.firma y el código de aceptación", "Imprimirlo", "El sello del banco", "La firma del transportista"], 0, "Art. 36.", "p62", "6.2 Llenado de pedimento"], ["¿Qué artículo enumera los anexos que se transmiten con el pedimento?", ["36-A", "59", "83", "176"], 0, "El 36-A: CFDI/COVE, transporte, regulaciones, origen, garantía y dictamen.", "p63", "6.3 Requerimientos"], ["Las NOM-015 y NOM-252 de los squishies, ¿en qué inciso del 36-A I van?", ["c) regulaciones y restricciones no arancelarias", "a) valor", "b) transporte", "f) dictamen de peso"], 0, "El inciso c) pide probar el cumplimiento de las regulaciones publicadas en el DOF.", "p63", "6.3 Requerimientos"], ["¿Qué le entrega el importador al agente para determinar el valor?", ["La manifestación de valor", "El inventario", "El certificado de origen", "El conocimiento de embarque"], 0, "Art. 59 III.", "p63", "6.3 Requerimientos"], ["En el pedimento real, ¿por qué el valor en aduana es igual al precio pagado?", ["Porque la factura es CIF y ya incluye flete y seguro", "Porque no pagó IGI", "Porque es exportación", "Por un error del agente"], 0, "Los incrementables van en cero porque el precio CIF ya trae flete y seguro.", "clase-real", "Pedimento real"]];
+  var box = document.getElementById('quizbox'), sc = document.getElementById('qscore');
+  var right = 0, done = 0, wrong = {};
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function render(){
+    box.innerHTML = ''; right = 0; done = 0; wrong = {}; sc.textContent = '0 / ' + Q.length; var od = document.getElementById('qdiag'); if (od) od.remove();
+    Q.forEach(function(q, k){
+      var c = document.createElement('div'); c.className = 'qcard';
+      var h = document.createElement('div'); h.className = 'qh'; h.innerHTML = '<span>Pregunta ' + (k + 1) + '</span>';
+      var t = document.createElement('div'); t.className = 'qq'; t.textContent = q[0];
+      var os = document.createElement('div'); os.className = 'qo';
+      var fb = document.createElement('div'); fb.className = 'fb'; fb.hidden = true;
+      shuffle(q[1].map(function(x, i){ return [x, i]; })).forEach(function(p){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'o'; b.textContent = p[0];
+        b.addEventListener('click', function(){
+          if (c.dataset.done) return; c.dataset.done = 1; done++;
+          var ok = p[1] === q[2]; if (ok) right++;
+          b.classList.add(ok ? 'ok' : 'no');
+          os.querySelectorAll('button').forEach(function(x){ if (x.textContent === q[1][q[2]]) x.classList.add('ok'); });
+          fb.hidden = false; fb.textContent = (ok ? '¡Correcto! ' : 'Casi. La respuesta es: ' + q[1][q[2]] + '. ') + q[3];
+          sc.textContent = right + ' / ' + Q.length + (done === Q.length ? ' · ' + (right >= Math.ceil(Q.length * 0.8) ? '¡Listo para el examen!' : 'Repasa las que fallaste') : '');
+          if (!ok) wrong[q[4]] = q[5];
+          if (done === Q.length) diag();
+        });
+        os.appendChild(b);
+      });
+      c.appendChild(h); c.appendChild(t); c.appendChild(os); c.appendChild(fb); box.appendChild(c);
+    });
+  }
+  function diag(){
+    var d = document.createElement('div'); d.className = 'diag'; d.id = 'qdiag';
+    var keys = Object.keys(wrong);
+    var h = document.createElement('b'); h.textContent = keys.length ? 'Tu diagnóstico: repasa estos temas' : 'Tu diagnóstico: dominas la unidad';
+    d.appendChild(h);
+    if (keys.length) { var ul = document.createElement('ul'); keys.forEach(function(k){ var li = document.createElement('li'); var a = document.createElement('a'); a.href = '#' + k; a.textContent = wrong[k]; li.appendChild(a); ul.appendChild(li); }); d.appendChild(ul); }
+    else { var p = document.createElement('p'); p.textContent = 'Acertaste todo. Antes del examen repasa la reforma del art. 59, porque es lo más nuevo.'; d.appendChild(p); }
+    box.parentNode.appendChild(d);
+    if (window.__markStep) window.__markStep(5);
+  }
+  document.getElementById('qreset').addEventListener('click', render);
+  render();
+
+})();
+</script>
+
+<button class="totop" id="totop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.wrap>section'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Aparición al hacer scroll
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    secs.forEach(function(s){ io.observe(s); });
+  } else { secs.forEach(function(s){ s.classList.add('in'); }); }
+  setTimeout(function(){ secs.forEach(function(s){ s.classList.add('in'); }); }, 4000);
+  // Menú activo, barra de progreso y botón arriba
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var nav = document.querySelector('nav.toc');
+  var prog = document.getElementById('prog');
+  var top = document.getElementById('totop');
+  var last = null;
+  function onScroll(){
+    var y = window.scrollY, H = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (H > 0 ? Math.min(100, y / H * 100) : 0) + '%';
+    top.classList.toggle('show', y > 900);
+    var cur = null;
+    secs.forEach(function(s){ if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s.id; });
+    if (cur !== last) {
+      last = cur;
+      links.forEach(function(a){
+        var on = a.getAttribute('href') === '#' + cur;
+        a.classList.toggle('on', on);
+        if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.addEventListener('click', function(){ scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  // Abrir desplegables cuando un enlace apunta adentro
+  function openFor(id){
+    var t = document.getElementById(id); if (!t) return null;
+    if (t.tagName === 'DETAILS') t.open = true;
+    for (var d = t.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
+    return t;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var t = openFor(id);
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (t.tagName !== 'DETAILS' && history.replaceState) history.replaceState(null, '', '#' + id); }
+  });
+  if (location.hash) { var t0 = openFor(location.hash.slice(1)); if (t0) setTimeout(function(){ t0.scrollIntoView(); }, 50); }
+  // Visor de imágenes
+  document.addEventListener('click', function(e){
+    var img = e.target.closest && e.target.closest('figure.ev a.shot img');
+    if (!img) return;
+    e.preventDefault();
+    var a = img.closest('a'), fig = img.closest('figure');
+    var cap = fig.querySelector('figcaption b');
+    var lb = document.createElement('div'); lb.className = 'viewer'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    var f = document.createElement('figure');
+    var big = document.createElement('img'); big.src = img.src; big.alt = img.alt;
+    var bar = document.createElement('div'); bar.className = 'viewer-bar';
+    var t = document.createElement('span'); t.textContent = cap ? cap.textContent : '';
+    var src = document.createElement('a'); src.href = a.href; src.target = '_blank'; src.rel = 'noopener'; src.textContent = 'Abrir la fuente ↗';
+    var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Cerrar';
+    var right = document.createElement('span'); right.style.display = 'flex'; right.style.gap = '12px'; right.style.alignItems = 'center';
+    right.appendChild(src); right.appendChild(close);
+    bar.appendChild(t); bar.appendChild(right);
+    f.appendChild(big); f.appendChild(bar); lb.appendChild(f);
+    function shut(){ lb.remove(); document.removeEventListener('keydown', key); }
+    function key(ev){ if (ev.key === 'Escape') shut(); }
+    lb.addEventListener('click', function(ev){ if (ev.target === lb || ev.target === close) shut(); });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(lb); close.focus();
+  });
+})();
+</script>
+</body>
+</html>
