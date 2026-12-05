@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SGC de Seven7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: documento de auditoría que se escanea rápido
+   IDEA la etiqueta de una lata de conservas: franja de color, ficha técnica, sellos
+   PICTURE el mapa de procesos dibujado grande, de requisitos a clientes satisfechos
+   COLOUR blanco, tinta verde casi negra, verde hoja dominante, jitomate como acento, durazno de apoyo
+   TYPE Archivo ancho 800 para títulos + Inter para texto
+   LAYOUT banda verde con título y ficha a la derecha; mapa a todo lo ancho; secciones en dos columnas que se apilan en móvil */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#16211a,#e9f0ea);--soft:light-dark(#4d5c52,#a9b8ad);--rule:light-dark(#dde5df,#2a3a2f);--panel:light-dark(#f3f7f3,#16231b);--leaf:light-dark(#1f6b3a,#4fb877);--leafbg:light-dark(#1f6b3a,#123d22);--tom:light-dark(#d23f26,#ff6b4f);--peach:light-dark(#f2a33a,#f2b45e);--red:light-dark(#f7d4cc,#5a231a);--yel:light-dark(#fbe6bf,#55421a);--grn:light-dark(#d5ecd9,#1e4a2b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:8px}
+h3{font-size:18px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--leafbg);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero p{color:#e4f1e7;font-size:17px}
+.stripe{height:10px;background:linear-gradient(90deg,var(--tom) 0 33%,var(--peach) 33% 66%,#7cc48f 66%)}
+.ficha{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:16px 18px;font-size:14px}
+.ficha div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.ficha div:last-child{border:0}
+.ficha b{font-weight:600;text-align:right}
+.note{margin-top:14px;font-size:14px;color:#cfe6d5}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{white-space:nowrap;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;padding:6px 10px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--ink)}
+section{border-bottom:1px solid var(--rule)}
+.clause{display:inline-block;font-size:13px;font-weight:600;color:var(--leaf);border:1.5px solid var(--leaf);border-radius:999px;padding:1px 10px;margin-bottom:10px}
+.lead{font-size:18px;color:var(--soft);margin-bottom:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.panel{background:var(--panel);border-radius:12px;padding:20px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:top}
+td:first-child{font-weight:600}
+/* mapa de procesos */
+.map{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:14px;align-items:stretch}
+.io{border:2px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;padding:12px;font-size:15px}
+.io.out{background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
+.lanes{display:grid;gap:12px}
+.lane{border:1.5px solid var(--rule);border-radius:12px;padding:12px 14px}
+.lane h3{font-size:15px;margin-bottom:10px}
+.lane.op{border:2px solid var(--leaf);background:color-mix(in srgb,var(--leaf) 7%,transparent)}
+.lane.ext{border-style:dashed}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.bx{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px;font-size:14px;text-align:center}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s}
+.st{position:relative;background:var(--bg);border:1px solid var(--leaf);border-radius:8px;padding:10px 10px 10px 34px;font-size:14px;font-weight:500;counter-increment:s}
+.st::before{content:counter(s);position:absolute;left:8px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--leaf);color:var(--bg);font-size:12px;font-weight:700;display:grid;place-items:center}
+.flow{font-size:13px;color:var(--soft);text-align:center;padding:2px 0}
+/* política */
+.quote{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.3;letter-spacing:-.01em;border-left:8px solid var(--tom);padding:4px 0 4px 22px;margin:0 0 20px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.four .panel{padding:16px}
+.four small{display:block;color:var(--tom);font-weight:700;font-size:13px;margin-bottom:4px}
+/* indicadores */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 24px}
+.kpi{border-top:6px solid var(--leaf);background:var(--panel);border-radius:0 0 12px 12px;padding:14px 16px}
+.kpi .v{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:38px;line-height:1;white-space:nowrap}
+.kpi .n{font-weight:600;margin:6px 0 4px}
+.kpi .f{font-size:13px;color:var(--soft)}
+/* riesgos */
+.heat{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;font-size:13px}
+.heat .ax{color:var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.cell{border-radius:8px;min-height:84px;padding:8px;display:flex;flex-direction:column;justify-content:space-between}
+.cell .pc{font-weight:700;font-size:13px}
+.cell .rs{display:flex;flex-wrap:wrap;gap:4px}
+.r{background:var(--bg);border:1px solid var(--ink);border-radius:999px;padding:1px 8px;font-weight:700;font-size:13px}
+.c-r{background:var(--red)}.c-y{background:var(--yel)}.c-g{background:var(--grn)}
+.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:600;font-size:13px;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:10px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* FODA */
+.foda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.foda .panel h3{font-size:16px}
+.foda .panel:nth-child(1){border-top:5px solid var(--leaf)}
+.foda .panel:nth-child(2){border-top:5px solid var(--peach)}
+.foda .panel:nth-child(3){border-top:5px solid #3b8bc2}
+.foda .panel:nth-child(4){border-top:5px solid var(--tom)}
+.raci th:not(:first-child),.raci td:not(:first-child){text-align:center}
+.raci{min-width:560px}
+.rl{display:inline-block;min-width:34px;border-radius:6px;padding:2px 6px;font-weight:700;font-size:13px}
+.rl-A{background:var(--leaf);color:var(--bg)}.rl-R{background:var(--grn)}.rl-C{background:var(--yel)}.rl-I{background:var(--panel);color:var(--soft)}.rl-n{color:var(--soft)}
+footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:14px}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.four,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.map{grid-template-columns:minmax(0,1fr)}.io{padding:10px}.chain{grid-template-columns:minmax(0,1fr)}.foda,.four,.kpis{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;font-weight:400;text-align:right}.stack td:first-child{font-weight:700;text-align:left}.stack td::before{content:attr(data-l);color:var(--soft);text-align:left;font-weight:500;flex:0 0 40%}.stack td:first-child::before{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Sistema de gestión de Seven7</h1>
+      <p style="margin-top:14px">Información documentada del SGC y del SGSI de Seven7 para la auditoría interna integrada con ISO 9001:2015 e ISO/IEC 27001:2022.</p>
+      <p class="note">Documento de uso exclusivo para la auditoría. No incluye estados financieros, precios ni decisiones comerciales, porque no forman parte de la información que exigen las normas.</p>
+    </div>
+    <div class="ficha">
+      <div><span>Organización</span><b>Seven7 (Equipo InterPyme 3)</b></div>
+      <div><span>Giro</span><b>Frutas y verduras en conserva</b></div>
+      <div><span>Código</span><b>SGC-S7-01</b></div>
+      <div><span>Versión</span><b>02 · 05/12/2026</b></div>
+      <div><span>Elaboró</span><b>Responsable de calidad</b></div>
+      <div><span>Revisó</span><b>Comité de calidad</b></div>
+      <div><span>Aprobó</span><b>Dirección general</b></div>
+    </div>
+  </div>
+</header>
+<div class="stripe"></div>
+
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#mapa">Mapa de procesos</a><a href="#alcance">Alcance</a><a href="#contexto">Contexto</a><a href="#partes">Partes interesadas</a><a href="#politica">Política</a><a href="#objetivo">Objetivo</a><a href="#riesgos">Riesgos</a><a href="#sgsi">Seguridad de la información</a><a href="#roles">Roles</a><a href="#seguimiento">Auditorías y revisión</a>
+</div></nav>
+
+<section id="mapa" class="band"><div class="wrap">
+  <span class="clause">Cláusula 4.4</span>
+  <h2>Los procesos operativos convierten requisitos en clientes satisfechos</h2>
+  <p class="lead">La cadena de valor sigue el orden del 1 al 6. Los procesos estratégicos la dirigen, los de apoyo le dan recursos y los externos le suministran insumos y servicios.</p>
+  <div class="map">
+    <div class="io">Requisitos de clientes y partes interesadas</div>
+    <div class="lanes">
+      <div class="lane"><h3>Procesos estratégicos</h3><div class="boxes"><div class="bx">Planeación estratégica</div><div class="bx">Gestión de la calidad</div><div class="bx">Revisión por la dirección</div></div></div>
+      <div class="flow">↓ dirigen y planean</div>
+      <div class="lane op"><h3>Procesos operativos · cadena de valor</h3><div class="chain"><div class="st">Comercialización y ventas</div><div class="st">Compras de materia prima</div><div class="st">Producción y envasado</div><div class="st">Almacén y despacho</div><div class="st">Logística y distribución</div><div class="st">Servicio al cliente</div></div></div>
+      <div class="flow">↑ dan recursos</div>
+      <div class="lane"><h3>Procesos de apoyo</h3><div class="boxes"><div class="bx">Recursos humanos</div><div class="bx">Finanzas y contabilidad</div><div class="bx">Sistemas de información</div><div class="bx">Mantenimiento de planta</div></div></div>
+      <div class="lane ext"><h3>Procesos externos · se controlan con la cláusula 8.4</h3><div class="boxes"><div class="bx">Proveedores de materia prima</div><div class="bx">Proveedores de empaque</div><div class="bx">Transporte de exportación</div><div class="bx">Agente aduanal</div></div></div>
+    </div>
+    <div class="io out">Clientes satisfechos y producto conforme</div>
+  </div>
+</div></section>
+
+<section id="alcance" class="band"><div class="wrap two">
+  <div>
+    <span class="clause">Cláusula 4.3</span>
+    <h2>Alcance del sistema</h2>
+    <p>El SGC de Seven7 aplica a la <b>producción, envasado, almacenamiento, comercialización y distribución de frutas y verduras en conserva</b> para el mercado nacional y de exportación, desde su planta y oficinas en México.</p>
+    <p><b>Requisitos que no aplican:</b> ninguno. Seven7 aplica todos los requisitos de ISO 9001:2015, incluido 8.3 Diseño y desarrollo, porque define sus propias presentaciones, niveles de calidad y empaques.</p>
+    <p><b>Alcance del SGSI:</b> la información de clientes, proveedores, ventas, producción y personal, y los equipos y sistemas que la procesan: computadoras, correo, almacenamiento en la nube y respaldos.</p>
+  </div>
+  <div class="panel">
+    <h3>Procesos incluidos</h3>
+    <ul>
+      <li><b>Estratégicos:</b> planeación estratégica, gestión de la calidad y revisión por la dirección.</li>
+      <li><b>Operativos:</b> comercialización y ventas, compras, producción y envasado, almacén, logística y servicio al cliente.</li>
+      <li><b>De apoyo:</b> recursos humanos, finanzas, tecnologías de la información y mantenimiento.</li>
+      <li><b>Externos:</b> transporte de exportación, agente aduanal y proveedores de materia prima y empaque, controlados con la evaluación de proveedores.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="contexto" class="band"><div class="wrap">
+  <span class="clause">Cláusula 4.1</span>
+  <h2>Contexto de la organización</h2>
+  <p class="lead">Se determinó con una tormenta de ideas del equipo y se revisa una vez al año en la revisión por la dirección.</p>
+  <div class="two">
+    <div>
+      <h3>Contexto externo</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>Cuestión que afecta a Seven7</th></tr></thead><tbody id="ext"></tbody></table></div>
+    </div>
+    <div>
+      <h3>Contexto interno</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Factor</th><th>Cuestión que afecta a Seven7</th></tr></thead><tbody id="int"></tbody></table></div>
+    </div>
+  </div>
+  <h3 style="margin:28px 0 12px">FODA</h3>
+  <div class="foda" id="foda"></div>
+</div></section>
+
+<section id="partes" class="band"><div class="wrap">
+  <span class="clause">Cláusula 4.2</span>
+  <h2>Mapa de diálogo con partes interesadas</h2>
+  <p class="lead">Cada requisito tiene una meta que se puede medir o verificar y se revisa en la reunión indicada.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Parte interesada</th><th>Requisito medible o verificable</th><th>Responsable de comunicar</th><th>Forma de comunicación</th><th>Seguimiento y revisión</th></tr></thead><tbody id="pi"></tbody></table></div>
+</div></section>
+
+<section id="politica" class="band"><div class="wrap">
+  <span class="clause">Cláusula 5.2</span>
+  <h2>Política de calidad</h2>
+  <p class="lead">Emitida el 22/09/2026 · revisión 02 del 05/12/2026.</p>
+  <blockquote class="quote">En Seven7 producimos y comercializamos frutas y verduras en conserva de la más alta calidad, sin conservadores artificiales. Buscamos la completa satisfacción de nuestros clientes con alimentos saludables para su familia a un precio accesible, cumpliendo sus requisitos y los requisitos legales y reglamentarios aplicables. Trabajamos bajo la norma ISO 9001:2015 y fijamos objetivos de calidad medibles que revisamos cada año. Nos comprometemos con la mejora continua de todos nuestros procesos.</blockquote>
+  <div class="four">
+    <div class="panel"><small>¿A qué nos dedicamos?</small>Producir y comercializar frutas y verduras en conserva, sin conservadores artificiales.</div>
+    <div class="panel"><small>¿Qué queremos lograr?</small>Clientes satisfechos con alimentos saludables a precio accesible.</div>
+    <div class="panel"><small>¿Bajo qué método?</small>Requisitos de ISO 9001:2015 y objetivos de calidad medibles.</div>
+    <div class="panel"><small>¿Cómo mejoramos?</small>Mejora continua de todos los procesos.</div>
+  </div>
+  <p style="margin-top:18px"><b>Cubre 5.2.1:</b> es adecuada al propósito y contexto, da marco a los objetivos, incluye el compromiso de cumplir requisitos aplicables y el de mejora continua. <b>Comunicación (5.2.2):</b> está publicada en planta y oficinas, se explica en la inducción y se entrega a las partes interesadas que la piden.</p>
+</div></section>
+
+<section id="objetivo" class="band"><div class="wrap">
+  <span class="clause">Cláusula 6.2</span>
+  <h2>Objetivo de calidad 2027</h2>
+  <p class="lead">Mejorar la calidad de nuestros productos con la implementación del SGC, para lograr al cierre de 2027 las cuatro metas siguientes.</p>
+  <div class="kpis" id="kpis"></div>
+  <h3>Planificación de acciones</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Acción o actividad</th><th>Responsable</th><th>Inicio</th><th>Seguimiento</th><th>Final</th><th>Recursos</th></tr></thead><tbody id="plan"></tbody></table></div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Evaluación del cumplimiento · 15/12/2027</h3>
+    <p>Grado de cumplimiento = metas cumplidas ÷ 4 × 100, con los datos de los indicadores al cierre del año.</p>
+    <p style="margin:0">Se evalúa con el seguimiento mensual de indicadores en el cuadro de mando, la auditoría interna semestral (9.2) y la revisión por la dirección trimestral (9.3).</p>
+  </div>
+</div></section>
+
+<section id="riesgos" class="band"><div class="wrap">
+  <span class="clause">Cláusula 6.1</span>
+  <h2>Dos riesgos están en rojo y tienen acción inmediata</h2>
+  <p class="lead">Publicidad sin capacidad de producción (R1) y pérdida de información sin respaldo (R2). Resultado = probabilidad × impacto ÷ 9 × 100.</p>
+  <div class="two">
+    <div>
+      <div class="heat" id="heat"></div>
+      <div class="legend"><span style="--c:var(--red)">Rojo 66 a 100 %: inmediata</span><span style="--c:var(--yel)">Amarillo 33 a 44 %: media</span><span style="--c:var(--grn)">Verde 11 a 22 %: baja</span></div>
+    </div>
+    <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Riesgo</th><th>Resultado</th><th>Medida</th></tr></thead><tbody id="rk"></tbody></table></div>
+  </div>
+  <p style="margin-top:20px"><b>Oportunidades:</b> la tendencia hacia alimentos saludables permite lanzar nuevas presentaciones, y la certificación ISO 9001 puede abrir clientes que la piden a sus proveedores.</p>
+</div></section>
+
+<section id="sgsi" class="band"><div class="wrap">
+  <span class="clause">ISO/IEC 27001:2022</span>
+  <h2>Seguridad de la información</h2>
+  <blockquote class="quote" style="border-color:var(--leaf)">En Seven7 protegemos la información de nuestros clientes, proveedores, empleados y de la empresa contra el acceso no autorizado, la pérdida y la alteración. Cumplimos la ley de protección de datos personales y los requisitos de ISO/IEC 27001:2022, fijamos objetivos de seguridad medibles y mejoramos el SGSI de forma continua.</blockquote>
+  <div class="two">
+    <div>
+      <h3>Inventario de activos (A.5.9)</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Activo</th><th>Tipo</th><th>Dueño</th><th>Clasificación</th></tr></thead><tbody id="act"></tbody></table></div>
+    </div>
+    <div>
+      <h3>Controles aplicados (Declaración de Aplicabilidad)</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Control</th><th>Cómo se cumple</th></tr></thead><tbody id="ctl"></tbody></table></div>
+    </div>
+  </div>
+  <p style="margin-top:20px"><b>Objetivo de seguridad:</b> cero incidentes con pérdida de datos y 100 % de respaldos verificados cada mes durante 2027.</p>
+</div></section>
+
+<section id="roles" class="band"><div class="wrap">
+  <span class="clause">Cláusula 5.3</span>
+  <h2>Cada actividad del sistema tiene un solo responsable final</h2>
+  <p class="lead">Matriz RACI: R lo hace, A aprueba y responde por el resultado, C se le consulta, I se le informa.</p>
+  <div class="scroll"><table class="raci"><thead><tr><th>Actividad</th><th>Dirección general</th><th>Resp. de calidad</th><th>Resp. de TI y seguridad</th><th>Jefes de área</th><th>Recursos humanos</th></tr></thead><tbody id="raci"></tbody></table></div>
+</div></section>
+
+<section id="seguimiento" class="band"><div class="wrap">
+  <span class="clause">Cláusulas 9.2 y 9.3</span>
+  <h2>Programa de auditorías y revisión por la dirección 2027</h2>
+  <p class="lead">Los procesos en rojo se auditan dos veces al año y el resto una vez, según la matriz de riesgos y los resultados de auditorías anteriores.</p>
+  <div class="two">
+    <div>
+      <h3>Programa de auditorías internas</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Mes</th><th>Procesos</th><th>Criterios</th></tr></thead><tbody id="prog"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>Revisión por la dirección · trimestral</h3>
+      <p><b>Fechas:</b> marzo, junio, septiembre y diciembre de 2027.</p>
+      <p><b>Entradas (9.3.2):</b> estado de acciones anteriores, cambios en el contexto, satisfacción del cliente, cumplimiento de objetivos, desempeño de procesos y proveedores, no conformidades, resultados de auditorías, recursos, eficacia de las acciones sobre riesgos y oportunidades de mejora.</p>
+      <p style="margin:0"><b>Salidas (9.3.3):</b> acta firmada con decisiones de mejora, cambios al sistema y recursos asignados.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Seven7 · SGC-S7-01 versión 02 · Normas de referencia: ISO 9001:2015 e ISO/IEC 27001:2022.</div></footer>
+
+<script>
+{
+const rows=(id,data,heads)=>{document.getElementById(id).innerHTML=data.map(r=>'<tr>'+r.map((c,i)=>'<td data-l="'+heads[i]+'">'+c+'</td>').join('')+'</tr>').join('')};
+rows('ext',[
+['Económico','Tipo de cambio peso-dólar, inflación en insumos y disponibilidad de crédito'],
+['Social','Consumidores que buscan alimentos saludables y prácticos'],
+['Político','Tratados de libre comercio y posibles cambios en aranceles'],
+['Tecnológico','Automatización del envasado y nuevos materiales de empaque'],
+['De mercado','Competencia de otras conserveras y relación con proveedores agrícolas'],
+['Legal','Etiquetado NOM-051, permisos de COFEPRIS, requisitos de importación, Ley Federal del Trabajo y protección de datos'],
+['Ambiental','Cambio climático que afecta cosechas y precio de la materia prima']],['Factor','Cuestión']);
+rows('int',[
+['Desempeño global','Resultados medidos con el cuadro de mando de indicadores'],
+['Recursos','Planta y líneas de envasado (7.1.3), ambiente higiénico (7.1.4) y conocimiento de recetas (7.1.6)'],
+['Aspectos humanos','Competencia del personal, capacitación y cultura de calidad'],
+['Operacionales','Capacidad de producción, desempeño del SGC y satisfacción del cliente'],
+['Gobernanza','Decisiones por consenso del equipo directivo y estructura por áreas']],['Factor','Cuestión']);
+const foda=[['Fortalezas · internas',['Producto sin conservadores artificiales','Procesos de envasado estandarizados','Equipo directivo comprometido con la calidad','Conocimiento del mercado nacional']],
+['Debilidades · internas',['SGC en etapa de implementación','Personal en capacitación','Dependencia de pocos proveedores agrícolas','Registros de calidad aún en papel']],
+['Oportunidades · externas',['Tendencia hacia alimentos saludables','Mercados de exportación en crecimiento','Acuerdos comerciales vigentes','Necesidad del producto todo el año']],
+['Amenazas · externas',['Aumento del precio de insumos','Competencia agresiva en precio','Cambios en aranceles y regulación','Cosechas afectadas por el clima']]];
+document.getElementById('foda').innerHTML=foda.map(f=>'<div class="panel"><h3>'+f[0]+'</h3><ul>'+f[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div>').join('');
+rows('pi',[
+['Clientes','Producto conforme; entregas completas y a tiempo ≥ 98 %; quejas atendidas en ≤ 48 h','Ventas y servicio al cliente','Correo, teléfono y encuesta','Revisión por la dirección, trimestral'],
+['Empleados','Nómina puntual 100 %; ≥ 20 h de capacitación al año; cero accidentes','Recursos humanos','Correo, juntas y avisos','Reunión de RR. HH., mensual'],
+['Propietarios y accionistas','Informe financiero trimestral a tiempo; presupuesto anual cumplido','Dirección general y finanzas','Informe trimestral y asamblea','Revisión por la dirección, trimestral'],
+['Proveedores','Órdenes de compra claras; pago en plazo de 30 días 100 %','Compras y cuentas por pagar','Correo y orden de compra','Evaluación de proveedores, semestral'],
+['Acreedores','Pago puntual de créditos e intereses 100 %','Tesorería','Correo y estados de cuenta','Comité de finanzas, mensual'],
+['Gobierno','Impuestos en fecha; etiquetado NOM-051; permisos sanitarios y de exportación vigentes','Legal y cumplimiento','Portales oficiales y oficios','Revisión legal, semestral'],
+['Sociedad y comunidad','Alimentos inocuos; manejo de residuos; empleo local','Dirección general','Redes sociales y web','Revisión por la dirección, anual']],
+['Parte','Requisito','Responsable','Comunicación','Seguimiento']);
+const kp=[['100 %','Entregas a tiempo','Completas y a tiempo ÷ pedidos × 100 · mensual · Logística'],['≤ 5 %','Merma por fabricación','Rechazadas ÷ producidas × 100 · mensual · Producción'],['≥ 85 %','Satisfacción del cliente','Calificaciones 4 y 5 ÷ encuestas × 100 · trimestral · Servicio'],['≥ 20 %','Crecimiento de ventas','Contra el año anterior · trimestral · Ventas']];
+document.getElementById('kpis').innerHTML=kp.map(k=>'<div class="kpi"><div class="v">'+k[0]+'</div><div class="n">'+k[1]+'</div><div class="f">'+k[2]+'</div></div>').join('');
+rows('plan',[
+['Implementación del SGC','Supervisor de calidad','Oct 2026','Mar 2027','Jun 2027','Software de gestión'],
+['Capacitación del personal','Jefe de RR. HH.','Oct 2026','Ene 2027','Dic 2027','Material de capacitación'],
+['Tecnología industrial','Gerente de producción','Ene 2027','Jun 2027','Dic 2027','Equipos tecnológicos'],
+['Evaluación y mejora de proveedores','Comité de calidad','Nov 2026','May 2027','Nov 2027','Informes y auditorías'],
+['Mejora de elaboración y envasado','Jefe de producción','Ene 2027','Jun 2027','Dic 2027','Materiales de empaque'],
+['Certificación ISO 9001','Responsable de calidad','Jul 2027','Oct 2027','Dic 2027','Consultoría externa y certificador']],
+['Acción','Responsable','Inicio','Seguimiento','Final','Recursos']);
+const R=[['R1','Comercialización','Más publicidad sin revisar la capacidad de producción',3,3,'Plan conjunto de ventas y producción antes de cada campaña'],
+['R2','TI','Pérdida de registros por falta de respaldo',2,3,'Respaldo semanal y prueba de restauración mensual'],
+['R3','Compras','Falta de materia prima o fruta de baja calidad',2,2,'Dos proveedores alternos e inspección en recepción'],
+['R4','Producción','Merma mayor a 5 %',2,2,'Mantenimiento preventivo y control por turno'],
+['R5','Almacén','Producto acumulado cerca de caducar',2,2,'Rotación PEPS y pronóstico mensual'],
+['R6','Logística','Retraso en aduana por documentos incompletos',1,3,'Lista de documentos revisada con el agente aduanal'],
+['R7','Legal','Etiqueta no conforme a la NOM-051',1,3,'Revisión semestral de la regulación'],
+['R8','RR. HH.','Salida de personal capacitado',1,2,'Plan de carrera y manual de puestos']];
+const cat=v=>v>=6?['c-r','Rojo']:v>=3?['c-y','Amarillo']:['c-g','Verde'];
+const pl=['','Baja','Media','Alta'],il=['','Leve','Moderado','Significativo'];
+let h='<div></div>'+[1,2,3].map(i=>'<div class="ax">Impacto '+il[i]+' ('+i+')</div>').join('');
+[3,2,1].forEach(p=>{h+='<div class="ax">Prob. '+pl[p]+' ('+p+')</div>';[1,2,3].forEach(i=>{const v=p*i,c=cat(v),rs=R.filter(r=>r[3]===p&&r[4]===i);h+='<div class="cell '+c[0]+'"><span class="pc">'+Math.round(v/9*100)+' %</span><span class="rs">'+rs.map(r=>'<span class="r">'+r[0]+'</span>').join('')+'</span></div>'})});
+document.getElementById('heat').innerHTML=h;
+document.getElementById('rk').innerHTML=R.map(r=>{const v=r[3]*r[4],c=cat(v);return '<tr><td data-l="#">'+r[0]+'</td><td data-l="Riesgo">'+r[2]+' <span style="color:var(--soft)">· '+r[1]+'</span></td><td data-l="Resultado"><span class="tag '+c[0]+'">'+Math.round(v/9*100)+' % '+c[1]+'</span></td><td data-l="Medida">'+r[5]+'</td></tr>'}).join('');
+rows('act',[['Base de datos de clientes','Información','Ventas','Confidencial'],['Registros de calidad y producción','Información','Calidad','Interna'],['Expedientes y nómina','Información','RR. HH.','Confidencial'],['Información financiera','Información','Finanzas','Confidencial'],['Computadoras y laptops','Equipo','TI','Interna'],['Correo y nube','Servicio','TI','Interna']],['Activo','Tipo','Dueño','Clasificación']);
+const RA=[['Aprobar política y objetivos','A','R','C','C','I'],['Gestionar riesgos y oportunidades','A','R','C','C','I'],['Controlar la información documentada','I','A/R','C','R','I'],['Controles de seguridad, respaldos e incidentes','A','C','R','I','I'],['Capacitación y competencia','I','C','C','C','A/R'],['Evaluación de proveedores','I','A','I','R','–'],['Auditoría interna','A','R','C','C','I'],['Revisión por la dirección','A/R','R','C','C','I'],['Acciones correctivas','I','A','C','R','I']];
+const rh=['Actividad','Dirección','Calidad','TI y seguridad','Jefes de área','RR. HH.'];
+document.getElementById('raci').innerHTML=RA.map(r=>'<tr>'+r.map((c,i)=>i?'<td data-l="'+rh[i]+'"><span class="rl rl-'+c.charAt(0).replace('–','n')+'">'+c+'</span></td>':'<td>'+c+'</td>').join('')+'</tr>').join('');
+rows('prog',[['Marzo','Dirección, Calidad y Comercialización','ISO 9001 cap. 4, 5, 6, 9 y 10'],['Abril','TI y seguridad de la información','ISO/IEC 27001 cap. 4 a 10 y Anexo A'],['Junio','Compras, Producción y Almacén','ISO 9001 7.1, 8.4 y 8.5'],['Septiembre','Todos los procesos, auditoría integrada','ISO 9001 e ISO/IEC 27001'],['Octubre','Comercialización y TI (segunda vez, riesgo rojo)','6.1 y controles A.8.13']],['Mes','Procesos','Criterios']);
+rows('ctl',[['A.5.15 Control de acceso','Cuenta propia por usuario; acceso solo a la información de su área'],['A.5.17 Autenticación','Contraseñas de 12 o más caracteres y verificación en dos pasos'],['A.5.24 a A.5.26 Incidentes','Reporte a TI el mismo día y registro en bitácora'],['A.6.3 Capacitación','Plática de seguridad en la inducción y una vez al año'],['A.7.1 Seguridad física','Oficinas y archivo con acceso controlado'],['A.8.7 Malware','Antivirus actualizado en todos los equipos'],['A.8.13 Respaldo','Semanal en nube y disco externo; restauración probada cada mes'],['A.5.30 Continuidad TIC','Recuperar la operación en menos de 24 h']],['Control','Cómo se cumple']);
+}
+</script>
+
+</body>
+</html>
