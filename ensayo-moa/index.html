@@ -4,922 +4,442 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ensayo sobre el MOA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Estilos de la página */
-:root{
-  --bg:#FBF8FC; --surface:#FFFFFF; --ink:#24203A; --muted:#625C78; --line:#E6DFEE;
-  --pink:#F47FA8; --pink-soft:#FDE6EF; --mint:#3DBE9C; --mint-soft:#DDF5EE; --lemon:#F7C948; --lemon-soft:#FDF3D3;
-  --lilac:#8E7CE6; --lilac-soft:#ECE8FC; --ink-strong:#16132A;
-  --good:#1F8A5B; --bad:#C2413A;
-  --f-display:"Fredoka", "Trebuchet MS", system-ui, sans-serif;
-  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#17142A; --surface:#211D38; --ink:#EEEAF8; --muted:#ABA4C4; --line:#37315A;
-  --pink:#FF94BA; --pink-soft:#3A2440; --mint:#5ED6B6; --mint-soft:#1B3836; --lemon:#FFD866; --lemon-soft:#3A3322;
-  --lilac:#A897FF; --lilac-soft:#2C2752; --ink-strong:#FFFFFF; --good:#5ED6A0; --bad:#FF8A80; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#17142A; --surface:#211D38; --ink:#EEEAF8; --muted:#ABA4C4; --line:#37315A;
-  --pink:#FF94BA; --pink-soft:#3A2440; --mint:#5ED6B6; --mint-soft:#1B3836; --lemon:#FFD866; --lemon-soft:#3A3322;
-  --lilac:#A897FF; --lilac-soft:#2C2752; --ink-strong:#FFFFFF; --good:#5ED6A0; --bad:#FF8A80; color-scheme:dark }
+:root{--bg:#F5F3EE;--paper:#FFFFFF;--ink:#1A2233;--ink2:#0F1626;--muted:#5D6577;--line:#E2DDD2;
+--navy:#16244A;--teal:#0F7A70;--teal-s:#DCEFEC;--gold:#B07A1E;--gold-s:#F8EEDA;--rose:#B3283F;--rose-s:#FAE3E7;--indigo:#3B4FB8;--indigo-s:#E4E8FA;
+--f-d:"Fraunces",Georgia,serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;--sh:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1220;--paper:#151C2D;--ink:#E6EAF3;--ink2:#FFFFFF;--muted:#9BA4B7;--line:#263049;
+--navy:#0A1022;--teal:#38C7B5;--teal-s:#123532;--gold:#E3B259;--gold-s:#332814;--rose:#F07A8D;--rose-s:#3A1A22;--indigo:#8FA0F5;--indigo-s:#1D2448;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1220;--paper:#151C2D;--ink:#E6EAF3;--ink2:#FFFFFF;--muted:#9BA4B7;--line:#263049;--navy:#0A1022;--teal:#38C7B5;--teal-s:#123532;--gold:#E3B259;--gold-s:#332814;--rose:#F07A8D;--rose-s:#3A1A22;--indigo:#8FA0F5;--indigo-s:#1D2448;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body)}
-.wrap{max-width:880px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:0 64px}
-h1,h2,h3{font-family:var(--f-display);color:var(--ink-strong);text-wrap:balance;line-height:1.15;margin:0}
-h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:600}
-h3{font-size:1.15rem;font-weight:600}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--f-b);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-d);color:var(--ink2);margin:0;text-wrap:balance;letter-spacing:-.01em}
 p{margin:0}
-a{color:var(--lilac)}
-.mono{font-family:var(--f-mono)}
-.num{font-variant-numeric:tabular-nums}
-
-/* Hero */
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding-block:36px 28px}
-.eyebrow{font:600 .78rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.hero h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:700;margin-top:10px}
-.hero h1 span{color:var(--pink)}
-.hero p.lead{margin-top:14px;color:var(--muted);max-width:46ch}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font:600 .8rem/1 var(--f-body);padding:8px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.chip b{font-family:var(--f-mono)}
-.toys{position:relative;aspect-ratio:1/1;max-width:100%}
-.toys canvas{width:100%;height:100%;display:block}
-
-/* Nav */
-nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)));padding:10px max(16px, env(safe-area-inset-left,0px));overflow-x:auto;white-space:nowrap}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-nav.toc a{display:inline-block;font:600 .85rem/1 var(--f-body);color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px}
-nav.toc a:hover,nav.toc a:focus-visible{background:var(--lilac-soft);color:var(--ink-strong);outline:none}
-
-section{padding-top:44px;display:grid;gap:18px;scroll-margin-top:70px}
-.sec-head{display:flex;gap:14px;align-items:center}
-.sec-head>div{min-width:0}
-.sec-head .kicker{overflow-wrap:anywhere}
-.badge{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 1.2rem/1 var(--f-display);color:#fff}
-.b1{background:var(--lilac)} .b2{background:var(--pink)} .b3{background:var(--mint)} .b4{background:var(--lemon);color:#3a2d00}
-.kicker{color:var(--muted);font-size:.95rem}
-
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;min-width:0}
-.card p,.card li{color:var(--ink)}
-.card ul,.card ol{margin:0;padding-left:1.2em;display:grid;gap:4px}
-.quote{font-family:var(--f-display);font-size:1.25rem;font-weight:500;color:var(--ink-strong);background:var(--lilac-soft);border-radius:18px;padding:18px 20px}
-
-/* Estructura MOA */
-.parts{display:grid;gap:8px;counter-reset:p}
-.part{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.part .n{font:700 1.1rem/38px var(--f-display);text-align:center;border-radius:12px;background:var(--lilac-soft);color:var(--lilac)}
-.part small{color:var(--muted);display:block}
-.formato{display:flex;flex-wrap:wrap;gap:6px}
-.formato span{font:600 .82rem/1 var(--f-mono);padding:8px 10px;border-radius:10px;background:var(--lemon-soft);color:var(--ink-strong)}
-
-/* Actores */
-.actors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tag{display:inline-block;font:600 .8rem/1 var(--f-body);padding:7px 10px;border-radius:999px;margin:3px 4px 3px 0}
-.t-gov{background:var(--lilac-soft);color:var(--ink-strong)} .t-priv{background:var(--pink-soft);color:var(--ink-strong)} .t-oth{background:var(--lemon-soft);color:var(--ink-strong)}
-
-/* Caso */
-.case{background:linear-gradient(135deg,var(--pink-soft),var(--lilac-soft));border-radius:22px;padding:22px;display:grid;gap:10px}
-.case h3{font-size:1.4rem}
-
-/* Clasificador */
-.classify{display:grid;gap:14px}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
-legend{font-weight:600;margin-bottom:6px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{cursor:pointer;display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:500}
-.opts input{accent-color:var(--pink)}
-.opts label:has(input:checked){border-color:var(--pink);background:var(--pink-soft)}
-.result{border-radius:18px;padding:18px;background:var(--mint-soft);display:grid;gap:6px}
-.result .code{font:700 clamp(1.6rem,5vw,2.2rem)/1 var(--f-mono);color:var(--ink-strong)}
-.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem;color:var(--muted)}
-.ladder b{font-family:var(--f-mono);color:var(--ink-strong);background:var(--surface);padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
-
-/* Calculadora */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
-.field{display:grid;gap:6px}
-.field label{font-weight:600}
-.field input{font:600 1.2rem var(--f-mono);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-strong);width:100%}
-.field input:focus-visible{outline:3px solid var(--lilac);outline-offset:1px}
-.hint{font-size:.85rem;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
-td.r,th.r{text-align:right;font-family:var(--f-mono)}
-tr.total td{font-weight:700;color:var(--ink-strong);border-bottom:0;background:var(--lemon-soft)}
-tr.total td:first-child{border-radius:12px 0 0 12px} tr.total td:last-child{border-radius:0 12px 12px 0}
-.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:2px;background:var(--line)}
-.bar i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
-
-/* Documentos */
-.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.doc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);cursor:pointer}
-.doc input{margin-top:4px;accent-color:var(--mint);width:18px;height:18px;flex:none}
-.doc:has(input:checked){background:var(--mint-soft);border-color:var(--mint)}
-.doc small{display:block;color:var(--muted)}
-.nope{display:flex;flex-wrap:wrap;gap:8px}
-.nope span{font-size:.85rem;padding:8px 12px;border-radius:999px;background:var(--surface);border:1px dashed var(--line);color:var(--muted)}
-.nope span b{color:var(--bad)}
-.progress{font:600 .9rem var(--f-body);color:var(--muted)}
-
-/* Flujo */
-.flow{display:grid;gap:0;counter-reset:s}
-.step{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:16px}
-.step::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 1.05rem var(--f-display);background:var(--surface);border:2px solid var(--pink);color:var(--ink-strong);z-index:1}
-.step:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
-.step div{padding-top:8px}
-.step small{color:var(--muted)}
-.fork{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.fork span{padding:10px 12px;border-radius:12px;font-size:.9rem}
-.green{background:var(--mint-soft)} .red{background:var(--pink-soft)}
-
-/* Riesgos */
-.risks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.risk{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--sev);border-radius:14px;padding:14px;display:grid;gap:4px}
-.risk .lvl{font:600 .72rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--sev)}
-
-/* Propuesta */
-.prop{display:grid;gap:10px}
-.prop .card{grid-template-columns:auto 1fr;align-items:start;column-gap:14px}
-.prop .ic{width:36px;height:36px;border-radius:10px;background:var(--mint-soft);display:grid;place-items:center;font:700 .95rem var(--f-display);color:var(--ink-strong)}
-
-/* Preguntas */
-details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
-details+details{margin-top:10px}
-summary{cursor:pointer;list-style:none;font:600 1.05rem/1.35 var(--f-display);color:var(--ink-strong);padding:14px 0;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--pink)}
-details[open] summary::after{content:"–"}
-details p{padding-bottom:16px}
-summary:focus-visible{outline:3px solid var(--lilac);outline-offset:4px;border-radius:8px}
-
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:grid;gap:8px}
-footer ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
-
-
-/* Evidencia */
-.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-figure.ev{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;scroll-margin-top:70px}
-figure.ev a.shot{display:block;background:#fff;border-bottom:1px solid var(--line)}
-figure.ev img{display:block;width:100%;height:auto}
-figure.ev figcaption{padding:12px 14px;display:grid;gap:6px;font-size:.9rem}
-figure.ev figcaption b{color:var(--ink-strong)}
-.src{display:inline-flex;gap:6px;align-items:center;font:600 .82rem/1.3 var(--f-body);color:var(--lilac);text-decoration:none}
-.src:hover{text-decoration:underline}
-.proof{font:600 .82rem var(--f-body);color:var(--lilac);text-decoration:none;border-bottom:1px dashed currentColor}
-.seal{display:flex;gap:10px;align-items:center;background:var(--mint-soft);border-radius:14px;padding:12px 14px;font-size:.92rem}
-.seal b{color:var(--ink-strong)}
-/* Pedimento */
-.ped-key{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem}
-.ped-key span{padding:6px 10px;border-radius:999px;font-weight:600;color:var(--ink-strong)}
-.k-of{background:var(--mint-soft)} .k-ej{background:var(--lemon-soft)} .k-nt{background:var(--line)}
-.ped{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
-.ped-top{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;padding:14px 18px;background:var(--ink-strong);color:var(--bg)}
-.ped-top b{font:700 1.05rem var(--f-mono);letter-spacing:.06em}
-.ped-top span{font:600 .74rem var(--f-body);letter-spacing:.12em;text-transform:uppercase}
-.pblock{border-top:1px solid var(--line)}
-.pblock>h3{display:flex;gap:10px;align-items:center;padding:12px 18px;background:var(--bg);font-size:1.05rem}
-.pn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:700 .9rem var(--f-display);background:var(--pink);color:#fff;flex:none}
-.prow{display:grid;grid-template-columns:140px minmax(0,200px) minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:10px 18px;border-top:1px dashed var(--line)}
-.pf{font:600 .72rem/1.35 var(--f-mono);letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
-.pv{font:700 .92rem/1.35 var(--f-mono);color:var(--ink-strong);padding:4px 8px;border-radius:8px;justify-self:start;overflow-wrap:anywhere}
-.pv.of{background:var(--mint-soft)} .pv.ej{background:var(--lemon-soft)} .pv.nt{background:var(--line)}
-.prow p{font-size:.9rem;min-width:0}
-.prow p small{color:var(--muted);font-size:.78rem}
-.ped-liq{padding:4px 10px 12px;overflow-x:auto}
-.ped-liq td:first-child{font-family:var(--f-mono);font-weight:700}
-.ped-note{padding:0 18px 16px;font-size:.88rem;color:var(--muted)}
-@media (max-width:680px){.prow{grid-template-columns:minmax(0,1fr)}}
-/* Pedimento real señalado */
-.pform-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
-.pform{min-width:860px;padding:14px}
-.pform table{table-layout:fixed;border-collapse:collapse;width:100%;margin:0 0 -1.5px;font-variant-numeric:tabular-nums}
-.pform td{border:1.5px solid var(--ink);padding:6px 8px;vertical-align:top;text-align:left}
-.pform .hd td{background:var(--ink-strong);color:var(--bg);font:700 .78rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:6px}
-.pform .hd td.pg{text-align:right;letter-spacing:0;text-transform:none;font-weight:500}
-.lb{display:flex;gap:6px;align-items:center;font:700 .66rem/1.25 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.pform td b{display:block;font:700 .84rem/1.35 var(--f-mono);color:var(--ink-strong);margin-top:3px;overflow-wrap:anywhere}
-.pform td small{display:block;color:var(--muted);font-size:.72rem}
-.pform .sheet{margin-top:22px}
-.pform .sheet-t{font:600 .8rem var(--f-body);color:var(--muted);margin-bottom:6px}
-.pform .pt td{font:600 .7rem/1.3 var(--f-mono);color:var(--ink-strong);padding:5px 4px}
-.pform .pt tr.hd td{color:var(--bg);font:700 .78rem/1.2 var(--f-body)}
-.pform .pt th{font:700 .62rem/1.2 var(--f-body);text-transform:uppercase;color:var(--muted);border:1.5px solid var(--ink);padding:5px 6px;text-align:left}
-a.nb{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font:700 .66rem/1 var(--f-body);text-decoration:none;letter-spacing:0}
-a.nb:hover,a.nb:focus-visible{outline:2px solid var(--ink-strong);outline-offset:1px}
-.real-card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.real-card div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px;min-width:0}
-.real-card span{font:600 .72rem/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.real-card b{font:700 1rem/1.3 var(--f-mono);color:var(--ink-strong);overflow-wrap:anywhere}
-.checks{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:.92rem}
-.checks li::before{content:"✓";font-weight:700;color:var(--good)}
-.warn{background:var(--lemon-soft);border-radius:14px;padding:12px 14px;font-size:.9rem;color:var(--ink-strong)}
-.legend-g{display:grid;gap:8px}
-.legend-g h3{margin-top:10px}
-.els{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.els li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;scroll-margin-top:80px}
-.els li:target{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
-.els .nb{width:28px;height:28px;font-size:.8rem}
-.els b{color:var(--ink-strong);font-size:.9rem}
-.els code{display:inline-block;margin:3px 0;font:600 .8rem/1.35 var(--f-mono);padding:3px 7px;border-radius:7px;background:var(--mint-soft);color:var(--ink-strong);overflow-wrap:anywhere}
-.els p{font-size:.86rem;color:var(--muted)}
-@media (max-width:680px){.els{grid-template-columns:1fr}.real-card{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:680px){.evs{grid-template-columns:1fr}}
-@media (max-width:680px){
-  .hero{grid-template-columns:1fr}
-  .toys{max-width:260px;justify-self:center;order:-1}
-  .grid2,.actors,.docs,.risks,.calc{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ===================== Rediseño visual ===================== */
-body{background:
-  radial-gradient(900px 640px at -10% -5%, color-mix(in srgb, var(--pink) 16%, transparent), transparent 62%),
-  radial-gradient(820px 620px at 110% 18%, color-mix(in srgb, var(--lilac) 16%, transparent), transparent 62%),
-  radial-gradient(760px 560px at 40% 108%, color-mix(in srgb, var(--mint) 14%, transparent), transparent 62%),
-  var(--bg);background-attachment:fixed}
-.wrap{max-width:1120px}
-/* Barra de lectura */
-.readbar{position:fixed;left:0;right:0;top:0;height:4px;z-index:20;pointer-events:none}
-.readbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lilac),var(--mint));border-radius:0 4px 4px 0}
+a{color:var(--teal)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));z-index:50}
 /* Portada */
-.hero{margin-top:22px;padding:clamp(24px,4.5vw,56px);border-radius:34px;position:relative;overflow:hidden;
-  background:linear-gradient(135deg,var(--pink-soft),var(--lilac-soft) 55%,var(--mint-soft));border:1px solid var(--line);
-  box-shadow:0 40px 80px -50px rgba(70,30,110,.55)}
-.hero::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-200px;border-radius:50%;
-  background:radial-gradient(circle,color-mix(in srgb,var(--lemon) 40%,transparent),transparent 70%);pointer-events:none}
-.hero>*{position:relative;z-index:1}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);color:var(--ink-strong);border:1px solid var(--line)}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.hero h1{font-size:clamp(2.7rem,7.4vw,5rem);letter-spacing:-.025em;line-height:1}
-.hero h1 span{display:block;background:linear-gradient(90deg,var(--pink),var(--lilac));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:1.08rem;color:var(--ink)}
-.chip{padding:10px 14px;font-size:.86rem;background:var(--surface);box-shadow:0 3px 0 var(--line)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font:700 .95rem/1 var(--f-body);text-decoration:none;
-  background:var(--ink-strong);color:var(--bg);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.6)}
-.btn.alt{background:var(--surface);color:var(--ink-strong);border:1.5px solid var(--line)}
-.team{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.team span{font:500 .78rem/1 var(--f-body);padding:7px 10px;border-radius:999px;background:color-mix(in srgb,var(--surface) 70%,transparent);color:var(--muted);border:1px solid var(--line)}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(56,199,181,.35),transparent 60%),radial-gradient(900px 400px at -10% 120%,rgba(227,178,89,.25),transparent 60%),#0E1A3A;color:#E9EDF7;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+.hero .top{position:relative;padding-block:56px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{font:600 .76rem/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:#7FE3D6}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6.4vw,4.4rem);line-height:1;margin-top:14px;font-weight:600}
+.hero h1 em{font-style:italic;font-weight:400;color:#F3C97A}
+.hero .lead{margin-top:18px;color:#C9D2E6;font-size:1.08rem;max-width:52ch}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.who span{font:500 .82rem/1 var(--f-b);padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#E3E9F6}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font:600 .95rem/1 var(--f-b);text-decoration:none;background:#F3C97A;color:#1A1405;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.lawmoa{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;backdrop-filter:blur(6px)}
+.lawmoa svg{display:block;width:100%;height:auto}
+.flowline{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-bottom:40px;position:relative}
+.stat{border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.stat b{display:block;font:600 clamp(1.8rem,4vw,2.4rem)/1 var(--f-d);color:#fff}
+.stat span{display:block;margin-top:6px;font-size:.84rem;line-height:1.35;color:#B9C3D9}
 /* Menú */
-nav.toc{margin-top:18px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;
-  margin-inline:0;padding:6px;scrollbar-width:none}
-nav.toc::-webkit-scrollbar{display:none}
-nav.toc a{transition:background .15s,color .15s}
-nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
-/* Secciones como tarjetas grandes */
-.wrap>section{margin-top:28px;padding:clamp(20px,3.4vw,44px);background:color-mix(in srgb,var(--surface) 88%,transparent);
-  border:1px solid var(--line);border-radius:30px;box-shadow:0 30px 60px -48px rgba(50,20,90,.5);scroll-margin-top:84px}
-.wrap>section :is(.card,.part,figure.ev,.risk,.doc,.els li,.real-card>div,.ped,.pform-wrap,.opts label,.step-box){background:var(--bg)}
-.sec-head{padding-bottom:16px;border-bottom:1.5px dashed var(--line)}
-.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.015em}
-.badge{width:56px;height:56px;border-radius:18px;font-size:1.35rem;box-shadow:0 14px 26px -14px rgba(0,0,0,.45);transform:rotate(-4deg)}
-.b1{background:linear-gradient(135deg,var(--lilac),var(--pink))}
-.b2{background:linear-gradient(135deg,var(--pink),var(--lemon))}
-.b3{background:linear-gradient(135deg,var(--mint),var(--lilac))}
-.b4{background:linear-gradient(135deg,var(--lemon),var(--mint))}
-.card,.part,.risk,.doc,figure.ev{transition:transform .18s,box-shadow .18s}
-.card:hover,.part:hover,.risk:hover,.doc:hover{transform:translateY(-2px);box-shadow:0 16px 30px -24px rgba(40,20,70,.6)}
-.quote{font-size:clamp(1.2rem,2.6vw,1.55rem);position:relative;padding:22px 24px 22px 56px}
-.quote::before{content:"“";position:absolute;left:18px;top:4px;font:700 3.4rem/1 var(--f-display);color:var(--lilac)}
-/* Evidencias: galería pareja */
-#evidencia .evs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-#evidencia figure.ev a.shot{aspect-ratio:4/3;overflow:hidden}
-#evidencia figure.ev img{height:100%;object-fit:cover;object-position:top;transition:transform .35s}
-figure.ev:hover img{transform:scale(1.03)}
-figure.ev a.shot{cursor:zoom-in}
-/* Desplegables */
-details.fold{border:1.5px solid var(--line);border-radius:22px;background:var(--bg);overflow:hidden;scroll-margin-top:84px}
-details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;font:600 1.1rem/1.25 var(--f-display);color:var(--ink-strong)}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--pink-soft);color:var(--pink);font:700 1rem var(--f-mono)}
-details.fold>summary small{display:block;font:500 .86rem/1.3 var(--f-body);color:var(--muted);margin-top:3px}
-details.fold>summary::after{content:"";flex:none;margin-left:auto;width:11px;height:11px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
-details.fold[open]>summary::after{transform:rotate(-135deg)}
-details.fold>summary:hover{background:color-mix(in srgb,var(--pink-soft) 50%,transparent)}
-.fold-body{padding:4px 16px 20px;display:grid;gap:14px}
-/* Visor de imágenes */
-.viewer{position:fixed;inset:0;z-index:30;background:rgba(12,10,24,.82);display:grid;place-items:center;
-  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.viewer figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:grid;gap:10px;overflow:auto}
-.viewer img{width:100%;height:auto;border-radius:14px;background:#fff}
-.viewer .viewer-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#fff;font-size:.9rem}
-.viewer .viewer-bar a{color:#fff;font-weight:600}
-.viewer button{font:700 .9rem var(--f-body);border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#16132A;cursor:pointer}
-/* Botón arriba */
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:15;width:48px;height:48px;border-radius:50%;border:0;
-  background:var(--ink-strong);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 28px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none}
-.totop.show{opacity:1;transform:none;pointer-events:auto}
-.totop svg{width:22px;height:22px}
-/* Pie */
-footer{margin-top:28px;padding:clamp(20px,3vw,36px);border-radius:30px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent)}
-/* Aparición suave */
-.js .wrap>section{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.js .wrap>section.in{opacity:1;transform:none}
-@media (max-width:680px){
-  .hero{border-radius:26px}
-  .wrap>section{border-radius:24px;margin-top:20px}
-  nav.toc{border-radius:18px}
-  .badge{width:48px;height:48px;font-size:1.15rem}
-}
-@media (prefers-reduced-motion:reduce){.js .wrap>section{opacity:1;transform:none}}
-
-/* ===== Unidad 7 ===== */
-.hero-art{display:grid;place-items:center}
-.hero-art svg{width:min(100%,340px);height:auto;filter:drop-shadow(0 24px 30px rgba(40,20,70,.25))}
-.board{background:#1f3b2f;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.06),transparent 40%),radial-gradient(circle at 80% 90%,rgba(255,255,255,.05),transparent 45%);
-  border:12px solid #8a5a33;border-radius:18px;padding:clamp(18px,3vw,30px);color:#f4f1e6;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 20px 40px -30px rgba(0,0,0,.6)}
-.board h3{font:700 clamp(1.6rem,4vw,2.2rem)/1.1 "Caveat",cursive;color:#fff7c2;margin-bottom:10px}
-.board .chalk{font:500 clamp(1.15rem,2.6vw,1.4rem)/1.35 "Caveat",cursive;color:#f4f1e6}
-.board ol{margin:6px 0 0;padding-left:1.3em;display:grid;gap:2px}
-.board .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
-.board .u{text-decoration:underline;text-decoration-color:#ffd6e7;text-underline-offset:4px}
-.board small{display:block;font:500 .78rem var(--f-body);color:#cfe3d6;margin-top:10px}
-.tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
-.tbl table{min-width:620px}
-.tbl th{font:700 .74rem/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--lilac-soft);position:sticky;top:0}
-.tbl td{font-size:.93rem;vertical-align:top}
-.tbl td b{color:var(--ink-strong)}
-.tbl td .m{font:700 .9rem var(--f-mono);color:var(--ink-strong);white-space:nowrap}
-.pill{display:inline-block;font:700 .72rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px}
-.p-pink{background:var(--pink-soft);color:var(--ink-strong)} .p-mint{background:var(--mint-soft);color:var(--ink-strong)} .p-lemon{background:var(--lemon-soft);color:var(--ink-strong)} .p-lilac{background:var(--lilac-soft);color:var(--ink-strong)}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.vs .card h3{display:flex;gap:10px;align-items:center}
-.vs dl{margin:0;display:grid;gap:8px}
-.vs dt{font:700 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.vs dd{margin:0}
-.frs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.frs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.frs .n{font:700 .95rem/40px var(--f-mono);text-align:center;border-radius:12px;background:var(--pink-soft);color:var(--ink-strong)}
-.frs small{display:block;color:var(--muted);margin-top:2px}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.mini .card b.big{font:700 1.5rem/1.1 var(--f-mono);color:var(--ink-strong)}
-.scen{display:grid;gap:12px}
-.scen details{border:1.5px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
-.scen summary{cursor:pointer;list-style:none;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
-.scen summary::-webkit-details-marker{display:none}
-.scen summary .q{font:600 1.02rem/1.35 var(--f-display);color:var(--ink-strong)}
-.scen summary .tag2{flex:none;font:700 .8rem/32px var(--f-mono);width:32px;text-align:center;border-radius:10px;background:var(--lemon-soft);color:var(--ink-strong)}
-.scen .ans{padding:0 18px 18px 62px;display:grid;gap:8px}
-.scen .ans .m{font:700 .95rem var(--f-mono);color:var(--ink-strong)}
-.calc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
-.calc2 .opts label{width:100%}
-.out{border-radius:20px;padding:20px;background:var(--mint-soft);display:grid;gap:8px}
-.out .range{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 var(--f-mono);color:var(--ink-strong)}
-.out .warn2{border-radius:12px;padding:10px 12px;font-size:.9rem;background:var(--surface);border:1px solid var(--line)}
-.quiz{display:grid;gap:14px}
-.qcard{border:1.5px solid var(--line);border-radius:20px;background:var(--bg);padding:18px;display:grid;gap:10px}
-.qcard .qh{display:flex;justify-content:space-between;gap:10px;font:600 .82rem var(--f-body);color:var(--muted)}
-.qcard .qq{font:600 1.08rem/1.4 var(--f-display);color:var(--ink-strong)}
-.qcard .qo{display:grid;gap:8px}
-.qcard button.o{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.4 var(--f-body)}
-.qcard button.o:hover{border-color:var(--lilac)}
-.qcard button.o:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
-.qcard button.o.ok{border-color:var(--good);background:var(--mint-soft)}
-.qcard button.o.no{border-color:var(--bad);background:var(--pink-soft)}
-.qcard .fb{font-size:.92rem;border-radius:12px;padding:10px 12px;background:var(--lilac-soft)}
-.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.qbar .score{font:700 1.1rem var(--f-mono);color:var(--ink-strong)}
-.qbar button{font:700 .9rem var(--f-body);border:0;border-radius:999px;padding:11px 18px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
-.qbar button.alt{background:var(--surface);color:var(--ink-strong);border:1.5px solid var(--line)}
-.timeline{display:grid;gap:0}
-.tl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
-.tl:last-child{border-bottom:0}
-.tl b.d{font:700 .9rem var(--f-mono);color:var(--ink-strong)}
-@media (max-width:680px){
-  .board .row,.vs,.frs,.mini,.calc2{grid-template-columns:1fr}
-  .board{border-width:8px}
-  .scen .ans{padding-left:18px}
-  .tl{grid-template-columns:1fr;gap:4px}
-  .tbl table{min-width:0}
-  .tbl thead{display:none}
-  .tbl tr{display:grid;gap:4px;padding:12px 14px;border-bottom:1px solid var(--line)}
-  .tbl tr:last-child{border-bottom:0}
-  .tbl td{border:0;padding:0}
-  .tbl td:first-child{font-weight:600;color:var(--ink-strong)}
-  .tbl td .m{white-space:normal}
-}
-
-/* ===== Tema sobrio (sobrescribe el estilo juvenil) ===== */
-:root{--bg:#F5F3EE;--surface:#FFFFFF;--ink:#1D2330;--muted:#5A6271;--line:#E1DDD3;
-  --pink:#8C2F39;--pink-soft:#F2E3E4;--mint:#2E6B56;--mint-soft:#E0EDE7;--lemon:#A9843A;--lemon-soft:#F3EBDA;
-  --lilac:#1F3A5F;--lilac-soft:#E2E8F0;--ink-strong:#111722;--good:#2E6B56;--bad:#8C2F39;
-  --f-display:"Source Serif 4",Georgia,"Times New Roman",serif}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
-  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11151C;--surface:#181D26;--ink:#E6E8EC;--muted:#A2A9B5;--line:#2A313D;
-  --pink:#D88A92;--pink-soft:#3A2327;--mint:#7CC2A6;--mint-soft:#1B2E28;--lemon:#D6B46A;--lemon-soft:#2F2918;--lilac:#9DB4D6;--lilac-soft:#1E2838;--ink-strong:#FFFFFF;--good:#7CC2A6;--bad:#E08A8F;color-scheme:dark}
-body{background:var(--bg);font-size:16px}
-.readbar i{background:var(--lemon);border-radius:0}
-h1,h2,h3{font-weight:600;letter-spacing:-.01em}
-/* Portada tipo expediente */
-.hero{background:var(--ink-strong);color:#E9ECF1;border:0;border-radius:18px;box-shadow:0 30px 60px -40px rgba(0,0,0,.6);grid-template-columns:1.35fr 1fr}
-:root[data-theme="dark"] .hero{background:#0B0E13}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero{background:#0B0E13;border:1px solid var(--line)}}
-.hero::after{display:none}
-.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.02em;line-height:1.05}
-.hero h1 span{display:inline;background:none;-webkit-background-clip:initial;background-clip:initial;color:#D6B46A}
-.hero p.lead{color:#C9CED8}
-.eyebrow{background:transparent;color:#D6B46A;border:1px solid rgba(214,180,106,.45);border-radius:6px;padding:7px 12px;letter-spacing:.14em}
-.eyebrow::before{background:#D6B46A;border-radius:1px}
-.chip{background:rgba(255,255,255,.06);color:#E9ECF1;border:1px solid rgba(255,255,255,.16);box-shadow:none;border-radius:6px}
-.chip b{color:#fff}
-.btn{border-radius:8px;background:#D6B46A;color:#111722}
-.btn.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
-.facts{display:grid;gap:12px;align-self:stretch;align-content:center}
-.fact{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.04)}
-.fact b{display:block;font:600 clamp(1.4rem,3.2vw,1.9rem)/1.1 var(--f-display);color:#fff}
-.fact span{display:block;margin-top:4px;font-size:.85rem;color:#AEB5C2}
-.fact i{font-style:normal;font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A}
-/* Menú y secciones */
-nav.toc{border-radius:10px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
-nav.toc a{border-radius:6px}
-nav.toc a.on{background:var(--ink-strong);color:var(--bg)}
-.wrap>section{border-radius:16px;background:var(--surface);box-shadow:0 1px 0 var(--line),0 18px 40px -36px rgba(0,0,0,.35)}
-.sec-head{border-bottom:1px solid var(--line)}
-.sec-head h2{font-size:clamp(1.55rem,3.4vw,2.1rem)}
-.badge{transform:none;width:44px;height:44px;border-radius:8px;font:600 1.05rem/1 var(--f-display);box-shadow:none;background:var(--lilac);color:#fff}
-.b1,.b2,.b3,.b4{background:var(--lilac);color:#fff}
-.b2{background:var(--pink)} .b3{background:var(--mint)} .b4{background:var(--lemon);color:#111722}
-.card,.part,.risk,.doc,figure.ev,.frs li,.qcard,.scen details,details.fold{border-radius:10px}
-.card:hover,.part:hover,.risk:hover,.doc:hover{transform:none;box-shadow:none}
-.quote{border-radius:10px;background:var(--lilac-soft);font-family:var(--f-display);font-weight:500;font-style:italic}
-.quote::before{color:var(--lemon)}
-.pill{border-radius:4px}
-.frs .n{border-radius:6px;background:var(--lilac-soft);color:var(--lilac);font-weight:700}
-.tbl{border-radius:10px}
-.tbl th{background:var(--bg)}
-.scen summary .tag2{border-radius:6px;background:var(--lilac-soft);color:var(--lilac)}
-.out{border-radius:12px;background:var(--lilac-soft)}
-.opts label{border-radius:8px}
-.opts label:has(input:checked){border-color:var(--lilac);background:var(--lilac-soft)}
-.opts input{accent-color:var(--lilac)}
-.qcard button.o{border-radius:8px}
-.qbar button{border-radius:8px}
-.warn{border-radius:10px;border-left:4px solid var(--lemon)}
-.totop{border-radius:10px}
-/* Pizarrón más sobrio */
-.board{background:#1E2A26;border:0;border-left:6px solid #A9843A;border-radius:12px;box-shadow:none;background-image:none}
-.board h3{font:600 clamp(1.25rem,2.8vw,1.6rem)/1.2 var(--f-display);color:#F3EBDA;letter-spacing:0}
-.board .chalk{font:400 1rem/1.55 var(--f-body);color:#DDE5E0}
-.board .u{text-decoration:none;display:block;font:700 .74rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#D6B46A;margin-bottom:6px}
-.board small{color:#9FB2AA}
-@media (max-width:680px){.hero{grid-template-columns:1fr}}
-
-.corto{border-left:4px solid var(--lemon);background:var(--lemon-soft);border-radius:10px;padding:14px 18px}
-.corto-t{display:block;font:700 .72rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong);margin-bottom:8px}
-.corto ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
-.corto li{font-size:1rem;color:var(--ink)}
-.corto b{color:var(--ink-strong)}
-.moreb{justify-self:start;font:600 .9rem var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink-strong);border-radius:8px;padding:10px 16px;cursor:pointer;display:none}
-.moreb:hover{border-color:var(--lilac)}
-.more{display:grid;gap:18px}
-body.resumen .more{display:none}
-body.resumen section.open .more{display:grid}
-body.resumen .moreb{display:inline-block}
-.modebtn{font:700 .82rem/1 var(--f-body);border:0;border-radius:6px;padding:9px 12px;margin-right:6px;cursor:pointer;background:var(--lemon);color:#111722;white-space:nowrap}
-.modebtn[aria-pressed="false"]{background:var(--lilac-soft);color:var(--ink-strong)}
-/* Mapa */
-.map{display:grid;gap:10px}
-.map-h,.route{display:grid;grid-template-columns:1.3fr 22px .8fr 22px 1.2fr 22px 1.3fr;align-items:stretch;gap:6px}
-.map-h span{font:700 .72rem/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 4px}
-.route .box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.93rem;color:var(--ink)}
-.route .box b{display:block;font:600 1rem/1.25 var(--f-display);color:var(--ink-strong)}
-.route .box.a{border-left:4px solid var(--lilac)} .route .box.m{border-left:4px solid var(--lemon)} .route .box.d{border-left:4px solid var(--pink)}
-.route .arr{display:grid;place-items:center;color:var(--muted);font-weight:700}
-.tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.trick{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:.95rem}
-.trick b{color:var(--ink-strong)}
-/* Juego */
-.game{display:grid;gap:14px}
-.gcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:clamp(16px,3vw,24px);display:grid;gap:14px}
-.gtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
-.gcase{font:600 clamp(1.1rem,2.6vw,1.35rem)/1.35 var(--f-display);color:var(--ink-strong)}
-.gstep{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.gopts button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:500 .95rem/1.35 var(--f-body)}
-.gopts button:hover{border-color:var(--lilac)}
-.gopts button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
-.gopts button.ok{border-color:var(--good);background:var(--mint-soft)}
-.gopts button.no{border-color:var(--bad);background:var(--pink-soft)}
-.gopts button[disabled]{cursor:default}
-.gfb{border-radius:10px;padding:12px 14px;background:var(--lilac-soft);font-size:.95rem}
-.gnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.gnav button{font:700 .9rem var(--f-body);border:0;border-radius:8px;padding:11px 18px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
-.gscore{font:700 1rem var(--f-mono);color:var(--ink-strong)}
-@media (max-width:860px){
-  .map-h{display:none}
-  .route{grid-template-columns:1fr;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}
-  .route .arr{transform:rotate(90deg);height:14px}
-  .tricks,.gopts{grid-template-columns:1fr}
-}
-
-.route-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st}
-.route-steps li{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:6px;align-content:start;position:relative}
-.route-steps li.done{border-color:var(--good);background:var(--mint-soft)}
-.route-steps .st{font:700 .72rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.route-steps a{font:600 1rem/1.3 var(--f-display);color:var(--ink-strong);text-decoration:none}
-.route-steps a:hover{text-decoration:underline}
-.route-steps small{color:var(--muted)}
-.route-steps label{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--ink);cursor:pointer;margin-top:4px}
-.route-steps input{accent-color:var(--good);width:16px;height:16px}
-.rprog{display:flex;align-items:center;gap:12px}
-.rprog .bar{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
-.rprog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
-.rprog b{font:700 .95rem var(--f-mono);color:var(--ink-strong)}
-.fc{display:grid;gap:12px}
-.fc-card{min-height:190px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:clamp(18px,3vw,28px);display:grid;place-content:center;text-align:center;gap:10px;cursor:pointer}
-.fc-card .side{font:700 .7rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.fc-card .txt{font:600 clamp(1.15rem,2.8vw,1.45rem)/1.35 var(--f-display);color:var(--ink-strong)}
-.fc-card.back{background:var(--lilac-soft);border-color:var(--lilac)}
-.fc-card:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
-.fc-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.fc-actions button{font:700 .9rem var(--f-body);border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink-strong)}
-.fc-actions button.ok{background:var(--good);border-color:var(--good);color:#fff}
-.fc-actions button.rep{background:var(--pink-soft)}
-.fc-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 .85rem var(--f-body);color:var(--muted)}
-.diag{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:16px 18px;display:grid;gap:8px}
-.diag b{color:var(--ink-strong)}
-.diag ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
-@media (max-width:860px){.route-steps{grid-template-columns:1fr}}
-
-.scen summary{justify-content:flex-start;text-align:left;align-items:center}
-.scen summary .q{flex:1;text-align:left}
-.fc-actions button.ok{color:var(--bg)}
-
-.badge{font-size:.95rem}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge.b1,:root:not([data-theme="light"]) .badge.b2,:root:not([data-theme="light"]) .badge.b3{color:#111722}}
-:root[data-theme="dark"] .badge.b1,:root[data-theme="dark"] .badge.b2,:root[data-theme="dark"] .badge.b3{color:#111722}
-.legend3{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.9rem;color:var(--muted)}
-.v{display:inline-block;font:700 .74rem/1 var(--f-body);padding:6px 9px;border-radius:6px;color:var(--ink-strong);white-space:nowrap}
-.v.ok{background:var(--mint-soft);box-shadow:inset 3px 0 0 var(--good)}
-.v.mid{background:var(--lemon-soft);box-shadow:inset 3px 0 0 var(--lemon)}
-.v.ej{background:var(--lilac-soft);box-shadow:inset 3px 0 0 var(--lilac)}
-.v.no{background:var(--pink-soft);box-shadow:inset 3px 0 0 var(--bad)}
-.vgrid{display:grid;gap:14px}
-.vcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:clamp(16px,2.6vw,22px);display:grid;gap:12px;scroll-margin-top:80px}
-.vcard>h3{margin:0;font:600 clamp(1.15rem,2.6vw,1.35rem)/1.25 var(--f-display);color:var(--ink-strong);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.vcard>h3 .k{font:700 .8rem/1 var(--f-mono);color:var(--muted)}
-.simple{border-radius:10px;background:var(--lilac-soft);padding:12px 14px;font-size:1.02rem;color:var(--ink-strong)}
-.simple b{font-weight:700}
-.vrow{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
-.vlab{font:700 .7rem/1.5 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.vrow ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
-.vrow li{font-size:.96rem}
-.vrow .art{font:700 .78rem var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
-.real{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.real>div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:8px;align-content:start}
-.real b.n{font:600 clamp(1.5rem,3.6vw,2rem)/1 var(--f-display);color:var(--ink-strong)}
-.real h3{margin:0;font:600 1.05rem/1.3 var(--f-display);color:var(--ink-strong)}
-.real p{margin:0;font-size:.94rem}
-.real .hint{margin:0}
-.pol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
-.pol>li{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px 16px 60px;position:relative;display:grid;gap:6px}
-.pol>li::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:8px;background:var(--mint);color:var(--bg);display:grid;place-items:center;font:700 .95rem var(--f-body)}
-.pol h3{margin:0;font:600 1.08rem/1.3 var(--f-display);color:var(--ink-strong)}
-.pol p{margin:0;font-size:.95rem}
-.pol .who{font:700 .72rem/1.4 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.answer{border-left:4px solid var(--mint);background:var(--mint-soft);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
-.answer p{margin:0;font-size:1.02rem;color:var(--ink-strong)}
-.copyb{justify-self:start;font:700 .88rem var(--f-body);border:0;border-radius:8px;padding:10px 16px;background:var(--ink-strong);color:var(--bg);cursor:pointer}
-.task{border:2px solid var(--lemon);border-radius:14px;padding:16px 18px;background:var(--lemon-soft);display:grid;gap:6px}
-.task b{color:var(--ink-strong)}
-.quote.prof{font-style:normal}
-@media (max-width:760px){.vrow{grid-template-columns:1fr;gap:4px}.real{grid-template-columns:1fr}}
-
-/* ===== Ensayo MOA ===== */
-.essay>*{min-width:0}
-.essay p{max-width:68ch}
-.essay p + p{margin-top:12px}
-.cite{color:var(--muted);font-size:.92em}
-.h3{font:600 1.18rem/1.3 var(--f-display);color:var(--ink-strong);margin:8px 0 0}
-.thesis{border-left:5px solid var(--pink);background:var(--pink-soft);border-radius:14px;padding:16px 20px;font:500 1.12rem/1.5 var(--f-display);color:var(--ink-strong)}
-.thesis small{display:block;font:700 .72rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.kw{display:flex;flex-wrap:wrap;gap:8px}
-.kw span{font:600 .8rem/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.vs>div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg);display:grid;gap:8px;align-content:start}
-.vs>div:first-child{border-top:5px solid var(--lilac)} .vs>div:last-child{border-top:5px solid var(--mint)}
-.vs h3{font-size:1.1rem}
-.vs ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.95rem}
-.fin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.fin div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);font-size:.93rem}
-.fin b{display:block;font:700 1.4rem/1 var(--f-display);color:var(--lilac);margin-bottom:6px}
-.fmt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.fmt li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;gap:4px}
-.fmt li b{font:700 .78rem/1 var(--f-mono);color:var(--pink)}
-.fmt li span{font:600 1rem/1.3 var(--f-display);color:var(--ink-strong)}
-.fmt li small{color:var(--muted);font-size:.86rem}
-.viz{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:16px;overflow-x:auto}
-.viz svg{display:block;width:100%;height:auto;min-width:560px}
-.viz .cap{font-size:.86rem;color:var(--muted);margin-top:8px}
-.steps{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;gap:10px}
-.steps li{position:relative;padding:12px 14px 12px 56px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:8px;background:var(--lilac);color:var(--bg);display:grid;place-items:center;font:700 .9rem var(--f-body)}
-.steps b{color:var(--ink-strong)}
-.art{font:700 .76rem/1.4 var(--f-mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap;color:var(--ink-strong)}
-.detail{border:1px dashed var(--lilac);border-radius:14px;padding:16px 18px;display:grid;gap:10px;background:var(--lilac-soft)}
-.detail h3{font-size:1.05rem}
-.detail dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:.93rem}
-.detail dt{font:700 .72rem/1.6 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.detail dd{margin:0}
-.grp{display:inline-block;font:700 .72rem/1 var(--f-body);padding:6px 8px;border-radius:6px;color:var(--ink-strong);white-space:nowrap}
-.grp.a{background:var(--lilac-soft);box-shadow:inset 3px 0 0 var(--lilac)} .grp.p{background:var(--pink-soft);box-shadow:inset 3px 0 0 var(--pink)} .grp.o{background:var(--lemon-soft);box-shadow:inset 3px 0 0 var(--lemon)}
-.tw{overflow-x:auto}
-.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ap>div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);display:grid;gap:8px;align-content:start}
-.ap h3{font-size:1.05rem}
-.ap ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font-size:.93rem}
-.ap .good{border-top:5px solid var(--good)} .ap .bad{border-top:5px solid var(--bad)} .ap .idea{border-top:5px solid var(--lemon)}
-.concl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.concl li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
-.concl b{font:700 .74rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--pink);display:block;margin-bottom:6px}
-.opinion{border-radius:16px;padding:18px 20px;background:var(--mint-soft);border-left:5px solid var(--mint);font-size:1.02rem;color:var(--ink-strong)}
-.refs p{padding-left:2em;text-indent:-2em;max-width:none;font-size:.95rem;overflow-wrap:anywhere}
-.refs p + p{margin-top:10px}
-.clase{border-left:5px solid var(--lemon);background:var(--lemon-soft);border-radius:12px;padding:14px 18px;display:grid;gap:6px}
-.clase b.t{font:700 .72rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-strong)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.toc a{flex:none;font:600 .84rem/1 var(--f-b);color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:999px}
+nav.toc a.on{background:var(--ink2);color:var(--bg)}
+/* Secciones */
+main section{padding-block:64px 8px;scroll-margin-top:56px}
+.sh{display:grid;gap:8px;margin-bottom:22px}
+.sh .k{font:600 .74rem/1 var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+.sh h2{font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.08;font-weight:600}
+.sh p{color:var(--muted);max-width:62ch}
+.prose{display:grid;gap:14px}
+.prose p{max-width:68ch}
+.cite{color:var(--muted);font-size:.9em}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.pad{padding:clamp(18px,3vw,28px)}
+.thesis{margin:8px 0;padding:24px 28px;border-radius:20px;background:#16244A;border:1px solid rgba(255,255,255,.1);color:#EEF2FA;position:relative;overflow:hidden}
+.thesis::after{content:"“";position:absolute;right:18px;top:-30px;font:700 9rem/1 var(--f-d);color:rgba(243,201,122,.22)}
+.thesis small{font:600 .72rem/1 var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:#F3C97A}
+.thesis p{font:500 clamp(1.2rem,2.6vw,1.5rem)/1.4 var(--f-d);margin-top:10px;max-width:none;color:#fff}
+.clase{border-radius:16px;padding:16px 18px 16px 58px;background:var(--gold-s);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);position:relative}
+.clase::before{content:"";position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:8px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h18v12H3z'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E") center/18px no-repeat}
+.clase b.t{display:block;font:700 .7rem/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .clase p{max-width:none}
-.money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
-.money div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
-.money b{display:block;font:700 1.15rem/1.1 var(--f-display);color:var(--ink-strong)}
-.money span{font-size:.82rem;color:var(--muted)}
-.money .t{border-color:var(--lilac);background:var(--lilac-soft)}
-.tlw svg{min-width:720px}
-@media (max-width:760px){.money{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.vs,.ap,.fin{grid-template-columns:1fr}.fmt{grid-template-columns:1fr 1fr}.detail dl{grid-template-columns:1fr}}
+/* Ley vs MOA */
+.lm-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.lm-tabs button,.chipb{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px;font:600 .88rem/1 var(--f-b);cursor:pointer;color:var(--ink)}
+.lm-tabs button[aria-selected="true"],.chipb[aria-pressed="true"]{background:var(--ink2);color:var(--bg);border-color:var(--ink2)}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:16px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:10px 16px;font:600 .9rem/1 var(--f-b);cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink2);box-shadow:var(--sh)}
+.lm-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.lm-col{border-radius:16px;padding:18px;border:1px solid var(--line);transition:opacity .25s,transform .25s}
+.lm-col.law{background:var(--indigo-s)} .lm-col.moa{background:var(--teal-s)}
+.lm-col h3{font-size:1.1rem}
+.lm-col ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:6px}
+.lm-col .ref{display:inline-block;margin-top:10px;font:700 .74rem/1 var(--f-m);padding:6px 8px;border-radius:6px;background:var(--paper)}
+.lm-col.dim{opacity:.35;transform:scale(.985)}
+/* Partes */
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.part{cursor:pointer;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start;transition:transform .15s,border-color .15s}
+.part:hover{transform:translateY(-2px)}
+.part[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.part .n{font:700 .76rem/1 var(--f-m);color:var(--teal)}
+.part b{font:600 1rem/1.25 var(--f-d);color:var(--ink2)}
+.part .cnt{font:600 1.6rem/1 var(--f-d);color:var(--ink2)}
+.part .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.part .bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pp{margin-top:14px}
+.pp-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pp-head p{color:var(--muted);max-width:60ch}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:0 12px;width:100%;max-width:340px}
+.search input{border:0;outline:0;background:transparent;padding:11px 0;font:500 .92rem var(--f-b);color:var(--ink);width:100%}
+.plist{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:420px;overflow:auto;padding-right:4px}
+.plist li{font-size:.9rem;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.plist li mark{background:var(--gold-s);color:inherit;border-radius:3px}
+.plist li small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+/* Anatomía */
+.anat{display:grid;grid-template-columns:220px 1fr;gap:16px}
+.anat-tabs{display:grid;gap:6px;align-content:start}
+.anat-tabs button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;cursor:pointer;font:600 .92rem/1.2 var(--f-b);color:var(--ink)}
+.anat-tabs button b{font:700 .74rem/1 var(--f-m);color:var(--teal);min-width:26px}
+.anat-tabs button[aria-selected="true"]{background:var(--ink2);color:var(--bg);border-color:var(--ink2)}
+.anat-tabs button[aria-selected="true"] b{color:#F3C97A}
+.anat-panel{border-radius:16px;padding:22px;background:var(--teal-s);border:1px solid var(--line);min-height:180px}
+.anat-panel .n{font:700 .8rem/1 var(--f-m);color:var(--teal)}
+.anat-panel h3{font-size:1.4rem;margin-top:6px}
+.anat-panel p{margin-top:10px;font-size:1.02rem;max-width:none}
+.anat-panel .src{margin-top:12px;font-size:.8rem;color:var(--muted)}
+/* Despacho interactivo */
+.stepper{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;position:relative}
+.stepper button{border:0;background:transparent;cursor:pointer;display:grid;justify-items:center;gap:6px;padding:6px 2px;color:var(--muted);font:600 .74rem/1.2 var(--f-b);text-align:center}
+.stepper button i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 .85rem/1 var(--f-b);font-style:normal;background:var(--paper);border:2px solid var(--line);color:var(--muted);transition:all .2s}
+.stepper button.done i{background:var(--teal-s);border-color:var(--teal);color:var(--teal)}
+.stepper button[aria-current="step"] i{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.1)}
+.stepper button[aria-current="step"]{color:var(--ink2)}
+.track{position:absolute;left:6%;right:6%;top:23px;height:2px;background:var(--line);z-index:-1}
+.track i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.stage{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+.stage .main{padding:22px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.stage .main .n{font:700 .78rem/1 var(--f-m);color:var(--teal)}
+.stage .main h3{font-size:1.5rem;margin-top:6px}
+.stage .main p{margin-top:10px}
+.stage .meta{display:grid;gap:10px;align-content:start}
+.meta div{border-radius:14px;padding:14px 16px;background:var(--bg);border:1px solid var(--line)}
+.meta small{display:block;font:700 .68rem/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.meta b{font:600 .95rem/1.3 var(--f-b);color:var(--ink2)}
+.navb{display:flex;gap:8px;margin-top:14px}
+.navb button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 14px;cursor:pointer;font:600 .88rem/1 var(--f-b);color:var(--ink)}
+.navb button.pri{background:var(--ink2);color:var(--bg);border-color:var(--ink2)}
+.sema{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sema button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;font:600 .88rem/1 var(--f-b);color:var(--ink)}
+.sema button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sema button[aria-pressed="true"]{border-color:var(--ink2);background:var(--paper)}
+.res{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--teal);font-size:.95rem}
+/* Calculadora */
+.calc{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:center}
+.calc label{font:600 .82rem/1 var(--f-b);color:var(--muted);display:block;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:var(--teal)}
+.calc .val{font:600 2rem/1 var(--f-d);color:var(--ink2);margin-top:8px}
+.rows{display:grid;gap:8px}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rows div b{font-family:var(--f-m)}
+.rows .tot{background:var(--ink2);color:var(--bg);border-color:var(--ink2)}
+/* Pedimento */
+.ped{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pf{cursor:pointer;text-align:left;border:1px dashed var(--line);background:var(--bg);border-radius:12px;padding:12px;display:grid;gap:4px;transition:border-color .15s}
+.pf small{font:700 .66rem/1.2 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pf b{font:600 1rem/1.2 var(--f-m);color:var(--ink2);overflow-wrap:anywhere}
+.pf[aria-pressed="true"]{border-style:solid;border-color:var(--gold);background:var(--gold-s)}
+.pexp{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--gold-s);font-size:.95rem;min-height:48px}
+/* Actores */
+.actors{display:flex;flex-wrap:wrap;gap:8px}
+.actor{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px 8px 8px;cursor:pointer;font:600 .88rem/1 var(--f-b);color:var(--ink)}
+.actor i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 .7rem/1 var(--f-b);font-style:normal;color:#fff}
+.actor.a i{background:var(--indigo)} .actor.p i{background:var(--teal)} .actor.o i{background:var(--gold)}
+.actor[aria-pressed="true"]{border-color:var(--ink2);box-shadow:var(--sh)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem;color:var(--muted);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend .a::before{background:var(--indigo)} .legend .p::before{background:var(--teal)} .legend .o::before{background:var(--gold)}
+.adet{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.adet h3{font-size:1.15rem}
+.adet .ref{font:700 .74rem/1 var(--f-m);color:var(--teal)}
+/* Línea de tiempo */
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-top:8px}
+.tl::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--indigo) 0 30%,var(--rose) 30%)}
+.tl button{border:0;background:transparent;cursor:pointer;display:grid;justify-items:center;gap:8px;text-align:center;color:var(--ink);font:600 .8rem/1.25 var(--f-b);padding:0 2px}
+.tl button i{width:18px;height:18px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px currentColor;margin-top:6px}
+.tl .b i{background:var(--indigo);color:var(--indigo)} .tl .r i{background:var(--rose);color:var(--rose)} .tl .x i{background:var(--gold);color:var(--gold)}
+.tl button[aria-pressed="true"] i{transform:scale(1.35)}
+.tl button small{color:var(--muted);font-weight:500}
+.tldet{margin-top:14px;padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ap>div{padding:18px;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--teal)}
+.ap>div.lim{border-top-color:var(--rose)} .ap>div.pro{border-top-color:var(--gold)}
+.ap h3{font-size:1.15rem}
+.ap ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:6px;font-size:.95rem}
+.concl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.concl div{padding:18px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.concl b{display:block;font:600 1.05rem/1.3 var(--f-d);color:var(--ink2);margin-bottom:6px}
+.opinion{margin-top:12px;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,var(--teal-s),var(--gold-s));border:1px solid var(--line)}
+.opinion b{font:600 .74rem/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.opinion p{margin-top:8px;font:500 1.12rem/1.55 var(--f-d);color:var(--ink2);max-width:none}
+.evs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.evs figure{margin:0;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);cursor:zoom-in}
+.evs img{display:block;width:100%;height:150px;object-fit:cover;object-position:top;background:#fff}
+.evs figcaption{padding:10px 12px;font-size:.84rem}
+.evs figcaption b{display:block;color:var(--ink2)}
+.lb{position:fixed;inset:0;background:rgba(5,8,16,.85);display:grid;place-items:center;z-index:60;padding:20px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(960px,100%);background:var(--paper);border-radius:14px;overflow:hidden}
+.lb img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#fff}
+.lb .bar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;font-size:.9rem}
+.lb button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;cursor:pointer}
+.refs p{padding-left:2em;text-indent:-2em;font-size:.94rem;overflow-wrap:anywhere;max-width:none}
+.refs p+p{margin-top:10px}
+footer{padding-block:48px 64px;color:var(--muted);font-size:.86rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.flowline{animation:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.hero .top{grid-template-columns:1fr}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.stage,.calc,.anat{grid-template-columns:1fr}.anat-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ped{grid-template-columns:repeat(2,minmax(0,1fr))}.evs{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.lm-body,.ap,.concl,.plist{grid-template-columns:1fr}.stepper{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}.track{display:none}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.tl::before{display:none}.anat-tabs{grid-template-columns:1fr 1fr}.evs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="readbar" aria-hidden="true"><i id="prog"></i></div>
-<div class="wrap">
-  <header class="hero">
+
+<div class="prog" id="prog"></div>
+<header class="hero">
+  <div class="wrap top">
     <div>
       <div class="eyebrow">Derecho Aduanero · UVM · Ensayo</div>
-      <h1>El Manual de <span>Operación Aduanera</span></h1>
-      <p class="lead">Cómo el MOA convierte la Ley Aduanera en pasos concretos dentro de cada aduana, aplicado al caso de los squishies y a un pedimento real. Escrito con el manual oficial de la ANAM y la Ley Aduanera vigente.</p>
-      <div class="chips"><span class="chip">David Callejas Munera</span><span class="chip">Docente <b>Gustavo Montes de Oca Soto</b></span><span class="chip">9 de diciembre de 2026</span></div>
-      <div class="hero-cta"><a class="btn" href="#intro">Leer el ensayo</a><a class="btn alt" href="#despacho">Ver el flujo del despacho</a></div>
+      <h1>El Manual de <em>Operación</em> Aduanera</h1>
+      <p class="lead">Cómo el MOA convierte la Ley Aduanera en pasos concretos dentro de cada aduana, explicado con el caso de los squishies, el pedimento real que revisamos y los ejemplos del profe.</p>
+      <div class="who"><span>David Callejas Munera</span><span>Docente: Gustavo Montes de Oca Soto</span><span>9 de diciembre de 2026</span></div>
+      <div class="cta"><a class="btn" href="#intro">Leer el ensayo</a><a class="btn ghost" href="#despacho">Recorrer el despacho</a></div>
     </div>
-    <div class="facts" aria-label="El MOA en cifras">
-      <div class="fact"><i>Extensión del manual</i><b>535 páginas</b><span>versión vigente de mayo de 2022</span></div>
-      <div class="fact"><i>Índice</i><b>121 procesos</b><span>y subprocesos en 5 partes</span></div>
-      <div class="fact"><i>Cada proceso</i><b>6 apartados</b><span>objetivo, alcance, normatividad, glosario, diagrama y detalle</span></div>
-    </div>
-  </header>
-  <nav class="toc" aria-label="Secciones"><a href="#intro">Introducción</a><a href="#marco">1 · Marco jurídico</a><a href="#estructura">2 · Estructura</a><a href="#despacho">3 · Despacho</a><a href="#actores">4 · Actores</a><a href="#analisis">5 · Análisis</a><a href="#conclusiones">Conclusiones</a><a href="#defensa">Defiéndelo</a><a href="#evidencia">Evidencia</a><a href="#referencias">Referencias</a></nav>
+    <div class="lawmoa"><svg viewBox="0 0 360 250" role="img" aria-label="La ley dice qué, el MOA dice cómo y quién, la aduana lo ejecuta">
+  <defs><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FE3D6"/></marker></defs>
+  <rect x="10" y="14" width="150" height="70" rx="14" fill="rgba(143,160,245,.18)" stroke="#8FA0F5"/>
+  <text x="85" y="44" text-anchor="middle" fill="#fff" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600">Ley Aduanera</text>
+  <text x="85" y="66" text-anchor="middle" fill="#C9D2E6" font-size="12.5">dice qué</text>
+  <rect x="200" y="14" width="150" height="70" rx="14" fill="rgba(56,199,181,.18)" stroke="#38C7B5"/>
+  <text x="275" y="44" text-anchor="middle" fill="#fff" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600">MOA</text>
+  <text x="275" y="66" text-anchor="middle" fill="#C9D2E6" font-size="12.5">dice cómo y quién</text>
+  <path class="flowline" d="M160 49H198" stroke="#7FE3D6" stroke-width="2" fill="none" marker-end="url(#hm)"/>
+  <path class="flowline" d="M275 84V108" stroke="#7FE3D6" stroke-width="2" fill="none" marker-end="url(#hm)"/>
+  <rect x="60" y="112" width="240" height="70" rx="14" fill="rgba(243,201,122,.16)" stroke="#F3C97A"/>
+  <text x="180" y="142" text-anchor="middle" fill="#fff" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="600">La aduana</text>
+  <text x="180" y="164" text-anchor="middle" fill="#C9D2E6" font-size="12.5">módulo · reconocimiento · salida</text>
+  <text x="180" y="226" text-anchor="middle" fill="#9FB0CF" font-size="12">Frase que anotamos en el pizarrón</text>
+</svg></div>
+  </div>
+  <div class="wrap stats">
+    <div class="stat"><b data-count="535">535</b><span>páginas tiene el manual</span></div>
+    <div class="stat"><b data-count="121">121</b><span>procesos en su índice</span></div>
+    <div class="stat"><b data-count="5">5</b><span>partes</span></div>
+    <div class="stat"><b data-count="6">6</b><span>apartados por proceso</span></div>
+  </div>
+</header>
+<nav class="toc" aria-label="Secciones"><div class="wrap">
+  <a href="#intro">Introducción</a><a href="#leymoa">Ley vs. MOA</a><a href="#estructura">Estructura</a><a href="#anatomia">Un proceso por dentro</a><a href="#despacho">El despacho</a><a href="#pedimento">Pedimento real</a><a href="#actores">Actores</a><a href="#analisis">Análisis</a><a href="#conclusion">Conclusión</a><a href="#evidencia">Evidencia</a><a href="#referencias">Referencias</a>
+</div></nav>
+<main class="wrap">
 
-  <section id="intro" class="essay">
-    <div class="sec-head"><span class="badge b2">I</span><div><h2>Introducción</h2><p class="kicker">De qué trata este ensayo y qué sostengo</p></div></div>
-
+<section id="intro" class="reveal">
+  <div class="sh"><span class="k">Introducción</span><h2>De qué trata este ensayo</h2></div>
+  <div class="prose">
     <p>En este ensayo analizo el Manual de Operación Aduanera (MOA), el documento con el que la Agencia Nacional de Aduanas de México (ANAM) explica cómo se trabaja dentro de cada aduana. Parto de una frase que anotamos en el pizarrón: la Ley Aduanera dice qué se debe hacer y el MOA dice cómo se hace y quién lo hace.</p>
-    <p>La Ley Aduanera define el despacho aduanero como el conjunto de actos y formalidades relativos a la entrada de mercancías al territorio nacional y a su salida <span class="cite">(Ley Aduanera [LA], 1995, art. 35)</span>. La ley fija obligaciones, plazos y sanciones, pero no describe paso a paso qué hace cada persona dentro de una aduana. Para eso está el MOA.</p>
-    <p>Cuando armamos el caso de los squishies nos dimos cuenta de que un solo embarque pasa por muchas manos: el importador, el agente aduanal, el transportista, el banco, el personal de la aduana y, si algo sale mal, el área legal. Si cada aduana aplicara la ley a su manera, el mismo contenedor podría tener un trato distinto en Manzanillo que en Veracruz. Por eso me interesa ver cómo el MOA convierte la ley en pasos iguales para todos y si lo sigue logrando hoy.</p>
-    <div class="thesis"><small>Lo que sostengo en este ensayo</small>El MOA es la pieza que hace operable la Ley Aduanera: uniforma la actuación de las aduanas y le dice a cada actor qué le toca. Sin embargo, como su versión vigente es de mayo de 2022, su eficacia depende de que se actualice al ritmo de las reformas legales.</div>
-    <p>Revisé el MOA en la página de la ANAM, la Ley Aduanera vigente (última reforma publicada en el DOF el 23 de octubre de 2026) y los Anexos 1 y 22 de las Reglas Generales de Comercio Exterior para 2026. Para aplicarlo uso tres cosas que vimos en clase: el ejercicio en equipo de los squishies, el pedimento real de Manzanillo y los ejemplos que dio el profe en la clase de infracciones del 2 de diciembre.</p>
-  </section>
+    <p>La ley define el despacho aduanero como el conjunto de actos y formalidades relativos a la entrada de mercancías al territorio nacional y a su salida <span class="cite">(Ley Aduanera [LA], 1995, art. 35)</span>. Fija obligaciones, plazos y sanciones, pero no describe qué hace cada persona dentro de una aduana. Para eso está el MOA.</p>
+    <p>Cuando armamos en equipo el caso de los squishies nos dimos cuenta de que un solo embarque pasa por muchas manos: el importador, el agente aduanal, el transportista, el banco, el personal de la aduana y, si algo sale mal, el área legal. Si cada aduana aplicara la ley a su manera, el mismo contenedor podría tener un trato distinto en Manzanillo que en Veracruz.</p>
+    <div class="thesis"><small>Lo que sostengo</small><p>El MOA es la pieza que hace operable la Ley Aduanera: uniforma la actuación de las aduanas y le dice a cada actor qué le toca. Pero su versión vigente es de mayo de 2022, y su utilidad depende de que se actualice al ritmo de las reformas.</p></div>
+    <p>Para escribirlo revisé el MOA en la página de la ANAM, la Ley Aduanera vigente (última reforma publicada en el DOF el 23 de octubre de 2026) y los Anexos 1 y 22 de las Reglas Generales de Comercio Exterior para 2026. Los ejemplos salen de lo que vimos en clase: el ejercicio de los squishies, el pedimento real de Manzanillo y la clase de infracciones del 2 de diciembre.</p>
+  </div>
+</section>
 
-  <section id="marco" class="essay">
-    <div class="sec-head"><span class="badge b3">1</span><div><h2>Marco jurídico del MOA</h2><p class="kicker">Desarrollo · La ley, la ANAM y el lugar del manual</p></div></div>
+<section id="leymoa" class="reveal">
+  <div class="sh"><span class="k">Desarrollo · 1</span><h2>La ley dice qué; el manual dice cómo</h2><p>Elige un momento del despacho y compara lo que dice cada documento. Con el interruptor puedes resaltar uno u otro.</p></div>
+  <div class="card pad">
+    <div class="lm-tabs" role="tablist" id="lmtabs"></div>
+    <div class="seg" role="group" aria-label="Resaltar"><button type="button" data-v="law" aria-pressed="false">Ley Aduanera</button><button type="button" data-v="moa" aria-pressed="false">MOA</button></div>
+    <div class="lm-body"><div class="lm-col law" id="lmlaw"></div><div class="lm-col moa" id="lmmoa"></div></div>
+  </div>
+  <div class="prose" style="margin-top:18px">
+    <p>Desde 2022 las aduanas dependen de la ANAM. El fundamento del manual es el artículo Octavo Transitorio del decreto que expidió el Reglamento Interior de la ANAM, publicado en el DOF el 21 de diciembre de 2021, y la propia agencia avisa que el manual está «en proceso de actualización» <span class="cite">(Agencia Nacional de Aduanas de México [ANAM], s. f.)</span>. Como es un instrumento administrativo, no puede crear obligaciones que la ley no prevea: si chocan, gana la ley.</p>
+    <div class="clase"><b class="t">Visto en clase</b><p>En la clase de infracciones el profe puso este ejemplo: el pedimento dice 2 toneladas y el camión trae 20. La ley resuelve qué pasa: si la mercancía no declarada pasa del 10 % del valor declarado, procede el embargo precautorio, que incluye el camión <span class="cite">(LA, 1995, art. 151)</span>. Quién lo detecta y cómo, eso ya está en los procesos de reconocimiento del manual.</p></div>
+  </div>
+</section>
 
-    <h3 class="h3">1.1 El despacho aduanero en la Ley Aduanera</h3>
-    <p>El pedimento se transmite por medios electrónicos con firma electrónica, y el sistema devuelve un código de aceptación <span class="cite">(LA, 1995, art. 36)</span>. Con él deben ir anexos como la factura con su acuse de valor, los documentos de transporte y la prueba de cumplir las regulaciones no arancelarias <span class="cite">(LA, 1995, art. 36-A)</span>.</p>
-    <p>El orden del despacho también está en la ley. Primero se paga, porque las contribuciones se cubren al presentar el pedimento <span class="cite">(LA, 1995, art. 83)</span>. Después se presentan las mercancías y se activa el mecanismo de selección automatizado, que decide si hay reconocimiento aduanero <span class="cite">(LA, 1995, art. 43)</span>. Si la autoridad detecta una irregularidad, la hace constar en un acta y sigue el procedimiento de los artículos 150 a 153 <span class="cite">(LA, 1995, art. 46)</span>. Quien despacha puede ser el propio importador o un agente o agencia aduanal <span class="cite">(LA, 1995, art. 40)</span>.</p>
-    <div class="clase"><b class="t">Visto en clase</b><p>En la clase de infracciones el profe puso este ejemplo: el pedimento dice 2 toneladas y el camión trae 20. La ley resuelve qué pasa: si la mercancía no declarada pasa del 10 % del valor declarado, procede el embargo precautorio, que incluye el camión <span class="cite">(LA, 1995, art. 151)</span>. Lo que la ley no dice es quién lo detecta ni cómo; eso está en el manual, en los procesos de reconocimiento aduanero.</p></div>
-    <h3 class="h3">1.2 La ANAM y el fundamento del manual</h3>
-    <p>Desde 2022 las aduanas dependen de la Agencia Nacional de Aduanas de México. El decreto que expidió su Reglamento Interior se publicó en el Diario Oficial de la Federación el 21 de diciembre de 2021, y su artículo Octavo Transitorio es el fundamento con el que se aplica el MOA. La versión vigente es la de mayo de 2022 y la propia ANAM informa que se encuentra «en proceso de actualización» <span class="cite">(Agencia Nacional de Aduanas de México [ANAM], s. f.)</span>.</p>
-    <h3 class="h3">1.3 Ley y manual: dos niveles distintos</h3>
-    <div class="vs">
-      <div><h3>Ley Aduanera: el qué</h3><ul><li>La aprueba el Congreso y obliga a todos.</li><li>Fija obligaciones, plazos y sanciones.</li><li>Ejemplo: el pago va antes del semáforo (arts. 43 y 83).</li></ul></div>
-      <div><h3>MOA: el cómo y el quién</h3><ul><li>Lo publica la ANAM; es un instrumento administrativo.</li><li>Ordena la actuación interna de las aduanas.</li><li>Ejemplo: qué revisa el operador de módulos antes de activar el semáforo.</li></ul></div>
+<section id="estructura" class="reveal">
+  <div class="sh"><span class="k">Desarrollo · 2</span><h2>Cinco partes, 121 procesos</h2><p>Toca una parte para ver sus procesos reales, o busca uno por palabra (por ejemplo «rayos», «pasajeros» o «marítima»).</p></div>
+  <div class="parts" id="parts"></div>
+  <div class="card pad pp">
+    <div class="pp-head"><p id="pdesc"></p><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="psearch" type="search" placeholder="Buscar en los 121 procesos" aria-label="Buscar proceso"></label></div>
+    <div class="gchips" id="gchips"></div>
+    <ul class="plist" id="plist"></ul>
+  </div>
+  <div class="prose" style="margin-top:18px">
+    <p>Al contar los procesos del índice me llamó la atención que casi dos de cada tres son de despacho, y que la parte 3 está llena de revisiones con rayos X y gamma <span class="cite">(ANAM, 2022, pp. 1–5)</span>. En la parte 1 está la consulta sobre clasificación arancelaria, que nos habría servido en el caso de los squishies para resolver si el juguete es «relleno» o de espuma sólida.</p>
+    <div class="clase"><b class="t">Visto en clase</b><p>En el pizarrón anotamos los procedimientos que más se usan: modulación con el semáforo, reconocimiento aduanero, revisión con rayos X y gamma, despacho de pasajeros, consultas de clasificación, muestreo de mercancías y PAMA. Todos aparecen en el índice; búscalos arriba.</p></div>
+  </div>
+</section>
+
+<section id="anatomia" class="reveal">
+  <div class="sh"><span class="k">Desarrollo · 3</span><h2>Un proceso por dentro</h2><p>Todos los procesos siguen los mismos seis apartados. Este es el de modulación en aduana marítima, el que le tocaría a los squishies.</p></div>
+  <div class="anat"><div class="anat-tabs" role="tablist" id="anattabs"></div><div class="anat-panel" id="anatpanel" aria-live="polite"></div></div>
+  <div class="prose" style="margin-top:18px"><p>Lo que más me sirvió al leerlo es que el apartado de normatividad conecta cada paso con su artículo, y el alcance dice exactamente quién participa. Quien entiende un proceso ya sabe leer los 121.</p></div>
+</section>
+
+<section id="despacho" class="reveal">
+  <div class="sh"><span class="k">Desarrollo · 4</span><h2>Recorre el despacho de los squishies</h2><p>Avanza paso a paso. En el paso 7 elige qué resultado da el semáforo.</p></div>
+  <div class="card pad">
+    <div class="stepper" id="stepper"><div class="track"><i id="track"></i></div></div>
+    <div class="stage"><div class="main" id="smain" aria-live="polite"></div><div class="meta" id="smeta"></div></div>
+  </div>
+  <div class="card pad" style="margin-top:16px">
+    <div class="calc">
+      <div><div class="clase"><b class="t">Visto en clase</b><p>En el ejercicio en equipo calculamos lo que se paga antes del semáforo. La fracción 9503.00.93 paga 30 % de IGI desde la reforma del DOF del 29 de diciembre de 2025; el DTA es de 8 al millar y el IVA, 16 %.</p></div>
+        <div style="margin-top:14px"><label for="va">Valor en aduana (mueve la barra)</label><input id="va" type="range" min="20000" max="500000" step="5000" value="100000"><div class="val" id="vaout">$100,000</div></div></div>
+      <div class="rows"><div><span>IGI · 30 %</span><b id="r1"></b></div><div><span>DTA · 8 al millar</span><b id="r2"></b></div><div><span>IVA · 16 % de (valor + IGI + DTA)</span><b id="r3"></b></div><div class="tot"><span>Total antes de modular</span><b id="r4"></b></div></div>
     </div>
-    <p>Por eso el MOA no puede crear obligaciones ni sanciones que la ley no prevea. Su función es ejecutar la ley de manera uniforme, y cada proceso lo dice expresamente en su apartado de normatividad.</p>
-  </section>
+  </div>
+  <div class="prose" style="margin-top:18px">
+    <p>Este proceso me ayudó a entender la frase del pizarrón. La ley solo dice que hay un mecanismo de selección automatizado <span class="cite">(LA, 1995, art. 43)</span>; el manual explica qué revisa el operador antes de activarlo y qué hace con cada uno de los tres resultados <span class="cite">(ANAM, 2022, pp. 278–283)</span>.</p>
+    <div class="clase"><b class="t">Visto en clase</b><p>El profe contó que, en el ejercicio de los dulces, algunos preferían pagar la multa antes que cumplir la NOM-051 de etiquetado. No es tan simple: si en el reconocimiento aparece mercancía sin la NOM, la aduana puede embargarla junto con el vehículo e iniciar el PAMA, con 10 días para ofrecer pruebas <span class="cite">(LA, 1995, arts. 151 y 153)</span>.</p></div>
+  </div>
+</section>
 
-  <section id="estructura" class="essay">
-    <div class="sec-head"><span class="badge b4">2</span><div><h2>Concepto, finalidad y estructura</h2><p class="kicker">Desarrollo · Qué es el MOA y cómo está armado</p></div></div>
+<section id="pedimento" class="reveal">
+  <div class="sh"><span class="k">Desarrollo · 5</span><h2>El pedimento real que revisamos</h2><p>Importación definitiva de cuatro partidas de pintura de China por Manzanillo, marzo de 2024. Toca cada dato.</p></div>
+  <div class="card pad"><div class="ped" id="ped"></div><div class="pexp" id="pexp" aria-live="polite">Toca un dato para ver qué significa.</div></div>
+  <div class="prose" style="margin-top:18px"><p>Sus 48 elementos siguen el orden del formato oficial del SAT <span class="cite">(Servicio de Administración Tributaria [SAT], 2026a)</span>, y sus claves corresponden al instructivo de llenado <span class="cite">(SAT, 2026b)</span>. Ver el pedimento me confirmó que el manual sí se cumple: trae la certificación bancaria del pago, que es justo lo que el operador de módulos revisa antes de activar el semáforo <span class="cite">(ANAM, 2022, p. 282)</span>.</p></div>
+</section>
 
-    <h3 class="h3">2.1 Concepto</h3>
-    <p>El Manual de Operación Aduanera es el documento que publica la ANAM para describir, paso a paso, los procesos de la operación aduanera <span class="cite">(ANAM, 2022)</span>. Lo que más me sirvió al leerlo es que cada proceso dice quién hace qué, en qué orden y con qué artículo.</p>
-    <h3 class="h3">2.2 Finalidad</h3>
-    <div class="fin"><div><b>1</b>Que todas las aduanas del país operen igual.</div><div><b>2</b>Dar certeza al usuario sobre lo que pasará con su mercancía.</div><div><b>3</b>Reducir la discrecionalidad del personal de la aduana.</div><div><b>4</b>Que cada actor sepa exactamente qué le toca.</div></div>
-    <h3 class="h3">2.3 Las cinco partes del manual</h3>
-    <p>El MOA tiene 535 páginas y se organiza en cinco partes: actuaciones previas al despacho; despacho aduanero, dividido por tipo de aduana (fronteriza, interior y marítima); inspección, control y gestión de usuarios externos; actos y procedimientos legales; y una compilación de beneficios que se otorgan en la operación <span class="cite">(ANAM, 2022, pp. 1–5)</span>.</p>
-    <div class="viz"><svg viewBox="0 0 760 290" role="img" aria-label="Procesos por parte del MOA: la parte 2, despacho aduanero, concentra 75 de 121">
-      <text x="24" y="28" font-size="15" font-weight="700" fill="var(--ink-strong)">La parte 2 concentra 75 de los 121 procesos del índice</text>
-      <g font-size="11.5" fill="var(--muted)"><rect x="300" y="38" width="12" height="12" rx="2" fill="var(--lilac)"/><text x="318" y="48">Aduana fronteriza o general</text><rect x="480" y="38" width="12" height="12" rx="2" fill="var(--pink)"/><text x="498" y="48">Aduana interior</text><rect x="610" y="38" width="12" height="12" rx="2" fill="var(--mint)"/><text x="628" y="48">Aduana marítima</text></g>
-      <text x="24" y="75" font-size="13" font-weight="600" fill="var(--ink-strong)">1. Actuaciones previas al despacho</text><rect x="300" y="59" width="41.2" height="22" rx="4" fill="var(--lilac)" fill-opacity="0.85"/><text x="320.6" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">8</text><text x="351.2" y="75" font-size="13" font-weight="700" fill="var(--ink-strong)">8</text><text x="24" y="119" font-size="13" font-weight="600" fill="var(--ink-strong)">2. Despacho aduanero</text><rect x="300" y="103" width="170.8" height="22" rx="4" fill="var(--lilac)" fill-opacity="0.85"/><text x="385.4" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">32</text><rect x="472.8" y="103" width="192.4" height="22" rx="4" fill="var(--pink)" fill-opacity="0.85"/><text x="569.0" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">36</text><rect x="667.2" y="103" width="35.800000000000004" height="22" rx="4" fill="var(--mint)" fill-opacity="0.85"/><text x="685.1" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">7</text><text x="713.0" y="119" font-size="13" font-weight="700" fill="var(--ink-strong)">75</text><text x="24" y="163" font-size="13" font-weight="600" fill="var(--ink-strong)">3. Inspección, control y usuarios externos</text><rect x="300" y="147" width="46.6" height="22" rx="4" fill="var(--lilac)" fill-opacity="0.85"/><text x="323.3" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">9</text><rect x="348.6" y="147" width="41.2" height="22" rx="4" fill="var(--pink)" fill-opacity="0.85"/><text x="369.20000000000005" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">8</text><rect x="391.8" y="147" width="52.0" height="22" rx="4" fill="var(--mint)" fill-opacity="0.85"/><text x="417.8" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">10</text><text x="453.8" y="163" font-size="13" font-weight="700" fill="var(--ink-strong)">27</text><text x="24" y="207" font-size="13" font-weight="600" fill="var(--ink-strong)">4. Actos y procedimientos legales</text><rect x="300" y="191" width="57.400000000000006" height="22" rx="4" fill="var(--lilac)" fill-opacity="0.85"/><text x="328.7" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bg)">11</text><text x="367.4" y="207" font-size="13" font-weight="700" fill="var(--ink-strong)">11</text><text x="24" y="251" font-size="13" font-weight="600" fill="var(--ink-strong)">5. Compilación de beneficios</text><text x="300" y="251" font-size="12" fill="var(--muted)">Compilación, sin procesos listados</text>
-    </svg><p class="cap">Procesos y subprocesos que enumera el índice del MOA, páginas 1 a 5 <span class="cite">(ANAM, 2022)</span>.</p></div>
-    <p>Al contar los procesos del índice me llamó la atención que casi dos de cada tres son de despacho, y que la parte 3 está llena de revisiones con rayos X y gamma. En la parte 1 está la consulta sobre clasificación arancelaria, que habría sido útil en nuestro caso, y en la parte 4 están el PAMA, el delito de contrabando y la puesta a disposición ante el Ministerio Público.</p>
-    <div class="clase"><b class="t">Visto en clase</b><p>En el pizarrón anotamos los procedimientos que más se usan: modulación con el semáforo, reconocimiento aduanero, revisión con rayos X y gamma, despacho de pasajeros, consultas de clasificación, muestreo de mercancías y PAMA. Todos aparecen en el índice del manual.</p></div>
-    <h3 class="h3">2.4 Un formato común para todos los procesos</h3>
-    <ol class="fmt">
-      <li><b>I</b><span>Objetivo</span><small>Para qué existe el proceso</small></li>
-      <li><b>II</b><span>Alcance</span><small>A quién aplica y qué actores intervienen</small></li>
-      <li><b>III</b><span>Normatividad</span><small>Artículos y reglas que lo fundamentan</small></li>
-      <li><b>IV</b><span>Glosario</span><small>Los términos técnicos del proceso</small></li>
-      <li><b>V</b><span>Diagrama de flujo</span><small>La secuencia dibujada</small></li>
-      <li><b>VI</b><span>Detalle del proceso</span><small>Cada paso escrito, con su responsable</small></li>
-    </ol>
-    <p>Este formato es la mayor fortaleza didáctica del manual. Quien aprende un proceso ya sabe leer todos los demás, y el apartado de normatividad conecta cada paso con su artículo de la ley.</p>
-  </section>
+<section id="actores" class="reveal">
+  <div class="sh"><span class="k">Desarrollo · 6</span><h2>Quién hace qué</h2><p>Cada proceso nombra a sus actores en el alcance. Toca uno.</p></div>
+  <div class="card pad"><div class="actors" id="actors"></div><div class="legend"><span class="a">Aduana</span><span class="p">Sector privado</span><span class="o">Otra autoridad</span></div><div class="adet" id="adet" aria-live="polite"></div></div>
+  <div class="prose" style="margin-top:18px">
+    <p>La mayoría de las obligaciones legales recaen en el sector privado, pero quien decide si la mercancía sale es la aduana. El agente aduanal responde por la veracidad y exactitud de lo que declara <span class="cite">(LA, 1995, art. 54)</span> y puede ser suspendido hasta por 90 días o perder la patente <span class="cite">(LA, 1995, arts. 164 y 165)</span>, así que es quien más necesita conocer el MOA.</p>
+    <div class="clase"><b class="t">Visto en clase</b><p>En la clase de infracciones el profe insistió en guardar copia de todo, mejor en digital, «porque el papel se borra». Coincide con la ley: el agente y el importador deben formar un expediente electrónico de cada pedimento <span class="cite">(LA, 1995, arts. 59 y 162)</span>.</p></div>
+  </div>
+</section>
 
-  <section id="despacho" class="essay">
-    <div class="sec-head"><span class="badge b1">3</span><div><h2>Los procesos del MOA en una importación marítima</h2><p class="kicker">Desarrollo · El caso de los squishies y el pedimento real</p></div></div>
+<section id="analisis" class="reveal">
+  <div class="sh"><span class="k">Desarrollo · 7</span><h2>Lo bueno, lo que falta y lo que propongo</h2></div>
+  <div class="ap">
+    <div><h3>Lo que aporta</h3><ul><li><b>Uniformidad:</b> el mismo proceso en todas las aduanas.</li><li><b>Certeza:</b> es público; el importador sabe cómo actuará la autoridad.</li><li><b>Orden:</b> seis apartados que llevan de la ley al paso concreto.</li></ul></div>
+    <div class="lim"><h3>Sus límites</h3><ul><li><b>Es de 2022</b> y la ley ya cambió.</li><li><b>Es administrativo:</b> si choca con la ley, gana la ley.</li><li><b>Es largo:</b> 535 páginas pensadas para el personal de la aduana.</li></ul></div>
+    <div class="pro"><h3>Lo que propongo</h3><ul><li>Actualizar por partes, empezando por los procesos que tocan las reformas.</li><li>Una versión digital con cada artículo enlazado al texto vigente.</li><li>Guías cortas para importadores por tipo de operación.</li></ul></div>
+  </div>
+  <div class="card pad" style="margin-top:16px">
+    <div class="tl" id="tl"></div>
+    <div class="tldet" id="tldet" aria-live="polite"></div>
+  </div>
+  <div class="prose" style="margin-top:18px"><p>La reforma del 19 de noviembre de 2025 creó la agencia aduanal, una persona moral autorizada para despachar por cuenta ajena <span class="cite">(LA, 1995, art. 167-D)</span>, y la ANAM ya hace pruebas piloto desde el 19 de mayo de 2026 <span class="cite">(ANAM, 2026)</span>. El decreto del 23 de octubre de 2026 agrega el embargo por subvaluación a partir del 1 de enero de 2027 <span class="cite">(LA, 1995, art. 151, fracc. VII)</span>. Un manual de 2022 no puede describir procesos que la ley creó después; en esos casos hay que ir directo a la ley y se pierde parte de la uniformidad que el manual busca dar.</p></div>
+</section>
 
-    <h3 class="h3">3.1 El caso de estudio</h3>
-    <p>Una empresa mexicana quiere importar «squishies», juguetes antiestrés de espuma de poliuretano, desde China por la aduana de Manzanillo. Su fracción arancelaria es la 9503.00.93, que paga 30 % de impuesto general de importación desde la reforma publicada en el DOF el 29 de diciembre de 2025 <span class="cite">(Ley de los Impuestos Generales de Importación y de Exportación [LIGIE], 2022)</span>. Además debe cumplir la NOM-015-SCFI-2007 de etiquetado de juguetes y la NOM-252-SSA1-2011 sobre metales pesados.</p>
-    <h3 class="h3">3.2 Antes del despacho: la consulta de clasificación</h3>
-    <p>La parte 1 del MOA ya sirve antes de comprar. Si hay duda sobre la fracción, por ejemplo si el squishy es un juguete «relleno» como un peluche o de espuma sólida, la empresa puede consultar a la autoridad <span class="cite">(LA, 1995, art. 47)</span>. En el MOA, el alcance de ese proceso nombra al agente aduanal, al administrador de la aduana, al verificador y al área legal <span class="cite">(ANAM, 2022)</span>.</p>
-    <h3 class="h3">3.3 El despacho paso a paso</h3>
-    <div class="viz"><svg viewBox="0 0 760 520" role="img" aria-label="Flujo del despacho de importación en aduana marítima con los tres resultados del mecanismo de selección automatizado">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
-  <text x="24" y="28" font-size="15" font-weight="700" fill="var(--ink-strong)">El semáforo llega después de pagar y tiene tres salidas posibles</text>
-  <rect x="24" y="52" width="160" height="54" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><text x="104.0" y="76.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Arribo y depósito</text><text x="104.0" y="93.0" text-anchor="middle" font-size="11" fill="var(--muted)">LA art. 23</text>
-  <rect x="208" y="52" width="160" height="54" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><text x="288.0" y="76.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Previo y clasificación</text><text x="288.0" y="93.0" text-anchor="middle" font-size="11" fill="var(--muted)">agente aduanal</text>
-  <rect x="392" y="52" width="160" height="54" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><text x="472.0" y="76.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">COVE y valor</text><text x="472.0" y="93.0" text-anchor="middle" font-size="11" fill="var(--muted)">Ventanilla Única</text>
-  <rect x="576" y="52" width="160" height="54" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><text x="656.0" y="76.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Pedimento A1</text><text x="656.0" y="93.0" text-anchor="middle" font-size="11" fill="var(--muted)">firma y validación, art. 36</text>
-  <path d="M184 79H206" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/><path d="M368 79H390" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/><path d="M552 79H574" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <path d="M656 106V136H560" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <rect x="400" y="132" width="160" height="54" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><text x="480.0" y="156.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Pago</text><text x="480.0" y="173.0" text-anchor="middle" font-size="11" fill="var(--muted)">IGI, DTA e IVA · art. 83</text>
-  <path d="M400 159H330" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <rect x="24" y="132" width="304" height="54" rx="10" fill="var(--lilac-soft)" stroke="var(--lilac)" stroke-width="1.4"/><text x="176.0" y="156.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Revisiones previas en el módulo</text><text x="176.0" y="173.0" text-anchor="middle" font-size="11" fill="var(--muted)">imagen de rayos gamma, alertas de riesgo, radiación</text>
-  <path d="M176 186V222" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <polygon points="176,226 296,262 176,298 56,262" fill="var(--lemon-soft)" stroke="var(--lemon)" stroke-width="1.6"/>
-  <text x="176" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-strong)">Mecanismo de selección</text>
-  <text x="176" y="275" text-anchor="middle" font-size="11" fill="var(--muted)">automatizado · art. 43</text>
-  <path d="M296 262H330V350" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/><path d="M176 298V350" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/><path d="M56 262H40V350" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <rect x="24" y="354" width="120" height="64" rx="10" fill="var(--mint-soft)" stroke="var(--mint)" stroke-width="1.4"/><text x="84.0" y="383.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Desaduanamiento</text><text x="84.0" y="400.0" text-anchor="middle" font-size="11" fill="var(--muted)">libre</text>
-  <rect x="160" y="354" width="120" height="64" rx="10" fill="var(--lilac-soft)" stroke="var(--lilac)" stroke-width="1.4"/><text x="220.0" y="383.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Revisión</text><text x="220.0" y="400.0" text-anchor="middle" font-size="11" fill="var(--muted)">no intrusiva (RNI)</text>
-  <rect x="296" y="354" width="120" height="64" rx="10" fill="var(--pink-soft)" stroke="var(--pink)" stroke-width="1.4"/><text x="356.0" y="383.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Reconocimiento</text><text x="356.0" y="400.0" text-anchor="middle" font-size="11" fill="var(--muted)">aduanero</text>
-  <path d="M416 386H494" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <text x="455" y="376" text-anchor="middle" font-size="11" fill="var(--muted)">irregularidad</text>
-  <rect x="498" y="354" width="238" height="64" rx="10" fill="var(--pink-soft)" stroke="var(--bad)" stroke-width="1.4"/><text x="617.0" y="383.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Acta, embargo y PAMA</text><text x="617.0" y="400.0" text-anchor="middle" font-size="11" fill="var(--muted)">10 días para pruebas · arts. 46, 151, 153</text>
-  <path d="M84 418V462H560" marker-end="url(#ar)" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <path d="M220 418V462" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <path d="M356 418V462" stroke="var(--muted)" stroke-width="1.4" fill="none"/>
-  <rect x="564" y="436" width="172" height="54" rx="10" fill="none" stroke="var(--line)" stroke-width="1.4"/><text x="650.0" y="460.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink-strong)">Salida y expediente</text><text x="650.0" y="477.0" text-anchor="middle" font-size="11" fill="var(--muted)">art. 59</text>
-  <text x="300" y="484" text-anchor="middle" font-size="11" fill="var(--muted)">sin irregularidad, la mercancía sale</text>
-</svg><p class="cap">Elaborado con la Ley Aduanera y el proceso «Modulación de documento aduanero de importación en aduana marítima» del MOA <span class="cite">(ANAM, 2022, pp. 278–283)</span>.</p></div>
-    <div class="clase"><b class="t">Visto en clase</b><p>En el ejercicio en equipo calculamos lo que se paga antes del semáforo con un valor en aduana de ejemplo de $100,000. La fracción 9503.00.93 paga 30 % de IGI y el DTA es de 8 al millar.</p>
-      <div class="money"><div><b>$30,000</b><span>IGI (30 %)</span></div><div><b>$800</b><span>DTA (8 al millar)</span></div><div><b>$20,928</b><span>IVA: 16 % de 130,800</span></div><div class="t"><b>$51,728</b><span>Total antes de modular</span></div></div></div>
-    <h3 class="h3">3.4 La modulación según el manual</h3>
-    <div class="detail">
-      <h3>Proceso: Modulación de documento aduanero de importación en aduana marítima</h3>
-      <dl>
-        <dt>Objetivo</dt><dd>Establecer los pasos para que la documentación que ampara la mercancía se procese por el mecanismo de selección automatizado en una aduana marítima.</dd>
-        <dt>Alcance</dt><dd>Operador de módulos, supervisor de módulos, operador de transporte y agente aduanal.</dd>
-        <dt>Normatividad</dt><dd>Entre otros, los arts. 35, 36, 36-A, 43, 46, 54 y 83 de la Ley Aduanera, el Reglamento de la Ley Aduanera y las Reglas Generales de Comercio Exterior.</dd>
-        <dt>Detalle</dt><dd>El analista coteja la imagen de rayos gamma con lo declarado; el operador revisa código de barras, certificación bancaria y firma; se verifican alertas de riesgo y radiación; se activa el mecanismo: desaduanamiento libre, revisión no intrusiva o reconocimiento.</dd>
-      </dl>
-      <p class="hint">Fuente: MOA, páginas 278 a 283 <span class="cite">(ANAM, 2022)</span>.</p>
-    </div>
-    <p>Este proceso me ayudó a entender la frase del pizarrón. La ley solo dice que hay un mecanismo de selección automatizado; el manual explica qué revisa el operador antes de activarlo y qué hace con cada uno de los tres resultados posibles.</p>
-    <h3 class="h3">3.5 Cuando algo sale mal</h3>
-    <p>En la clase de infracciones el profe contó que, en el ejercicio de los dulces, algunos preferían pagar la multa antes que cumplir la NOM-051 de etiquetado. Eso no es tan simple: si en el reconocimiento aparece mercancía que no cumple la NOM, entra la parte 4 del manual. La aduana puede embargar precautoriamente la mercancía y el medio de transporte <span class="cite">(LA, 1995, art. 151)</span> e iniciar el PAMA, en el que el interesado tiene 10 días para ofrecer pruebas y alegatos <span class="cite">(LA, 1995, art. 153)</span>.</p>
-    <h3 class="h3">3.6 El pedimento real</h3>
-    <p>En clase revisamos un pedimento real de importación definitiva por Manzanillo, el 24 16 1742 4000835: cuatro partidas de pintura de China, fracción 3209.90.99, con la NOM-003-SSA1-2006 en cada partida. La mercancía entró el 6 de marzo de 2024 y se pagó el 8 de marzo, con un tipo de cambio de 16.98280 y el código de aceptación Z71QN6HR.</p>
-    <div class="money"><div><b>$4,691</b><span>DTA, 8 al millar de $586,384</span></div><div><b>$94,572</b><span>IVA de las cuatro partidas</span></div><div><b>$336</b><span>Prevalidación $290 + su IVA $46</span></div><div class="t"><b>$99,599</b><span>Total pagado el 08/03/2024</span></div></div>
-    <p>Sus 48 elementos siguen el orden del formato oficial del SAT <span class="cite">(Servicio de Administración Tributaria [SAT], 2026a)</span>, y sus claves corresponden al instructivo de llenado: A1 para importación definitiva, 160 para Manzanillo y 1 para transporte marítimo <span class="cite">(SAT, 2026b)</span>. Ver el pedimento real me confirmó que lo que describe el manual sí pasa: trae la certificación bancaria del pago, que el manual pide revisar en el módulo antes de activar el semáforo <span class="cite">(ANAM, 2022, p. 282)</span>.</p>
-  </section>
+<section id="conclusion" class="reveal">
+  <div class="sh"><span class="k">Conclusión</span><h2>Cierre y mi postura</h2></div>
+  <div class="concl">
+    <div><b>El manual hace operable la ley</b>La ley fija el despacho, el pago antes del semáforo y el reconocimiento; el manual convierte esas reglas en pasos con un responsable para cada uno.</div>
+    <div><b>Los seis apartados ayudan mucho</b>La normatividad permite rastrear cada paso hasta su artículo, y el alcance le dice a cada actor qué le toca.</div>
+    <div><b>Lo comprobé con el pedimento real</b>Trae la certificación del pago del 8 de marzo de 2024, que es lo que el operador revisa antes de activar el semáforo.</div>
+    <div><b>Pero ya quedó atrás</b>No recoge la agencia aduanal ni el embargo por subvaluación, y la propia ANAM reconoce que está en actualización.</div>
+  </div>
+  <div class="opinion"><b>Mi opinión</b><p>Creo que el MOA debería actualizarse cada vez que cambia la ley y no esperar años para sacar una versión nueva. Si la reforma de 2025 ya creó la agencia aduanal y la ANAM ya hace pruebas piloto, el manual debería decir cómo se opera. Así se cumpliría lo que anotamos en el pizarrón como su finalidad: que todas las aduanas trabajen igual y que el importador sepa qué esperar.</p></div>
+</section>
 
-  <section id="actores" class="essay">
-    <div class="sec-head"><span class="badge b2">4</span><div><h2>Los actores del despacho</h2><p class="kicker">Desarrollo · Quién hace qué</p></div></div>
+<section id="evidencia" class="reveal">
+  <div class="sh"><span class="k">Evidencia</span><h2>Capturas oficiales</h2><p>Toca una imagen para verla completa.</p></div>
+  <div class="evs"><figure data-src="https://www.anam.gob.mx/moa/"><img src="evidencia/anam-moa.jpg" alt="Captura oficial: Portal de la ANAM. Fundamento del MOA y aviso de que está en actualización." loading="lazy"><figcaption><b>Portal de la ANAM</b>Fundamento del MOA y aviso de que está en actualización.</figcaption></figure><figure data-src="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=1"><img src="evidencia/moa-estructura.jpg" alt="Captura oficial: MOA, página 1. Las cinco partes del manual." loading="lazy"><figcaption><b>MOA, página 1</b>Las cinco partes del manual.</figcaption></figure><figure data-src="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf"><img src="evidencia/moa-formato.jpg" alt="Captura oficial: MOA, formato de un proceso. Consultas sobre clasificación arancelaria: objetivo, alcance y actores." loading="lazy"><figcaption><b>MOA, formato de un proceso</b>Consultas sobre clasificación arancelaria: objetivo, alcance y actores.</figcaption></figure><figure data-src="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=278"><img src="evidencia/moa-p278.jpg" alt="Captura oficial: MOA, página 278. Modulación en aduana marítima: objetivo, alcance y normatividad." loading="lazy"><figcaption><b>MOA, página 278</b>Modulación en aduana marítima: objetivo, alcance y normatividad.</figcaption></figure><figure data-src="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=283"><img src="evidencia/moa-p283.jpg" alt="Captura oficial: MOA, página 283. Los tres resultados del mecanismo de selección." loading="lazy"><figcaption><b>MOA, página 283</b>Los tres resultados del mecanismo de selección.</figcaption></figure></div>
+</section>
 
-    <p>Una de las aportaciones más claras del MOA es que cada proceso nombra a sus actores en el apartado de alcance. Agrupados como los vimos en clase, son de tres tipos.</p>
-    <div class="tw"><table><thead><tr><th>Actor</th><th>Grupo</th><th>Qué hace</th><th>Fundamento</th></tr></thead><tbody><tr><td><b>Administrador de la aduana</b></td><td><span class="grp a">Aduana</span></td><td>Dirige la operación y resuelve los casos que el proceso le asigna</td><td class="mono" style="font-size:.85rem">MOA, alcance de cada proceso</td></tr><tr><td><b>Operador y supervisor de módulos</b></td><td><span class="grp a">Aduana</span></td><td>Operan el mecanismo de selección automatizado</td><td class="mono" style="font-size:.85rem">LA art. 43; MOA p. 278</td></tr><tr><td><b>Analista de rayos gamma</b></td><td><span class="grp a">Aduana</span></td><td>Coteja la imagen del contenedor con lo declarado</td><td class="mono" style="font-size:.85rem">MOA pp. 281–282</td></tr><tr><td><b>Verificador</b></td><td><span class="grp a">Aduana</span></td><td>Hace el reconocimiento aduanero</td><td class="mono" style="font-size:.85rem">LA arts. 43 y 46</td></tr><tr><td><b>Área legal</b></td><td><span class="grp a">Aduana</span></td><td>Levanta actas y lleva el PAMA</td><td class="mono" style="font-size:.85rem">LA arts. 150–153</td></tr><tr><td><b>Agente o agencia aduanal</b></td><td><span class="grp p">Privado</span></td><td>Promueve el despacho y responde por lo que declara</td><td class="mono" style="font-size:.85rem">LA arts. 40 y 54</td></tr><tr><td><b>Importador</b></td><td><span class="grp p">Privado</span></td><td>Paga contribuciones; padrón y expediente</td><td class="mono" style="font-size:.85rem">LA art. 59</td></tr><tr><td><b>Operador de transporte</b></td><td><span class="grp p">Privado</span></td><td>Lleva la mercancía al módulo y entrega los documentos</td><td class="mono" style="font-size:.85rem">MOA p. 281</td></tr><tr><td><b>Banco</b></td><td><span class="grp p">Privado</span></td><td>Recibe el pago de las contribuciones</td><td class="mono" style="font-size:.85rem">LA art. 83</td></tr><tr><td><b>Ministerio Público</b></td><td><span class="grp o">Otra autoridad</span></td><td>Recibe los casos que pueden ser delito</td><td class="mono" style="font-size:.85rem">MOA, parte 4</td></tr></tbody></table></div>
-    <p>La mayoría de las responsabilidades legales recaen en el sector privado, pero quien decide si la mercancía sale es la aduana. El manual sirve de puente: cada parte puede leer el mismo proceso y saber qué espera la otra.</p>
-    <div class="clase"><b class="t">Visto en clase</b><p>En la clase de infracciones el profe insistió en guardar copia de todo, mejor en digital, «porque el papel se borra». Eso coincide con la ley: el agente y el importador deben formar un expediente electrónico de cada pedimento <span class="cite">(LA, 1995, arts. 59 y 162)</span>.</p></div>
-    <p>El agente aduanal merece una mención especial. La ley lo hace responsable de la veracidad y exactitud de los datos que declara <span class="cite">(LA, 1995, art. 54)</span>, y si comete ciertas faltas puede ser suspendido hasta por 90 días o perder su patente <span class="cite">(LA, 1995, arts. 164 y 165)</span>. Por eso es el actor que más necesita conocer el MOA.</p>
-  </section>
+<section id="referencias" class="reveal refs">
+  <div class="sh"><span class="k">Referencias</span><h2>Fuentes (APA 7)</h2></div>
+  <p>Agencia Nacional de Aduanas de México. (2022). <i>Manual de Operación Aduanera</i> [versión de mayo de 2022]. Recuperado el 9 de diciembre de 2026, de <a href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf" target="_blank" rel="noopener">https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf</a></p><p>Agencia Nacional de Aduanas de México. (2026, 19 de mayo). <i>Implementación de la figura Agencia Aduanal en el sistema aduanero</i> (Boletín 02/2026). Recuperado el 2 de diciembre de 2026, de <a href="https://www.anam.gob.mx/boletin_informativo_02_2026/" target="_blank" rel="noopener">https://www.anam.gob.mx/boletin_informativo_02_2026/</a></p><p>Agencia Nacional de Aduanas de México. (s. f.). <i>MOA</i>. Recuperado el 9 de diciembre de 2026, de <a href="https://www.anam.gob.mx/moa/" target="_blank" rel="noopener">https://www.anam.gob.mx/moa/</a></p><p>Congreso de la Unión. (1995). <i>Ley Aduanera</i> [última reforma publicada en el DOF el 23 de octubre de 2026]. Cámara de Diputados del H. Congreso de la Unión. Recuperado el 6 de diciembre de 2026, de <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf" target="_blank" rel="noopener">https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf</a></p><p>Congreso de la Unión. (2022). <i>Ley de los Impuestos Generales de Importación y de Exportación</i> [texto vigente]. Cámara de Diputados del H. Congreso de la Unión. Recuperado el 25 de noviembre de 2026, de <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf" target="_blank" rel="noopener">https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf</a></p><p>Servicio de Administración Tributaria. (2026a). <i>Anexo 1 de las Reglas Generales de Comercio Exterior para 2026</i>. Recuperado el 25 de noviembre de 2026, de <a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf" target="_blank" rel="noopener">https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf</a></p><p>Servicio de Administración Tributaria. (2026b). <i>Anexo 22 de las Reglas Generales de Comercio Exterior para 2026</i>. Recuperado el 25 de noviembre de 2026, de <a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo22delasRGCEpara2026.pdf" target="_blank" rel="noopener">https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo22delasRGCEpara2026.pdf</a></p>
+</section>
+</main>
+<footer class="wrap">Ensayo de Derecho Aduanero · UVM · David Callejas Munera · 9 de diciembre de 2026. Los nombres de empresa del caso squishies son de ejemplo.</footer>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada"><figure><img id="lbimg" alt=""><div class="bar"><span id="lbcap"></span><span style="display:flex;gap:8px"><a id="lbsrc" target="_blank" rel="noopener">Abrir la fuente ↗</a><button type="button" id="lbx">Cerrar</button></span></div></figure></div>
 
-  <section id="analisis" class="essay">
-    <div class="sec-head"><span class="badge b3">5</span><div><h2>Análisis crítico</h2><p class="kicker">Desarrollo · Aportes, límites y propuestas</p></div></div>
 
-    <div class="ap">
-      <div class="good"><h3>Lo que aporta</h3><ul><li><b>Uniformidad:</b> el mismo proceso, con los mismos pasos, en todas las aduanas.</li><li><b>Certeza:</b> como es público, el importador sabe cómo actuará la autoridad.</li><li><b>Formato didáctico:</b> seis apartados que llevan de la ley al paso concreto.</li></ul></div>
-      <div class="bad"><h3>Sus límites</h3><ul><li><b>El tiempo:</b> la versión vigente es de mayo de 2022.</li><li><b>Su naturaleza:</b> es administrativo; si choca con la ley, prevalece la ley.</li><li><b>Su tamaño:</b> 535 páginas pensadas para el personal de la aduana.</li></ul></div>
-      <div class="idea"><h3>Propuestas</h3><ul><li>Actualizar por partes, empezando por los procesos que tocan las reformas.</li><li>Una versión digital con cada artículo enlazado al texto vigente.</li><li>Guías breves para importadores por tipo de operación.</li></ul></div>
-    </div>
-    <div class="viz tlw"><svg viewBox="0 0 760 170" role="img" aria-label="El MOA vigente es de 2022 y la ley cambió en 2025 y 2026">
-  <text x="24" y="26" font-size="15" font-weight="700" fill="var(--ink-strong)">El manual es de 2022; la ley siguió cambiando</text>
-  <line x1="40" y1="96" x2="720" y2="96" stroke="var(--line)" stroke-width="3"/><circle cx="40" cy="96" r="8" fill="var(--lilac)"/><text x="40" y="62" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--ink-strong)">21 dic 2021</text><text x="40" y="78" text-anchor="start" font-size="11" fill="var(--muted)">Reglamento Interior de la ANAM</text><circle cx="170" cy="96" r="8" fill="var(--lilac)"/><text x="170" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-strong)">Mayo 2022</text><text x="170" y="144" text-anchor="middle" font-size="11" fill="var(--muted)">Versión vigente del MOA</text><circle cx="330" cy="96" r="8" fill="var(--pink)"/><text x="330" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-strong)">19 nov 2025</text><text x="330" y="78" text-anchor="middle" font-size="11" fill="var(--muted)">Reforma: agencia aduanal</text><circle cx="470" cy="96" r="8" fill="var(--pink)"/><text x="470" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-strong)">19 may 2026</text><text x="470" y="144" text-anchor="middle" font-size="11" fill="var(--muted)">Piloto de la ANAM</text><circle cx="600" cy="96" r="8" fill="var(--pink)"/><text x="600" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink-strong)">23 oct 2026</text><text x="600" y="78" text-anchor="middle" font-size="11" fill="var(--muted)">Embargo por subvaluación</text><circle cx="720" cy="96" r="8" fill="var(--bad)"/><text x="720" y="128" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink-strong)">1 ene 2027</text><text x="720" y="144" text-anchor="end" font-size="11" fill="var(--muted)">Entra en vigor</text>
-</svg><p class="cap">Fechas tomadas del portal de la ANAM, del Boletín 02/2026 y de la Ley Aduanera vigente.</p></div>
-    <p>El límite más importante es el tiempo. La reforma publicada en el DOF el 19 de noviembre de 2025 incorporó la agencia aduanal, una persona moral autorizada para promover el despacho por cuenta ajena <span class="cite">(LA, 1995, art. 167-D)</span>, y la ANAM inició pruebas piloto para operarla en sus sistemas el 19 de mayo de 2026 <span class="cite">(ANAM, 2026)</span>. La misma reforma amplió el expediente electrónico del importador para incluir la documentación que acredite los recursos de la operación <span class="cite">(LA, 1995, art. 59, fracc. V)</span>.</p>
-    <p>Además, el decreto publicado el 23 de octubre de 2026 agrega el embargo precautorio cuando el valor declarado sea inferior al de mercancías idénticas o similares <span class="cite">(LA, 1995, art. 151, fracc. VII)</span>, y entra en vigor el 1 de enero de 2027. Un manual de 2022 no puede describir procesos que la ley creó después; en esos casos el agente y la aduana tienen que acudir directamente a la ley y a las reglas, y se pierde parte de la uniformidad que el manual busca dar.</p>
-  </section>
-
-  <section id="conclusiones" class="essay">
-    <div class="sec-head"><span class="badge b4">C</span><div><h2>Conclusiones</h2><p class="kicker">Cierre y mi postura</p></div></div>
-
-    <ol class="concl">
-      <li><b>El manual hace operable la ley</b>La ley fija el despacho, el pago antes del semáforo y el reconocimiento; el manual convierte esas reglas en pasos con un responsable para cada uno.</li>
-      <li><b>Su mejor acierto</b>Los seis apartados de cada proceso ayudan mucho: la normatividad permite rastrear cada paso hasta su artículo, y el alcance le dice a cada actor qué le toca.</li>
-      <li><b>Lo comprobé con el pedimento real</b>Con el caso de los squishies y el pedimento de las pinturas comprobé que el proceso sí se cumple: el pedimento real trae la certificación del pago del 8 de marzo de 2024, que es justo lo que el operador de módulos revisa antes de activar el semáforo.</li>
-      <li><b>Pero ya quedó atrás</b>Una versión de 2022 no recoge la agencia aduanal ni el embargo por subvaluación, y la propia ANAM reconoce que el manual está en actualización.</li>
-    </ol>
-    <div class="opinion"><b>Mi opinión.</b> Creo que el MOA debería actualizarse cada vez que cambia la ley y no esperar años para sacar una versión nueva. Si la reforma de 2025 ya creó la agencia aduanal y la ANAM ya está haciendo pruebas piloto, el manual debería decir cómo se opera. Así se cumpliría lo que anotamos en el pizarrón como su finalidad: que todas las aduanas trabajen igual y que el importador sepa qué esperar.</div>
-  </section>
-
-  <section id="defensa" class="essay">
-    <div class="sec-head"><span class="badge b1">?</span><div><h2>Defiéndelo en clase</h2><p class="kicker">Preguntas que te pueden hacer, con respuesta corta</p></div></div>
-<div class="scen"><details><summary><span class="tag2">1</span><span class="q">¿Qué diferencia hay entre la Ley Aduanera y el MOA?</span></summary><div class="ans"><p>La ley dice qué se debe hacer y obliga a todos; el MOA, que publica la ANAM, dice cómo se hace y quién lo hace dentro de la aduana. Si chocan, prevalece la ley.</p></div></details><details><summary><span class="tag2">2</span><span class="q">¿En qué se fundamenta el MOA?</span></summary><div class="ans"><p>En el artículo Octavo Transitorio del decreto publicado en el DOF el 21 de diciembre de 2021, que expidió el Reglamento Interior de la ANAM.</p></div></details><details><summary><span class="tag2">3</span><span class="q">¿Cuáles son las cinco partes del manual?</span></summary><div class="ans"><p>Actuaciones previas al despacho; despacho aduanero; inspección, control y gestión de usuarios externos; actos y procedimientos legales; y compilación de beneficios.</p></div></details><details><summary><span class="tag2">4</span><span class="q">¿Qué apartados tiene cada proceso?</span></summary><div class="ans"><p>Objetivo, alcance, normatividad, glosario, diagrama de flujo y detalle del proceso.</p></div></details><details><summary><span class="tag2">5</span><span class="q">¿Qué resultados puede dar el mecanismo de selección en aduana marítima?</span></summary><div class="ans"><p>Desaduanamiento libre, revisión no intrusiva o reconocimiento aduanero (MOA, pp. 281–283).</p></div></details><details><summary><span class="tag2">6</span><span class="q">¿Por qué dices que el MOA debe actualizarse?</span></summary><div class="ans"><p>Porque es de mayo de 2022 y la ley cambió en 2025 (agencia aduanal, expediente ampliado) y en 2026 (embargo por subvaluación desde el 1 de enero de 2027).</p></div></details></div>
-  </section>
-
-  <section id="evidencia" class="essay">
-    <div class="sec-head"><span class="badge b3">✓</span><div><h2>Evidencia oficial</h2><p class="kicker">Capturas del manual y del portal de la ANAM</p></div></div>
-<div class="evs"><figure class="ev"><a class="shot" href="https://www.anam.gob.mx/moa/" target="_blank" rel="noopener"><img src="evidencia/anam-moa.jpg" alt="Captura oficial: Portal de la ANAM sobre el MOA. Fundamento en el Octavo Transitorio del decreto del 21-12-2021; manual en actualización." loading="lazy"></a><figcaption><b>Portal de la ANAM sobre el MOA</b><span>Fundamento en el Octavo Transitorio del decreto del 21-12-2021; manual en actualización.</span><a class="src" href="https://www.anam.gob.mx/moa/" target="_blank" rel="noopener">Abrir la fuente ↗</a></figcaption></figure><figure class="ev"><a class="shot" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=1" target="_blank" rel="noopener"><img src="evidencia/moa-estructura.jpg" alt="Captura oficial: MOA, página 1. Las cinco partes del manual." loading="lazy"></a><figcaption><b>MOA, página 1</b><span>Las cinco partes del manual.</span><a class="src" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=1" target="_blank" rel="noopener">Abrir la fuente ↗</a></figcaption></figure><figure class="ev"><a class="shot" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf" target="_blank" rel="noopener"><img src="evidencia/moa-formato.jpg" alt="Captura oficial: MOA, formato de un proceso. Consultas sobre clasificación arancelaria: objetivo, alcance y actores." loading="lazy"></a><figcaption><b>MOA, formato de un proceso</b><span>Consultas sobre clasificación arancelaria: objetivo, alcance y actores.</span><a class="src" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf" target="_blank" rel="noopener">Abrir la fuente ↗</a></figcaption></figure><figure class="ev"><a class="shot" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=278" target="_blank" rel="noopener"><img src="evidencia/moa-p278.jpg" alt="Captura oficial: MOA, página 278. Modulación en aduana marítima: objetivo, alcance y normatividad." loading="lazy"></a><figcaption><b>MOA, página 278</b><span>Modulación en aduana marítima: objetivo, alcance y normatividad.</span><a class="src" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=278" target="_blank" rel="noopener">Abrir la fuente ↗</a></figcaption></figure><figure class="ev"><a class="shot" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=283" target="_blank" rel="noopener"><img src="evidencia/moa-p283.jpg" alt="Captura oficial: MOA, página 283. Los tres resultados del mecanismo de selección automatizado." loading="lazy"></a><figcaption><b>MOA, página 283</b><span>Los tres resultados del mecanismo de selección automatizado.</span><a class="src" href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf#page=283" target="_blank" rel="noopener">Abrir la fuente ↗</a></figcaption></figure></div>
-  </section>
-
-  <section id="referencias" class="essay">
-    <div class="sec-head"><span class="badge b2">R</span><div><h2>Referencias</h2><p class="kicker">APA 7</p></div></div>
-<div class="refs"><p>Agencia Nacional de Aduanas de México. (2022). <i>Manual de Operación Aduanera</i> [versión de mayo de 2022]. Recuperado el 9 de diciembre de 2026, de <a href="https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf" target="_blank" rel="noopener">https://www.anam.gob.mx/wp-content/uploads/2022/05/Manual-de-Operacion-Aduanera-MOA-may2022.pdf</a></p><p>Agencia Nacional de Aduanas de México. (2026, 19 de mayo). <i>Implementación de la figura Agencia Aduanal en el sistema aduanero</i> (Boletín 02/2026). Recuperado el 2 de diciembre de 2026, de <a href="https://www.anam.gob.mx/boletin_informativo_02_2026/" target="_blank" rel="noopener">https://www.anam.gob.mx/boletin_informativo_02_2026/</a></p><p>Agencia Nacional de Aduanas de México. (s. f.). <i>MOA</i>. Recuperado el 9 de diciembre de 2026, de <a href="https://www.anam.gob.mx/moa/" target="_blank" rel="noopener">https://www.anam.gob.mx/moa/</a></p><p>Congreso de la Unión. (1995). <i>Ley Aduanera</i> [última reforma publicada en el DOF el 23 de octubre de 2026]. Cámara de Diputados del H. Congreso de la Unión. Recuperado el 6 de diciembre de 2026, de <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf" target="_blank" rel="noopener">https://www.diputados.gob.mx/LeyesBiblio/pdf/LAdua.pdf</a></p><p>Congreso de la Unión. (2022). <i>Ley de los Impuestos Generales de Importación y de Exportación</i> [texto vigente]. Cámara de Diputados del H. Congreso de la Unión. Recuperado el 25 de noviembre de 2026, de <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf" target="_blank" rel="noopener">https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf</a></p><p>Servicio de Administración Tributaria. (2026a). <i>Anexo 1 de las Reglas Generales de Comercio Exterior para 2026</i>. Recuperado el 25 de noviembre de 2026, de <a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf" target="_blank" rel="noopener">https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo1delasRGCEpara2026.pdf</a></p><p>Servicio de Administración Tributaria. (2026b). <i>Anexo 22 de las Reglas Generales de Comercio Exterior para 2026</i>. Recuperado el 25 de noviembre de 2026, de <a href="https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo22delasRGCEpara2026.pdf" target="_blank" rel="noopener">https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rgce/anexos/Anexo22delasRGCEpara2026.pdf</a></p></div>
-  </section>
-
-  <footer><p>Ensayo de Derecho Aduanero · UVM · David Callejas Munera · 9 de diciembre de 2026. Los nombres de empresa del caso squishies son de ejemplo.</p></footer>
-</div>
-<button class="totop" id="totop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <script>
 (function(){
-  document.documentElement.classList.add('js');
-  var secs = Array.prototype.slice.call(document.querySelectorAll('.wrap>section'));
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Aparición al hacer scroll
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    secs.forEach(function(s){ io.observe(s); });
-  } else { secs.forEach(function(s){ s.classList.add('in'); }); }
-  setTimeout(function(){ secs.forEach(function(s){ s.classList.add('in'); }); }, 4000);
-  // Menú activo, barra de progreso y botón arriba
-  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
-  var nav = document.querySelector('nav.toc');
-  var prog = document.getElementById('prog');
-  var top = document.getElementById('totop');
-  var last = null;
-  function onScroll(){
-    var y = window.scrollY, H = document.documentElement.scrollHeight - innerHeight;
-    prog.style.width = (H > 0 ? Math.min(100, y / H * 100) : 0) + '%';
-    top.classList.toggle('show', y > 900);
-    var cur = null;
-    secs.forEach(function(s){ if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s.id; });
-    if (cur !== last) {
-      last = cur;
-      links.forEach(function(a){
-        var on = a.getAttribute('href') === '#' + cur;
-        a.classList.toggle('on', on);
-        if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth' });
-      });
-    }
-  }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  top.addEventListener('click', function(){ scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-  // Abrir desplegables cuando un enlace apunta adentro
-  function openFor(id){
-    var t = document.getElementById(id); if (!t) return null;
-    if (t.tagName === 'DETAILS') t.open = true;
-    for (var d = t.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
-    return t;
-  }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
-    var id = a.getAttribute('href').slice(1);
-    var t = openFor(id);
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (t.tagName !== 'DETAILS' && history.replaceState) history.replaceState(null, '', '#' + id); }
-  });
-  if (location.hash) { var t0 = openFor(location.hash.slice(1)); if (t0) setTimeout(function(){ t0.scrollIntoView(); }, 50); }
-  // Visor de imágenes
-  document.addEventListener('click', function(e){
-    var img = e.target.closest && e.target.closest('figure.ev a.shot img');
-    if (!img) return;
-    e.preventDefault();
-    var a = img.closest('a'), fig = img.closest('figure');
-    var cap = fig.querySelector('figcaption b');
-    var lb = document.createElement('div'); lb.className = 'viewer'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
-    var f = document.createElement('figure');
-    var big = document.createElement('img'); big.src = img.src; big.alt = img.alt;
-    var bar = document.createElement('div'); bar.className = 'viewer-bar';
-    var t = document.createElement('span'); t.textContent = cap ? cap.textContent : '';
-    var src = document.createElement('a'); src.href = a.href; src.target = '_blank'; src.rel = 'noopener'; src.textContent = 'Abrir la fuente ↗';
-    var close = document.createElement('button'); close.type = 'button'; close.textContent = 'Cerrar';
-    var right = document.createElement('span'); right.style.display = 'flex'; right.style.gap = '12px'; right.style.alignItems = 'center';
-    right.appendChild(src); right.appendChild(close);
-    bar.appendChild(t); bar.appendChild(right);
-    f.appendChild(big); f.appendChild(bar); lb.appendChild(f);
-    function shut(){ lb.remove(); document.removeEventListener('keydown', key); }
-    function key(ev){ if (ev.key === 'Escape') shut(); }
-    lb.addEventListener('click', function(ev){ if (ev.target === lb || ev.target === close) shut(); });
-    document.addEventListener('keydown', key);
-    document.body.appendChild(lb); close.focus();
-  });
+var D = {"parts": [{"n": "1", "name": "Actuaciones previas al despacho", "desc": "Lo que pasa antes de presentar la mercancía: consultas de clasificación, desistimientos y servicios extraordinarios.", "groups": [["General", ["Consultas sobre clasificación arancelaria", "Desistimiento de régimen aduanero de exportación de mercancía de procedencia nacional", "Desistimiento de régimen aduanero de importación de mercancía de procedencia extranjera", "Desistimiento de régimen de depósito fiscal", "Desistimiento por devolución de mercancía de empresas con programa IMMEX", "Junta técnica consultiva de clasificación arancelaria previa al despacho de mercancía", "Justificación de documento aduanero", "Servicios extraordinarios"]]]}, {"n": "2", "name": "Despacho aduanero", "desc": "El corazón del manual: modulación, reconocimiento, pasajeros, tránsitos y vía postal, separados por tipo de aduana.", "groups": [["Aduana fronteriza", ["Declaración voluntaria de pasajeros que arriban en vehículos ligeros en aduana fronteriza", "Despacho aduanero de pasajeros que arriban en autobús en aduana fronteriza", "Despacho aduanero de pasajeros que arriban en vehículos ligeros en aduana fronteriza", "Despacho aduanero de pasajeros que arriban vía peatonal en aduana fronteriza", "Despacho aduanero de pequeña importación y exportación en aduana fronteriza", "Despacho conjunto entre aduanas mexicana y americana a la importación (Opción 1)", "Despacho conjunto entre aduanas mexicana y americana a la importación (Opción 2)", "Exportación de ganado en pie en aduana fronteriza", "Exportación mediante manifiesto único de carga ferroviario en aduana fronteriza", "Importación de donaciones", "Importación de menaje de casa", "Importación de muestras y muestrarios", "Integración, registro y control de pedimentos en ferrocarril", "Internación de paquetería en aduana fronteriza", "Internación temporal de vehículos en aduana fronteriza", "Modulación de documento aduanero de exportación en aduana fronteriza", "Modulación de documento aduanero de importación aduana fronteriza", "Modulación de documento aduanero de tránsito a la exportación en aduana fronteriza", "Modulación de documento aduanero de tránsito a la importación por ferrocarril aduana fronteriza", "Modulación de documento aduanero de tránsito internacional de transmigrante", "Modulación de documento aduanero por ferrocarril en aduana fronteriza", "Modulación de documento aduanero virtual", "Módulo central en plataforma de importación en aduana fronteriza", "Operación de módulo de salida del recinto fiscal en aduana fronteriza", "Reconocimiento aduanero a la importación en aduana fronteriza", "Reconocimiento aduanero a la importación por ferrocarril en aduana fronteriza", "Reconocimiento aduanero de vehículo de carga transmigrante (Rojo)", "Reconocimiento aduanero de vehículo ligero de transmigrante (Rojo)", "Reexpedición de mercancías de franja o región fronteriza al interior del país", "Solventación de incidencia de módulo de transmigrante", "Solventación de incidencias en la modulación de documento aduanero de importación en aduana fronteriza", "Tránsito interno a la importación en aduana fronteriza"]], ["Aduana interior", ["Control de documento aduanero con reconocimiento aduanero", "Declaración de divisas por paquetería en aduana interior", "Declaración voluntaria en aeropuerto", "Depósito ante la aduana de equipaje en aeropuerto", "Despacho aduanero a la importación por vía postal", "Despacho aduanero de equipaje no acompañado en aeropuerto", "Despacho aduanero de pasajeros en aeropuerto", "Despacho aduanero de pasajeros en aeropuerto (sala de riesgo)", "Exportación con cuaderno ATA en aduana interior", "Importación con cuaderno ATA en aduana interior", "Importación con cuaderno ATA por pasajeros en aeropuerto", "Importación de mercancía por vía postal con agente aduanal", "Importación y exportación de carga en aeropuerto (Hand Carrier)", "Introducción de restos humanos en aduana interior", "Introducción de tejido humano en aeropuerto", "Introducción y extracción de valija diplomática en aeropuerto", "Modulación de documento aduanero a la exportación en la modalidad de despacho a domicilio en aduana interior", "Modulación de documento aduanero de arribo de tránsito a la importación por ferrocarril en aduana interior", "Modulación de documento aduanero de arribo de tránsito a la importación vía terrestre en aduana interior (Opción 1)", "Modulación de documento aduanero de arribo de tránsito a la importación vía terrestre en aduana interior (Opción 2)", "Modulación de documento aduanero de exportación en aduana interior", "Modulación de documento aduanero de importación en aduana interior", "Muestreo de mercancía en despacho aduanero terrestre en aduana interior", "Pago de contribuciones a la importación por vía postal", "Recepción de documentos y correspondencia en aduana interior (AGA 15)", "Reconocimiento aduanero a la exportación en aduana interior (Opción 2)", "Reconocimiento aduanero a la exportación en aduana interior (Opción 1)", "Reconocimiento aduanero a la exportación por ferrocarril en aduana interior", "Reconocimiento aduanero a la importación en aduana interior", "Reconocimiento aduanero a la importación via terrestre en aduana interior", "Registro de aparatos electrónicos o herramientas de trabajo en aeropuerto", "Solventación de incidencia grave de reconocimiento aduanero en aduana interior", "Solventación de incidencia simple de reconocimiento aduanero a la importación en aduana interior", "Subproceso Control de documento aduanero con reconocimiento aduanero", "Transbordo de mercancía de pasajeros en aeropuerto", "Transbordo de mercancía aduana en interior"]], ["Aduana marítima", ["Modulación de documento aduanero de importación en aduana marítima", "Modulación de documento aduanero de importación por ferrocarril en aduana marítima", "Muestreo de mercancía en aduana marítima", "Operación de módulo de salida del recinto fiscal en aduana marítima", "Reconocimiento aduanero a la importación en aduana marítima", "Solventación de incidencia en la modulación de documento aduanero de importación en aduana marítima", "Despacho aduanero de pasajeros que arriban en crucero turístico en aduana marítima"]]]}, {"n": "3", "name": "Inspección, control y usuarios externos", "desc": "Revisión con rayos X y gamma, monitoreo de radiación, muestreo y órdenes de verificación.", "groups": [["Aduana fronteriza", ["Aplicación de orden de verificación de mercancía en transporte en carga de importación en aduana fronteriza", "Aplicación de orden de verificación de mercancías en transporte en despacho de pasajeros en aduana de fronteriza", "Modulación en garita de internación", "Revisión con rayos gamma en la exportación en aduana fronteriza", "Revisión con rayos gamma en la importación en aduana fronteriza", "Revisión con rayos gamma en la importación por ferrocarril en aduana fronteriza", "Revisión con rayos x (RNI) en la importación en aduana fronteriza", "Revisión de mercancía en garita de internación", "Solventación de incidencia de orden de verificación de mercancía en transporte de carga de aduana fronteriza"]], ["Aduana interior", ["Muestreo de mercancía en aduana interior", "Revisión con rayos gamma de mercancía paletizada en aduana interior", "Revisión con rayos x en el carril de vacíos a la importación en aduana interior", "Revisión con rayos x en el carril de vacíos a la importación para ingresar al recinto fiscal en aduana interior", "Revisión con rayos x en la exportación en aduana interior", "Revisión con rayos x en la importación en aduana interior", "Revisión de equipaje en la tripulación en aeropuerto", "Solventación de incidencia grave en reconocimiento aduanero a la exportación en aduana interior"]], ["Aduana marítima", ["Modulación de documento aduanero en la importación mediante análisis de riesgo en aduana marítima", "Revisión a pie de buque en aduana marítima", "Revisión con el portal del monitoreo de radiación en aduana marítima", "Revisión con rayos gamma en el carril de vacíos a la importación para salir del recinto fiscal en aduana marítima", "Revisión con rayos gamma en la exportación en aduana marítima", "Revisión con rayos gamma en la exportación por ferrocarril en aduana marítima", "Revisión con rayos gamma en la exportación en aduana marítima (Detección de irregularidad)", "Revisión con rayos gamma en la exportación por ferrocarril en aduana marítima", "Revisión con rayos x (RNI) en la importación en aduana marítima", "Solventación de incidencia grave en reconocimiento aduanero de revisión no intrusiva a la importación en aduana marítima"]]]}, {"n": "4", "name": "Actos y procedimientos legales", "desc": "Cuando algo sale mal: PAMA, contrabando, divisas no declaradas y puesta a disposición del Ministerio Público.", "groups": [["General", ["Abandono de mercancía en el área de pasajeros derivado de un reconocimiento aduanero", "Delito de contrabando en despacho aduanero terrestre de pasajeros", "Detección de droga en despacho aduanero de pasajeros en aeropuerto", "Detección de mercancía no declarada en despacho aduanero de pasajeros en aeropuerto", "Detección de mercancías de seguridad nacional en despacho aduanero de pasajeros en aeropuerto", "Omisión de declaración de divisas en despacho aduanero de pasajeros", "Omisión de declaración de divisas en despacho aduanero de pasajeros en aeropuerto", "Procedimiento administrativo con opción a pago en despacho aduanero de pasajeros", "Procedimiento administrativo en materia aduanera en despacho aduanero de pasajeros", "Puesta a disposición ante el ministerio público en garita de internación", "Puesta a disposición ante el ministerio público en vía postal"]]]}, {"n": "5", "name": "Compilación de beneficios", "desc": "Reúne los beneficios que se otorgan en la operación; el índice no lista procesos en esta parte.", "groups": []}], "leymoa": [{"k": "pago", "t": "El pago", "ley": ["Las contribuciones se pagan al presentar el pedimento, antes de activar el mecanismo de selección automatizado.", "Pagar no exime de cumplir las regulaciones no arancelarias."], "leyref": "LA, art. 83", "moa": ["El operador de módulos escanea el código de barras y coteja el pedimento con la consulta remota.", "Revisa que el documento contenga la certificación bancaria y la firma."], "moaref": "MOA, p. 282"}, {"k": "rev", "t": "La revisión previa", "ley": ["La autoridad puede comprobar la exactitud de los datos declarados y el cumplimiento de las regulaciones.", "La ley no dice cómo se revisa un contenedor antes del semáforo."], "leyref": "LA, art. 144, fracc. II", "moa": ["El analista de rayos gamma localiza la imagen por las placas del vehículo.", "Coteja la imagen del portal de revisión con la mercancía declarada."], "moaref": "MOA, pp. 281–282"}, {"k": "sem", "t": "El semáforo", "ley": ["Elaborado el pedimento y pagadas las contribuciones, se presentan las mercancías y se activa el mecanismo de selección automatizado.", "Ese mecanismo decide si hay reconocimiento aduanero."], "leyref": "LA, art. 43", "moa": ["El operador revisa alertas de riesgo y niveles de radiación, y luego activa el mecanismo.", "Tres resultados: desaduanamiento libre, revisión no intrusiva o reconocimiento aduanero."], "moaref": "MOA, pp. 282–283"}, {"k": "irr", "t": "La irregularidad", "ley": ["La irregularidad se hace constar en un acta y sigue el procedimiento de los arts. 150 a 153.", "Puede proceder el embargo precautorio de la mercancía y del vehículo."], "leyref": "LA, arts. 46 y 151", "moa": ["El operador llena una papeleta y la coloca en el parabrisas.", "Manda el vehículo al área de amarillos, levanta un reporte y avisa al supervisor."], "moaref": "MOA, p. 281"}], "anat": [["I", "Objetivo", "Establecer los pasos a seguir para que la documentación aduanera que ampara la mercancía de importación pueda procesarse a través del mecanismo de selección automatizado en una aduana marítima."], ["II", "Alcance", "Operador de módulos, supervisor de módulos, operador de transporte y agente aduanal."], ["III", "Normatividad", "Constitución (arts. 73, 89 y 131), Ley Aduanera (entre otros, arts. 35, 36, 36-A, 43, 46, 54 y 83), Reglamento de la Ley Aduanera y Reglas Generales de Comercio Exterior."], ["IV", "Glosario", "Define términos como MSA (Mecanismo de Selección Automatizado), RNI (Revisión No Intrusiva), ICIS (Sistema Integrado de Inspección de Contenedores) e irregularidad."], ["V", "Diagrama de flujo", "Dibuja la secuencia completa del proceso en una página (p. 280)."], ["VI", "Detalle del proceso", "Pasos numerados con su responsable: el transportista se forma en el carril, el operador recibe documentos, el analista coteja la imagen de rayos gamma y, al final, se activa el mecanismo."]], "steps": [["Arribo y depósito", "El barco llega a Manzanillo y la mercancía queda en depósito en el recinto fiscalizado.", "LA, art. 23", "Importador · transportista"], ["Previo y clasificación", "El agente revisa la mercancía, confirma la fracción 9503.00.93 y que las etiquetas cumplan la NOM-015.", "MOA parte 1 · LA, art. 47", "Agente aduanal"], ["COVE y valor", "Se transmiten el acuse de valor y la manifestación de valor en la Ventanilla Única.", "LA, arts. 36-A y 59", "Agente · importador"], ["Pedimento A1", "Se elabora, valida y firma con e.firma el pedimento de importación definitiva.", "LA, art. 36", "Agente aduanal"], ["Pago", "Se pagan IGI, DTA e IVA en el banco antes de presentar la mercancía.", "LA, art. 83", "Importador · banco"], ["Módulo", "Rayos gamma, alertas de riesgo y radiación; luego se activa el mecanismo de selección.", "LA, art. 43 · MOA pp. 281–283", "Operador de módulos"], ["Resultado", "Desaduanamiento libre, revisión no intrusiva o reconocimiento aduanero.", "MOA p. 283", "Verificador"], ["Salida y expediente", "La mercancía sale y se guarda el expediente electrónico con pedimento, anexos y acuses.", "LA, art. 59", "Importador"]], "out": [["libre", "Desaduanamiento libre", "El operador entrega el documento al transportista y le indica seguir la ruta fiscal al módulo de salida. Fin del procedimiento."], ["rni", "Revisión no intrusiva", "El operador entrega el documento y un tarjetón RNI, y el vehículo pasa al carril de revisión con equipos de rayos."], ["rec", "Reconocimiento aduanero", "El vehículo va a la plataforma de reconocimiento; se registra en el libro de gobierno y el documento se envía al verificador. Si hay irregularidad: acta, embargo y PAMA, con 10 días para pruebas (LA, arts. 46, 151 y 153)."]], "actors": [["Administrador de la aduana", "a", "Dirige la operación y resuelve lo que el proceso le asigna.", "MOA, alcance"], ["Operador de módulos", "a", "Recibe documentos, revisa pago y firma, y activa el semáforo.", "MOA p. 281–283"], ["Supervisor de módulos", "a", "Recibe los reportes de irregularidad y de alertas.", "MOA p. 281"], ["Analista de rayos gamma", "a", "Coteja la imagen del contenedor con lo declarado.", "MOA pp. 281–282"], ["Verificador", "a", "Hace el reconocimiento aduanero.", "LA, arts. 43 y 46"], ["Área legal", "a", "Levanta actas y lleva el PAMA.", "LA, arts. 150–153"], ["Agente o agencia aduanal", "p", "Promueve el despacho y responde por la veracidad de lo que declara.", "LA, arts. 40 y 54"], ["Importador", "p", "Paga, está en el padrón y guarda el expediente.", "LA, art. 59"], ["Operador de transporte", "p", "Lleva el vehículo al módulo y entrega los documentos.", "MOA p. 281"], ["Banco", "p", "Recibe el pago y lo certifica en el pedimento.", "LA, art. 83"], ["Ministerio Público", "o", "Recibe los casos que pueden ser delito, como el contrabando.", "MOA, parte 4"]], "tl": [["21 dic 2021", "Reglamento Interior de la ANAM", "Se publica en el DOF el decreto cuyo artículo Octavo Transitorio es el fundamento del MOA.", "b"], ["Mayo 2022", "Versión vigente del MOA", "La ANAM publica el manual que sigue aplicándose hoy; informa que está en actualización.", "b"], ["19 nov 2025", "Reforma a la Ley Aduanera", "Crea la agencia aduanal (art. 167-D) y amplía el expediente electrónico del importador (art. 59).", "r"], ["19 may 2026", "Piloto de la agencia aduanal", "La ANAM inicia pruebas piloto para operar la nueva figura en sus sistemas (Boletín 02/2026).", "r"], ["23 oct 2026", "Decreto: embargo por subvaluación", "Agrega la fracción VII al art. 151: embargo si el valor declarado es menor al de mercancías idénticas o similares.", "r"], ["1 ene 2027", "Entra en vigor", "El manual de 2022 no describe ninguno de estos cambios.", "x"]], "ped": [["num", "24 16 1742 4000835", "Número de pedimento", "24 = año 2024 · 16 = aduana de Manzanillo · 1742 = patente del agente · 4000835 = consecutivo."], ["clave", "A1 · IMD", "Clave y régimen", "Importación definitiva, según el Anexo 22 del SAT."], ["aduana", "160 · Manzanillo", "Aduana de entrada", "Clave de tres dígitos del Anexo 22."], ["tc", "16.98280", "Tipo de cambio", "Pesos por dólar para convertir la factura CIF de USD 34,528.12."], ["va", "$586,384", "Valor en aduana", "Igual al precio pagado porque la factura es CIF: ya trae flete y seguro."], ["nom", "NOM-003-SSA1-2006", "Regulación por partida", "Etiquetado de pinturas y barnices; va en las cuatro partidas 3209.90.99."], ["cod", "Z71QN6HR", "Código de aceptación", "Lo devuelve el sistema cuando acepta el pedimento firmado (LA, art. 36)."], ["pago", "$99,599 · 08/03/2024", "Total pagado", "DTA $4,691 + IVA $94,572 + prevalidación $290 + IVA de prevalidación $46. Es la certificación bancaria que revisa el operador de módulos."]]};
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Contadores
+document.querySelectorAll('[data-count]').forEach(function(b){var n=+b.dataset.count;if(reduce)return;var t0=null;b.textContent='0';function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});
+// Ley vs MOA
+var lmt=document.getElementById('lmtabs'),law=document.getElementById('lmlaw'),moa=document.getElementById('lmmoa'),cur=0;
+function lm(i){cur=i;[].forEach.call(lmt.children,function(b,k){b.setAttribute('aria-selected',k===i);});var x=D.leymoa[i];
+ law.innerHTML='<h3>Ley Aduanera</h3><ul>'+x.ley.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><span class="ref">'+x.leyref+'</span>';
+ moa.innerHTML='<h3>MOA</h3><ul>'+x.moa.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><span class="ref">'+x.moaref+'</span>';}
+D.leymoa.forEach(function(x,i){var b=el('button',null,x.t);b.type='button';b.setAttribute('role','tab');b.onclick=function(){lm(i);};lmt.appendChild(b);});lm(0);
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.seg button').forEach(function(o){o.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed',on);law.classList.toggle('dim',on&&b.dataset.v==='moa');moa.classList.toggle('dim',on&&b.dataset.v==='law');};});
+// Partes
+var parts=document.getElementById('parts'),plist=document.getElementById('plist'),pdesc=document.getElementById('pdesc'),gch=document.getElementById('gchips'),ps=document.getElementById('psearch');
+var all=[];D.parts.forEach(function(p){p.groups.forEach(function(g){g[1].forEach(function(n){all.push({n:n,part:p.n,g:g[0]});});});});
+var sel=1,gsel=-1;
+function tot(p){return p.groups.reduce(function(s,g){return s+g[1].length;},0);}
+D.parts.forEach(function(p,i){var b=el('button','part','<span class="n">Parte '+p.n+'</span><b>'+p.name+'</b><span class="cnt">'+(tot(p)||'—')+'</span><span class="bar"><i data-w="'+(tot(p)/75*100)+'"></i></span>');b.type='button';b.onclick=function(){sel=i;gsel=-1;ps.value='';renderParts();};parts.appendChild(b);});
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function renderParts(){[].forEach.call(parts.children,function(b,k){b.setAttribute('aria-pressed',k===sel&&!ps.value);});
+ var q=ps.value.trim().toLowerCase();gch.innerHTML='';plist.innerHTML='';
+ if(q){var r=all.filter(function(x){return x.n.toLowerCase().indexOf(q)>-1;});pdesc.textContent=r.length+' procesos contienen «'+ps.value.trim()+'».';
+  r.forEach(function(x){var i=x.n.toLowerCase().indexOf(q);var li=el('li',null,esc(x.n.slice(0,i))+'<mark>'+esc(x.n.slice(i,i+q.length))+'</mark>'+esc(x.n.slice(i+q.length))+'<small>Parte '+x.part+(x.g!=='General'?' · '+x.g:'')+'</small>');plist.appendChild(li);});return;}
+ var p=D.parts[sel];pdesc.textContent=p.desc;
+ if(p.groups.length>1){p.groups.forEach(function(g,k){var b=el('button','chipb',g[0]+' · '+g[1].length);b.type='button';b.setAttribute('aria-pressed',k===gsel);b.onclick=function(){gsel=gsel===k?-1:k;renderParts();};gch.appendChild(b);});}
+ var gs=p.groups.filter(function(g,k){return gsel<0||k===gsel;});
+ gs.forEach(function(g){g[1].forEach(function(n){plist.appendChild(el('li',null,esc(n)+(p.groups.length>1?'<small>'+g[0]+'</small>':'')));});});
+ if(!p.groups.length)plist.appendChild(el('li',null,'Esta parte reúne los beneficios que se otorgan en la operación; el índice no la divide en procesos.'));}
+ps.addEventListener('input',renderParts);renderParts();
+// Anatomía
+var at=document.getElementById('anattabs'),ap=document.getElementById('anatpanel');
+function an(i){[].forEach.call(at.children,function(b,k){b.setAttribute('aria-selected',k===i);});var x=D.anat[i];ap.innerHTML='<span class="n">Apartado '+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p><p class="src">Proceso «Modulación de documento aduanero de importación en aduana marítima», MOA pp. 278–283.</p>';}
+D.anat.forEach(function(x,i){var b=el('button',null,'<b>'+x[0]+'</b>'+x[1]);b.type='button';b.setAttribute('role','tab');b.onclick=function(){an(i);};at.appendChild(b);});an(0);
+// Despacho
+var st=document.getElementById('stepper'),sm=document.getElementById('smain'),me=document.getElementById('smeta'),tr=document.getElementById('track'),si=0,oc=-1;
+D.steps.forEach(function(s,i){var b=el('button',null,'<i>'+(i+1)+'</i>'+s[0]);b.type='button';b.onclick=function(){step(i);};st.appendChild(b);});
+function step(i){si=i;var bs=st.querySelectorAll('button');bs.forEach(function(b,k){b.classList.toggle('done',k<i);if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});tr.style.width=(i/(D.steps.length-1)*100)+'%';
+ var s=D.steps[i];var h='<span class="n">Paso '+(i+1)+' de '+D.steps.length+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p>';
+ if(i===6){h+='<div class="sema">'+D.out.map(function(o,k){var col=['var(--teal)','var(--indigo)','var(--rose)'][k];return '<button type="button" data-k="'+k+'" aria-pressed="'+(k===oc)+'"><i style="background:'+col+'"></i>'+o[1]+'</button>';}).join('')+'</div><div class="res" id="res">'+(oc>-1?D.out[oc][2]:'Elige un resultado para ver qué dice el manual.')+'</div>';}
+ h+='<div class="navb"><button type="button" id="prev"'+(i===0?' disabled':'')+'>Anterior</button><button type="button" class="pri" id="next">'+(i===D.steps.length-1?'Volver al inicio':'Siguiente')+'</button></div>';
+ sm.innerHTML=h;me.innerHTML='<div><small>Fundamento</small><b>'+s[2]+'</b></div><div><small>Quién participa</small><b>'+s[3]+'</b></div>';
+ document.getElementById('prev').onclick=function(){if(si>0)step(si-1);};document.getElementById('next').onclick=function(){step(si<D.steps.length-1?si+1:0);};
+ sm.querySelectorAll('.sema button').forEach(function(b){b.onclick=function(){oc=+b.dataset.k;step(6);};});}
+step(0);
+// Calculadora
+var va=document.getElementById('va');function calc(){var v=+va.value,igi=v*.30,dta=v*.008,iva=(v+igi+dta)*.16;document.getElementById('vaout').textContent=money(v);document.getElementById('r1').textContent=money(igi);document.getElementById('r2').textContent=money(dta);document.getElementById('r3').textContent=money(iva);document.getElementById('r4').textContent=money(igi+dta+iva);}
+va.addEventListener('input',calc);calc();
+// Pedimento
+var pd=document.getElementById('ped'),px=document.getElementById('pexp');
+D.ped.forEach(function(f){var b=el('button','pf','<small>'+f[2]+'</small><b>'+f[1]+'</b>');b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){pd.querySelectorAll('.pf').forEach(function(o){o.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');px.innerHTML='<b>'+f[2]+':</b> '+f[3];};pd.appendChild(b);});
+// Actores
+var ac=document.getElementById('actors'),ad=document.getElementById('adet');
+function act(i){var x=D.actors[i];ac.querySelectorAll('.actor').forEach(function(b,k){b.setAttribute('aria-pressed',k===i);});ad.innerHTML='<h3>'+x[0]+'</h3><p style="margin-top:6px">'+x[2]+'</p><p style="margin-top:8px"><span class="ref">'+x[3]+'</span></p>';}
+D.actors.forEach(function(x,i){var ini=x[0].split(' ').filter(function(w){return w.length>2;}).slice(0,2).map(function(w){return w[0];}).join('').toUpperCase();var b=el('button','actor '+x[1],'<i>'+ini+'</i>'+x[0]);b.type='button';b.onclick=function(){act(i);};ac.appendChild(b);});act(1);
+// Línea de tiempo
+var tl=document.getElementById('tl'),td=document.getElementById('tldet');
+function tsel(i){tl.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-pressed',k===i);});var x=D.tl[i];td.innerHTML='<b>'+x[0]+' · '+x[1]+'</b><p style="margin-top:6px">'+x[2]+'</p>';}
+D.tl.forEach(function(x,i){var b=el('button',x[3],'<i></i>'+x[0]+'<small>'+x[1]+'</small>');b.type='button';b.onclick=function(){tsel(i);};tl.appendChild(b);});tsel(1);
+// Aparición y barras
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.bar i').forEach(function(i){i.style.width=i.dataset.w+'%';});io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'}):null;
+document.querySelectorAll('.reveal').forEach(function(s){if(io&&!reduce)io.observe(s);else{s.classList.add('in');s.querySelectorAll('.bar i').forEach(function(i){i.style.width=i.dataset.w+'%';});}});
+setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(s){s.classList.add('in');s.querySelectorAll('.bar i').forEach(function(i){i.style.width=i.dataset.w+'%';});});},3500);
+// Menú activo y progreso
+var links=[].slice.call(document.querySelectorAll('nav.toc a')),secs=[].slice.call(document.querySelectorAll('main section')),prog=document.getElementById('prog'),last=null,navw=document.querySelector('nav.toc .wrap');
+function onS(){var y=scrollY,H=document.documentElement.scrollHeight-innerHeight;prog.style.width=(H>0?y/H*100:0)+'%';var c=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.35)c=s.id;});if(c!==last){last=c;links.forEach(function(a){var on=a.getAttribute('href')==='#'+c;a.classList.toggle('on',on);if(on)navw.scrollTo({left:a.offsetLeft-20,behavior:reduce?'auto':'smooth'});});}}
+addEventListener('scroll',onS,{passive:true});onS();
+// Visor
+var lb=document.getElementById('lb');document.querySelectorAll('.evs figure').forEach(function(f){f.onclick=function(){var im=f.querySelector('img');document.getElementById('lbimg').src=im.src;document.getElementById('lbimg').alt=im.alt;document.getElementById('lbcap').textContent=f.querySelector('b').textContent;document.getElementById('lbsrc').href=f.dataset.src;lb.hidden=false;document.getElementById('lbx').focus();};});
+function shut(){lb.hidden=true;}document.getElementById('lbx').onclick=shut;lb.onclick=function(e){if(e.target===lb)shut();};addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
 })();
 </script>
+
 </body>
 </html>
