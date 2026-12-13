@@ -218,6 +218,22 @@ body.focus-on{padding-bottom:120px}
 .focusbar .mono{font-size:16px;font-variant-numeric:tabular-nums}
 .focusbar button{border:0;border-radius:999px;padding:6px 12px;background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);font-weight:700;font-size:13.5px}
 
+
+/* Plan de estudio */
+.plan{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.plan h2{font-size:21px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.days{grid-template-columns:1fr}}
+.day{border:1px solid var(--rule);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--bg);min-width:0}
+.day.today{border-color:var(--stamp);background:var(--stamp-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--stamp) 22%,transparent)}
+.day.past{opacity:.6}
+.day h3{font-size:17px;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.day h3 small{font-family:var(--font-mono);font-size:11px;color:var(--stamp);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.day label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:14.5px;line-height:1.45;cursor:pointer}
+.day input{width:18px;height:18px;margin-top:2px;accent-color:var(--stamp)}
+.day label.ok span{text-decoration:line-through;color:var(--muted)}
+.why{font-size:14px;color:var(--muted);margin:0}
+
 /* Pie */
 .src{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
 .src h2{font-size:19px;color:var(--ink)}
@@ -235,7 +251,7 @@ body.focus-on{padding-bottom:120px}
     <div class="ped" aria-label="Datos del examen">
       <div><small>Tipo oper.</small><b>EXAMEN</b></div>
       <div><small>Cve. parcial</small><b>P3 · U6–U7</b></div>
-      <div><small>Fecha</small><b>Próxima clase</b></div>
+      <div><small>Fecha</small><b>Mié 16/12/2026</b></div>
       <div class="hot"><small>Faltan</small><b id="countdown">—</b></div>
       <div><small>Mejor examen</small><b id="best">— / 10</b></div>
     </div>
@@ -682,7 +698,7 @@ function updateHeader(){
   document.getElementById("bE").style.width=Math.min(100,m/20*100)+"%";
   document.getElementById("best").textContent=best==null?"— / 10":best.toFixed(1)+" / 10";
   var exam=new Date(2026,10,11,7,0,0),now=new Date();
-  var cd=document.getElementById("countdown");cd.textContent="Por confirmar";
+  var cd=document.getElementById("countdown");var now=new Date();var days=Math.ceil((new Date(2026,11,16)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);if(days>1)cd.textContent=days+" días";else if(days===1)cd.textContent="Mañana";else if(days===0)cd.textContent="¡Hoy!";else cd.textContent="Ya pasó";
   void exam;
 }
 
@@ -731,6 +747,28 @@ function renderLearn(){
     host.querySelectorAll(".group").forEach(function(g){g.hidden=!!v&&!g.querySelector(".path>li:not([hidden])")});
     var mp=host.querySelector(".map");if(mp)mp.hidden=!!v;noRes.hidden=any;});
   setTimeout(function(){host.appendChild(noRes)},0);
+  (function(){
+    var P=[
+      {d:"2026-12-13",n:"Domingo 13",tag:"Hoy: despacho",t:["Lee las fichas 1 a 13 y contesta «Explícalo tú» en voz alta sin mirar","Practicar: bloque «Despacho aduanero, MOA y pedimento»","Escuchar: las fichas del despacho mientras haces otra cosa"]},
+      {d:"2026-12-14",n:"Lunes 14",tag:"Infracciones",t:["Fichas 14 a 17 (la clase del 2 de diciembre): las 5 infracciones y los 6 tipos de sanción","Fichas 18 a 25: art. 176, multas, PAMA, embargo y la reforma de 2027","Practicar: bloque «Infracciones y sanciones»","Repaso inteligente (lo que fallaste ayer vuelve hoy)"]},
+      {d:"2026-12-15",n:"Martes 15",tag:"Simulacro",t:["Fichas 26 a 30: prevención, casos reales y el proyecto del café","Examen completo de 30 preguntas","Repasar mis errores y abrir la ficha de cada uno","Segundo examen en la noche y dormir temprano"]},
+      {d:"2026-12-16",n:"Miércoles 16",tag:"Examen",t:["15 minutos de Repaso inteligente, nada nuevo","Repasa solo los recuadros «Ojo» de las fichas","Llega con tiempo: ¡tú puedes!"]}
+    ];
+    var key="da3-plan-v1",st=LS.get(key,{});
+    var today=new Date();var ts=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+    var box=el("div","plan");box.appendChild(el("h2",null,"Plan para el examen del miércoles"));
+    box.appendChild(el("p","why","Cada día pruebas lo que sabes en vez de solo releer y repasas un poco de lo anterior: practicar con preguntas y espaciar el repaso son las dos técnicas con más evidencia para recordar en un examen. Usa el botón de Enfoque: 25 minutos de estudio y 5 de descanso."));
+    var g=el("div","days");
+    P.forEach(function(day,di){
+      var c=el("div","day"+(day.d===ts?" today":(day.d<ts?" past":"")));
+      var h=el("h3",null,day.n);h.appendChild(el("small",null,day.d===ts?"Hoy":day.tag));c.appendChild(h);
+      day.t.forEach(function(x,ti){var id=di+"-"+ti;var l=el("label",st[id]?"ok":null);var cb=el("input");cb.type="checkbox";cb.checked=!!st[id];
+        cb.addEventListener("change",function(){if(cb.checked)st[id]=1;else delete st[id];LS.set(key,st);l.classList.toggle("ok",cb.checked)});
+        l.appendChild(cb);l.appendChild(el("span",null,x));c.appendChild(l)});
+      g.appendChild(c);
+    });
+    box.appendChild(g);host.appendChild(box);
+  })();
   renderMap(host);
   var lastU=null,list=null;
   F.forEach(function(f,i){
