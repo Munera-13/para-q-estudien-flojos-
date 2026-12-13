@@ -1093,7 +1093,7 @@ window.addEventListener("hashchange",function(){var k=(location.hash||"").replac
     var k=e.key.toLowerCase(),i="123456".indexOf(k);if(i<0)i="abcdef".indexOf(k);
     var opts=[].slice.call(panel.querySelectorAll(".q .opt:not([disabled])"));
     if(i>-1&&opts[i]){e.preventDefault();opts[i].click();return}
-    if(k==="enter"){var nx=[].slice.call(panel.querySelectorAll(".q .btn.primary")).filter(function(b){return !b.hidden&&!b.disabled})[0];if(nx&&document.activeElement!==nx){e.preventDefault();nx.click()}}
+    if(k==="enter"){var nx=[].slice.call(panel.querySelectorAll(".q .btn.primary")).filter(function(b){return !b.hidden&&!b.disabled})[0];if(nx){e.preventDefault();nx.click()}}
   });
 })();
 </script>
